@@ -68,6 +68,8 @@ for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY
       const cmd = (method, params) => send(method, params, s);
       const js = async (expression) => (await cmd("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true })).result.value;
       await cmd("Page.enable");
+      // LATENCY=<ms>: add a round-trip delay to every request (a local server has none; production has some)
+      if (process.env.LATENCY) { await cmd("Network.enable"); await cmd("Network.emulateNetworkConditions", { offline: false, latency: +process.env.LATENCY, downloadThroughput: -1, uploadThroughput: -1 }); }
       await cmd("Page.addScriptToEvaluateOnNewDocument", { source: STAMP });
       await cmd("Emulation.setDeviceMetricsOverride", m);
       if (m.mobile) await cmd("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
