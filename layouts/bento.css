@@ -305,3 +305,6 @@
   .mu:has(.mu-toggle:checked) :is(.mu-disc, .mu-eq i, .mu-prog span) { animation-play-state: paused; }
   .lx-bento .g2 > .bt, .lx-bento .g3 > .bt, .wl-bars i { animation: none; }
 }
+
+/* The example-site grid and the foundations grid sit below the fold: lay them out only when they come near. */
+.st-cv .lx-bento .bt-grid.g2, .st-cv .lx-bento .bt-grid.g3 { content-visibility: auto; contain-intrinsic-size: auto 2400px; }

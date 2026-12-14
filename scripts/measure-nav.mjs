@@ -1,0 +1,117 @@
+// Measures how long a link click takes to show the next page.
+// Usage: npm run measure:nav  (site served at $DS_URL, default http://localhost:4173/; point it at production too)
+//
+// "Shown" = the first frame of the next page: its pagereveal event, the moment the page transition starts drawing it
+// (or its first animation frame where pagereveal is missing). Read in that page as an absolute time, compared with
+// the click time taken in the old page.
+// Chrome is driven over raw CDP, not Playwright: Playwright's instrumentation delays cross-document view transitions
+// by ~350ms, which a real visitor never sees. Any DevTools client turns prerendering off, so this measures the
+// prefetch-only path: the slower case. A real Chromium visitor also gets the hovered page prerendered.
+// Desktop: 1440×900, the pointer rests on the link 250ms before the click, like a person aiming at it.
+// Phone: 390×844 touch emulation with the CPU 4× slower; a tap gives no hover. Reported, not gated: CPU-bound.
+// ONLY=desktop|phone and ROUTE='["label","start","selector"]' narrow a run.
+// Each run uses a fresh browser context (empty cache), loads the start page, waits 800ms, then clicks.
+import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const BASE = process.env.DS_URL || "http://localhost:4173/";
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const RUNS = +(process.env.RUNS || 5);
+const LIMIT = 100; // ms, gates the desktop routes; phone (CPU 4× slower) is reported
+const PORT = 9300 + Math.floor(Math.random() * 500);
+const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// [label, start page, link selector on it]
+const ROUTES = process.env.ROUTE ? [JSON.parse(process.env.ROUTE)] : [
+  ["홈 → 문서", "", '.st-nav a[href="/docs/"]'],
+  ["문서 → 예시 목록", "docs/", '.st-nav a[href="/examples/"]'],
+  ["예시 목록 → 새싹 마켓", "examples/", 'a[href="/examples/sprout/"]'],
+  ["새싹 마켓 → 상품", "examples/sprout/", 'a[href="/examples/sprout/p/tomato.html"]'],
+  ["상품 → 장바구니", "examples/sprout/p/tomato.html", 'a[href="/examples/sprout/cart.html"]'],
+  ["노을 스테이 → 숙소", "examples/noeul/", 'a[href="/examples/noeul/s/hanok.html"]'],
+  ["문서 → English", "docs/", '.st-lang a[data-lang="en"]'],
+];
+const DEVICES = {
+  desktop: { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false },
+  phone: { width: 390, height: 844, deviceScaleFactor: 3, mobile: true },
+};
+const STAMP = `(() => { const mark = () => { if (!window.__shownAt) window.__shownAt = performance.timeOrigin + performance.now(); };
+  if ("onpagereveal" in window) addEventListener("pagereveal", mark, { once: true }); else requestAnimationFrame(mark); })();`;
+
+// ── minimal CDP client ───────────────────────────────────
+const profile = mkdtempSync(join(tmpdir(), "ds-nav-"));
+const chrome = spawn(CHROME, [`--user-data-dir=${profile}`, `--remote-debugging-port=${PORT}`, "--headless", "--no-first-run", "--no-default-browser-check", "--window-size=1440,900", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: "ignore" });
+let ver;
+for (let i = 0; i < 100 && !ver; i++) { try { ver = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); } catch { await sleep(100); } }
+const ws = new WebSocket(ver.webSocketDebuggerUrl);
+await new Promise((r) => ws.addEventListener("open", r));
+let seq = 0;
+const pending = new Map();
+ws.addEventListener("message", (m) => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } });
+const send = (method, params = {}, sessionId) => new Promise((res, rej) => {
+  const id = ++seq;
+  pending.set(id, (d) => (d.error ? rej(new Error(`${method}: ${d.error.message}`)) : res(d.result)));
+  ws.send(JSON.stringify({ id, method, params, sessionId }));
+});
+
+const out = {};
+for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY || k === process.env.ONLY)) {
+  for (const [label, from, sel] of ROUTES) {
+    const runs = [];
+    for (let r = 0; r < RUNS; r++) {
+      const { browserContextId } = await send("Target.createBrowserContext");
+      const { targetId } = await send("Target.createTarget", { url: "about:blank", browserContextId });
+      const { sessionId: s } = await send("Target.attachToTarget", { targetId, flatten: true });
+      const cmd = (method, params) => send(method, params, s);
+      const js = async (expression) => (await cmd("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true })).result.value;
+      await cmd("Page.enable");
+      await cmd("Page.addScriptToEvaluateOnNewDocument", { source: STAMP });
+      await cmd("Emulation.setDeviceMetricsOverride", m);
+      if (m.mobile) await cmd("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+      const start = new URL(from, BASE).href;
+      await cmd("Page.navigate", { url: start });
+      for (let i = 0; i < 100 && (await js("document.readyState").catch(() => "")) !== "complete"; i++) await sleep(50);
+      if (m.mobile) await cmd("Emulation.setCPUThrottlingRate", { rate: 4 });
+      await sleep(800); // reading time: lets prefetch finish, as it would for a person
+      const box = await js(`(() => { const a = document.querySelector(${JSON.stringify(sel)}); a.scrollIntoView({ block: "center", behavior: "instant" });
+        const b = a.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+        return { x, y, hit: document.elementFromPoint(x, y)?.closest("a") === a }; })()`);
+      await sleep(100);
+      let t0;
+      if (m.mobile) {
+        t0 = await js("performance.timeOrigin + performance.now()");
+        await cmd("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: box.x, y: box.y }] });
+        await cmd("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      } else {
+        await cmd("Input.dispatchMouseEvent", { type: "mouseMoved", x: box.x, y: box.y });
+        await sleep(250);
+        t0 = await js("performance.timeOrigin + performance.now()");
+        await cmd("Input.dispatchMouseEvent", { type: "mousePressed", x: box.x, y: box.y, button: "left", clickCount: 1 });
+        await cmd("Input.dispatchMouseEvent", { type: "mouseReleased", x: box.x, y: box.y, button: "left", clickCount: 1 });
+      }
+      let shown;
+      for (let i = 0; i < 100 && !shown; i++) {
+        await sleep(30);
+        shown = await js(`location.href !== ${JSON.stringify(start)} && window.__shownAt`).catch(() => null);
+      }
+      if (!shown) throw new Error(`${dev} ${label}: next page never showed (at ${await js("location.href")}, hit ${JSON.stringify(box)})`);
+      runs.push(shown - t0);
+      await send("Target.disposeBrowserContext", { browserContextId });
+    }
+    const k = `${dev} · ${label}`;
+    out[k] = { median: Math.round(median(runs)), max: Math.round(Math.max(...runs)) };
+    console.log(dev.padEnd(8), label.padEnd(16), `median ${out[k].median}ms  max ${out[k].max}ms`);
+  }
+}
+ws.close();
+chrome.kill();
+await sleep(300);
+rmSync(profile, { recursive: true, force: true });
+
+if (process.env.NAV_OUT) writeFileSync(process.env.NAV_OUT, JSON.stringify({ base: BASE, runs: RUNS, out }, null, 2) + "\n");
+const slow = Object.entries(out).filter(([k, v]) => k.startsWith("desktop") && v.median > LIMIT);
+if (slow.length) { console.error(`\nOver ${LIMIT}ms:\n- ` + slow.map(([k, v]) => `${k}: ${v.median}ms`).join("\n- ")); process.exit(1); }
+console.log(`\nDesktop routes under ${LIMIT}ms (median of ${RUNS}).`);

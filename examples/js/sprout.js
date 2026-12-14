@@ -1,5 +1,5 @@
 // Sprout Market: cutoff countdown, cart (localStorage only), filters, product options, cart page, weekly box.
-(() => {
+window.ex.ready(() => {
   const d = document, { won, store, t, toast, eul } = window.ex;
   const KEY = "sprout-cart";
   const cat = JSON.parse(d.getElementById("catalog")?.textContent || "{}");
@@ -17,6 +17,7 @@
     if (bump && n) { badge.classList.remove("is-bump"); void badge.offsetWidth; badge.classList.add("is-bump"); }
   };
   paintCount(false);
+  addEventListener("pageshow", (e) => e.persisted && paintCount(false));
 
   const add = (id, size = 0, qty = 1) => {
     const c = cart();
@@ -112,7 +113,7 @@
     const row = (l) => {
       const p = cat[l.id], li = d.createElement("div");
       li.className = "sp-line-item"; li.dataset.id = l.id; li.dataset.size = l.size;
-      li.innerHTML = `<a class="sp-line-art" href="${p.url}" tabindex="-1" aria-hidden="true">${p.art}</a>
+      li.innerHTML = `<a class="sp-line-art" href="${p.url}" data-vt="${p.url}" tabindex="-1" aria-hidden="true">${p.art}</a>
         <div class="sp-line-info"><a href="${p.url}">${p.name}</a><span class="ds-small ds-muted">${p.units[l.size]} · ${p.farm}</span>
           <div class="sp-line-ctl"><div class="ex-step" data-min="1" data-max="20"><button class="ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm" type="button" data-step="-1" aria-label="${t("빼기", "Decrease")}"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><input class="ds-input" type="number" inputmode="numeric" min="1" max="20" value="${l.qty}" aria-label="${t(`${p.name} 수량`, `${p.name} quantity`)}"><button class="ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm" type="button" data-step="1" aria-label="${t("더하기", "Increase")}"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
         <div class="sp-line-price"><b data-line>${won(p.prices[l.size] * l.qty)}</b><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-remove>${t("빼기", "Remove")}</button></div>`;
@@ -145,5 +146,8 @@
       scrollTo({ top: 0, behavior: "smooth" });
     });
     addEventListener("storage", (e) => { if (e.key === KEY) location.reload(); });
+    let seen = "";
+    addEventListener("pagehide", () => { seen = JSON.stringify(cart()); });
+    addEventListener("pageshow", (e) => { if (e.persisted && JSON.stringify(cart()) !== seen) location.reload(); });
   }
-})();
+});

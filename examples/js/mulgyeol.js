@@ -1,5 +1,5 @@
 // Ripple Notes landing: the preview types its meeting notes once it scrolls into view.
-(() => {
+window.ex.ready(() => {
   const el = document.querySelector(".mg-typed");
   if (!el) return;
   const text = el.dataset.type;
@@ -13,4 +13,4 @@
   };
   new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); step(); } }).observe(el);
   addEventListener("pagehide", () => clearTimeout(timer));
-})();
+});

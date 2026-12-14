@@ -75,7 +75,7 @@ const productCard = (loc, p, i = 0) => {
   const t = makeT(loc);
   return `<article class="sp-card ex-reveal" data-cat="${p.cat}" data-name="${p.name[0]} ${p.name[1].toLowerCase()}" style="--i:${i}">
   <a class="sp-card-link" href="${sp(loc, `p/${p.id}.html`)}">
-    <span class="sp-thumb">${produce[p.id]}${p.tag ? `<span class="ds-badge ds-badge--accent sp-tag">${L(loc, p.tag)}</span>` : ""}</span>
+    <span class="sp-thumb" data-vt="${sp(loc, `p/${p.id}.html`)}">${produce[p.id]}${p.tag ? `<span class="ds-badge ds-badge--accent sp-tag">${L(loc, p.tag)}</span>` : ""}</span>
     <span class="sp-meta">${stars(p.rating)}<span class="ds-small ds-muted">${L(loc, p.farm)}</span></span>
     <span class="sp-name">${L(loc, p.name)} <span class="ds-muted">${unitOf(p, loc, 0)}</span></span>
   </a>
@@ -187,7 +187,7 @@ const sproutProduct = (loc, p) => {
 <main class="ex-wrap sp-pd" data-product="${p.id}">
   <nav class="ex-crumbs" aria-label="${t("위치", "Breadcrumb")}"><a href="${sp(loc, "")}">${t("홈", "Home")}</a>${I("chevron-right")}<a href="${sp(loc, "#today")}">${p.cat === "veg" ? t("채소", "Vegetables") : t("과일", "Fruit")}</a>${I("chevron-right")}<span>${L(loc, p.name)}</span></nav>
   <div class="sp-pd-grid">
-    <div class="sp-pd-art">${produce[p.id]}${p.tag ? `<span class="ds-badge ds-badge--accent sp-tag">${L(loc, p.tag)}</span>` : ""}</div>
+    <div class="sp-pd-art" data-vt="${sp(loc, `p/${p.id}.html`)}">${produce[p.id]}${p.tag ? `<span class="ds-badge ds-badge--accent sp-tag">${L(loc, p.tag)}</span>` : ""}</div>
     <div class="sp-pd-info">
       <p class="sp-pd-farm">${icx.tree}${L(loc, p.farm)}</p>
       <h1 class="sp-pd-h">${L(loc, p.name)}</h1>
@@ -345,7 +345,7 @@ const stayCard = (loc, s, i = 0, { hidden = false } = {}) => {
   const t = makeT(loc);
   return `<article class="no-card ex-reveal" data-cat="${s.cat}" data-stay="${s.id}" data-guests="${s.guests}" data-q="${s.name.join(" ")} ${s.where.join(" ")} ${CATS.find((c) => c[0] === s.cat)[1].join(" ")}" style="--i:${i}"${hidden ? " hidden" : ""}>
   <a class="no-card-link" href="${no(loc, `s/${s.id}.html`)}">
-    <span class="no-img">${stayScene(`c-${s.id}-${i}-${loc}`, s.pal, 0)}</span>
+    <span class="no-img" data-vt="${no(loc, `s/${s.id}.html`)}">${stayScene(`c-${s.id}-${i}-${loc}`, s.pal, 0)}</span>
     <span class="no-row"><b>${L(loc, s.name)}</b>${stars(s.rating)}</span>
     <span class="ds-small ds-muted">${L(loc, s.where)} · ${t(`최대 ${s.guests}명`, `Sleeps ${s.guests}`)}</span>
     <span class="no-price"><b>${won(s.price)}</b> ${t("/ 박", "/ night")}</span>
@@ -408,7 +408,7 @@ const noeulStay = (loc, s, idx) => {
     <div><h1 class="no-pd-h">${L(loc, s.name)}</h1><p class="no-pd-sub">${stars(s.rating)}<a href="#reviews">${t(`후기 ${s.reviews}개`, `${s.reviews} reviews`)}</a><span>·</span><span>${L(loc, s.where)}</span></p></div>
     <div class="ds-row"><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-share>${I("share")}${t("공유", "Share")}</button><label class="ds-btn ds-btn--ghost ds-btn--sm no-save"><input type="checkbox" data-wish="${s.id}">${ic.heart}${ic.heartFill}<span>${t("찜", "Save")}</span></label></div>
   </div>
-  <div class="no-gallery">${[0, 1, 2, 3, 4].map((v) => `<span class="no-g g${v}">${stayScene(`g-${s.id}-${v}-${loc}`, s.pal, v)}</span>`).join("")}</div>
+  <div class="no-gallery">${[0, 1, 2, 3, 4].map((v) => `<span class="no-g g${v}"${v ? "" : ` data-vt="${no(loc, `s/${s.id}.html`)}"`}>${stayScene(`g-${s.id}-${v}-${loc}`, s.pal, v)}</span>`).join("")}</div>
   <div class="no-pd-grid">
     <div class="no-pd-main">
       <div class="no-hostline"><span class="ds-avatar">${s.host[0][0]}</span><div><b>${t(`호스트 ${s.host[0]} 님`, `Hosted by ${s.host[1]}`)}</b><p class="ds-small ds-muted">${t(`${s.years}년째 호스팅 · ${L(loc, s.beds)} · 최대 ${s.guests}명`, `Hosting for ${s.years} years · ${L(loc, s.beds)} · Sleeps ${s.guests}`)}</p></div></div>

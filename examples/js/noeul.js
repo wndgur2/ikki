@@ -1,5 +1,5 @@
 // Dusk Stay: wishlist (localStorage only), search, booking calculator, wishlist page.
-(() => {
+window.ex.ready(() => {
   const d = document, { won, store, t, toast } = window.ex;
   const KEY = "dusk-wish";
   const wish = () => store.get(KEY, []);
@@ -85,4 +85,4 @@
       catch { toast(t("링크를 복사하지 못했어요", "Couldn't copy the link"), { tone: "danger" }); }
     });
   }
-})();
+});

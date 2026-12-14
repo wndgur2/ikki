@@ -4,6 +4,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { svg as I } from "./icons.mjs";
 import { showcase } from "./bento-showcase.mjs";
+import { asset, speculation } from "./asset.mjs";
 
 const OUT = "layouts";
 const tok = readFileSync("src/tokens.css", "utf8");
@@ -27,10 +28,11 @@ const head = (title, extra = "") => `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} · 디자인 시스템 레이아웃 제안</title>
-<link rel="stylesheet" href="/dist/ds.min.css">
-<link rel="stylesheet" href="/layouts/layouts.css">
-<script src="/dist/ds.js" defer></script>
-${extra}</head>`;
+<link rel="stylesheet" href="${asset("/dist/ds.min.css")}">
+<link rel="stylesheet" href="${asset("/layouts/layouts.css")}">
+<script src="${asset("/dist/ds.js")}" defer></script>
+${extra}${speculation}
+</head>`;
 
 const switcher = (cur) => {
   const i = LAYOUTS.findIndex((l) => l.id === cur);
@@ -132,14 +134,14 @@ const SWATCHES = ["accent", "accent-soft", "accent-ink", "ink", "ink-2", "surfac
 const ICON_SET = ["check", "plus", "search", "home", "user", "bell", "settings", "calendar", "copy", "share", "trash", "eye", "info", "leaf", "arrow-right", "external"];
 const foot = (cur, js = []) => `${dialog()}
 ${switcher(cur)}
-<script src="/layouts/js/common.js" defer></script>
-${js.map((f) => `<script src="/layouts/js/${f}.js" defer></script>`).join("\n")}
+<script src="${asset("/layouts/js/common.js")}" defer></script>
+${js.map((f) => `<script src="${asset(`/layouts/js/${f}.js`)}" defer></script>`).join("\n")}
 </body>
 </html>
 `;
 
 // ── 1. Bento ─────────────────────────────────────────────
-const bento = () => `${head("Bento", '<link rel="stylesheet" href="/site/site.css">\n<link rel="stylesheet" href="/layouts/bento.css">\n')}
+const bento = () => `${head("Bento", `<link rel="stylesheet" href="${asset("/site/site.css")}">\n<link rel="stylesheet" href="${asset("/layouts/bento.css")}">\n`)}
 <body class="lx-bento">
 <header class="bt-top">
   <a class="lx-brand" href="/"><span class="lx-mark">${I("leaf")}</span>디자인 시스템</a>
@@ -382,7 +384,7 @@ const gallery = () => `${head("레이아웃 제안")}
     ${LAYOUTS.map((l) => `<li><a class="lg-card lg-${l.id}" href="/layouts/${l.id}.html"><span class="lg-n">${String(l.n).padStart(2, "0")}</span><span class="lg-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lg-txt"><b>${l.ko} <small>${l.name}</small></b><span>${l.line}</span></span>${I("arrow-right")}</a></li>`).join("")}
   </ol>
 </main>
-<script src="/layouts/js/common.js" defer></script>
+<script src="${asset("/layouts/js/common.js")}" defer></script>
 </body>
 </html>
 `;

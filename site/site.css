@@ -60,3 +60,33 @@
   .st-ribbon > span { display: none; }
   .st-ribbon { justify-content: space-between; }
 }
+
+/* ── Page transitions ─────────────────────────────────────
+   Same-site links animate between pages (Chromium 126+, Safari 18.2+; other browsers just switch).
+   Headers stay put, the page slides a little and fades; a product or stay photo flies into its page.
+   Only snapshots move (transform and opacity), so the new page is interactive as soon as it lands. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.st-head { view-transition-name: st-head; }
+.st-ribbon { view-transition-name: st-ribbon; }
+.ex-head { view-transition-name: ex-head; }
+::view-transition-group(*) { animation-duration: var(--ds-dur-3); animation-timing-function: var(--ds-ease-out); }
+::view-transition-old(root) { animation: 140ms var(--ds-ease-in) both st-page-out; }
+::view-transition-new(root) { animation: var(--ds-dur-3) var(--ds-ease-out) both st-page-in; }
+:active-view-transition-type(back)::view-transition-old(root) { animation-name: st-page-out-back; }
+:active-view-transition-type(back)::view-transition-new(root) { animation-name: st-page-in-back; }
+@keyframes st-page-out { to { opacity: 0; transform: translateX(-16px); } }
+@keyframes st-page-in { from { opacity: 0; transform: translateX(28px); } }
+@keyframes st-page-out-back { to { opacity: 0; transform: translateX(16px); } }
+@keyframes st-page-in-back { from { opacity: 0; transform: translateX(-28px); } }
+::view-transition-old(st-head), ::view-transition-new(st-head),
+::view-transition-old(st-ribbon), ::view-transition-new(st-ribbon),
+::view-transition-old(ex-head), ::view-transition-new(ex-head) { animation-duration: var(--ds-dur-2); }
+::view-transition-group(ex-hero) { animation-duration: var(--ds-dur-4); z-index: 1; }
+::view-transition-old(ex-hero), ::view-transition-new(ex-hero) { height: 100%; object-fit: cover; animation-duration: var(--ds-dur-3); }
+
+/* First frame only: sections below the fold skip style and layout, so a page change pays only for what is on screen.
+   site.js sets .st-cv before the first paint and removes it once the page is idle, so anchors and scroll lengths
+   use real heights afterwards. Without JS the class never exists and every section renders normally. */
+.st-cv .st-foot, .st-cv .ex-foot { content-visibility: auto; contain-intrinsic-size: auto 280px; }

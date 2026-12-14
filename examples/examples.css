@@ -127,3 +127,6 @@ html.ex-js-reveal .ex-reveal { transition: opacity .5s var(--ds-ease-out) calc(v
   .hub-card { grid-template-columns: 1fr; }
   .hub-art { min-height: 190px; max-height: 220px; }
 }
+
+/* Sections after the first screen are laid out only when they come near (see site.css). */
+.st-cv main > .ex-sec, .st-cv .sp-tabs { content-visibility: auto; contain-intrinsic-size: auto 800px; }

@@ -42,5 +42,9 @@
     items.forEach((el) => el.classList.contains("is-in") || io.observe(el));
   }
 
-  window.ex = { won, store, t, toast, clampStep, eul };
+  // Pages may be prerendered before the click. Anything that reads saved state (cart, saved stays, notes)
+  // starts at activation instead, so it shows what is saved now, not when the prerender began.
+  const ready = (fn) => (d.prerendering ? d.addEventListener("prerenderingchange", fn, { once: true }) : fn());
+
+  window.ex = { won, store, t, toast, clampStep, eul, ready };
 })();

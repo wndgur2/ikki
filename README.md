@@ -30,7 +30,9 @@
 | `scripts/build-examples.mjs` | 예시 사이트(`/examples/**`)를 한국어·영어로 생성 |
 | `scripts/i18n.mjs` | 언어별 경로, 공통 머리글·바닥글 |
 | `site/` | 사이트 공통 CSS·JS (언어 전환, 테마, 브랜드 색) |
+| `scripts/asset.mjs` | CSS·JS 주소에 내용 해시(`?v=`)를 붙이고, 미리 불러오기 규칙을 만듦 |
 | `scripts/measure.mjs` | 성능 측정 |
+| `scripts/measure-nav.mjs` | 링크를 누른 뒤 다음 페이지가 보이기까지 걸린 시간 측정 |
 | `docs/perf.md` | 최근 측정 결과 |
 
 ## 빌드와 측정
@@ -40,7 +42,16 @@ npm install
 npm run build      # Lightning CSS(Rust)로 묶고 압축
 npm run pages      # 홈·문서·예시·레이아웃 시안 HTML 생성
 npm run measure    # 저장소 루트를 http://localhost:4173/ 에 띄운 상태에서 실행 (문서 페이지와 홈을 잰다)
+npm run measure:nav  # 페이지 이동 시간. DS_URL=https://design-system-lime-zeta.vercel.app/ 로 배포본도 잰다
 ```
+
+## 페이지 이동
+
+- 페이지마다 같은 사이트 링크의 HTML을 바로 미리 받아 두고(Chromium의 speculation rules), 포인터가 올라간 링크는 미리 렌더링해 둡니다. Safari·Firefox는 링크에 포인터나 손가락이 닿을 때 HTML을 받아 둡니다.
+- CSS·JS 주소에는 내용 해시(`?v=`)가 붙고 1년 동안 캐시됩니다. 그래서 페이지를 옮겨도 다시 확인하는 요청이 없습니다. HTML은 60초 동안 캐시됩니다.
+- 화면 밖 섹션은 `content-visibility: auto`로 두어, 첫 화면에 보이는 부분만 계산합니다.
+- 이동할 때 머리글은 그대로 두고 본문만 살짝 밀리며 바뀝니다. 뒤로 가면 반대 방향으로 움직입니다. 상품·숙소 사진에 `data-vt="그 페이지 경로"`를 달면 목록의 사진이 상세 페이지 사진으로 이어집니다.
+- 미리 렌더링된 페이지는 방문자가 누르기 전에 만들어집니다. 그래서 장바구니처럼 저장된 값을 읽는 스크립트는 `window.ex.ready()` 안에서 시작해, 실제로 보여질 때 값을 읽습니다.
 
 ## 규칙
 

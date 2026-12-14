@@ -1,6 +1,7 @@
 // Build-time i18n. Every page is generated once per locale: Korean at the root, English under /en.
 // Usage: const t = makeT(loc); t("저장했어요", "Saved"). Links go through href(loc, path).
 import { svg as I } from "./icons.mjs";
+import { asset, speculation } from "./asset.mjs";
 
 export const LOCALES = ["ko", "en"];
 const NAME = { ko: "한국어", en: "English" };
@@ -20,13 +21,14 @@ export const head = ({ loc, path, title, desc = "", css = [], js = [], cls = "" 
 <title>${title}</title>
 ${desc ? `<meta name="description" content="${desc}">\n` : ""}${LOCALES.map((l) => `<link rel="alternate" hreflang="${l}" href="${href(l, path)}">`).join("\n")}
 <link rel="icon" href="/icons/leaf.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/dist/ds.min.css">
-<link rel="stylesheet" href="/site/site.css">
-${css.map((c) => `<link rel="stylesheet" href="${c}">`).join("\n")}
+<link rel="stylesheet" href="${asset("/dist/ds.min.css")}">
+<link rel="stylesheet" href="${asset("/site/site.css")}">
+${css.map((c) => `<link rel="stylesheet" href="${asset(c)}">`).join("\n")}
 <script>window.__lang=${JSON.stringify(Object.fromEntries(LOCALES.map((l) => [l, href(l, path)])))}</script>
-<script src="/site/site.js"></script>
-<script src="/dist/ds.js" defer></script>
-${js.map((s) => `<script src="${s}" defer></script>`).join("\n")}
+<script src="${asset("/site/site.js")}"></script>
+<script src="${asset("/dist/ds.js")}" defer></script>
+${js.map((s) => `<script src="${asset(s)}" defer></script>`).join("\n")}
+${speculation}
 </head>`;
 
 export const langSwitch = (loc, path) => `<nav class="st-lang" aria-label="${loc === "en" ? "Language" : "언어"}">${LOCALES.map((l) => `<a href="${href(l, path)}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === loc ? ' aria-current="true"' : ""}>${NAME[l]}</a>`).join("")}</nav>`;
