@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bento · 디자인 시스템 레이아웃 제안</title>
+<link rel="stylesheet" href="/dist/ds.min.css">
+<link rel="stylesheet" href="/layouts/layouts.css">
+<script src="/dist/ds.js" defer></script>
+</head>
+<body class="lx-bento">
+<header class="bt-top">
+  <a class="lx-brand" href="/"><span class="lx-mark"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg></span>디자인 시스템</a>
+  <div class="ds-seg lx-theme" role="radiogroup" aria-label="테마">
+  <label><input type="radio" name="theme" value="system" checked><span>시스템</span></label>
+  <label><input type="radio" name="theme" value="light"><span>라이트</span></label>
+  <label><input type="radio" name="theme" value="dark"><span>다크</span></label>
+</div>
+</header>
+<main class="bt-grid" data-spot>
+  <section class="bt t-hero" style="--i:0">
+    <p class="lx-eyebrow">Calm, rounded, fast</p>
+    <h1>깔끔하고,<br>둥글고, <em>빠르게.</em></h1>
+    <p class="ds-lead">따뜻한 종이색 위에 이끼색 하나. 모든 컴포넌트가 CSS만으로 움직입니다.</p>
+    <div class="ds-row"><a class="ds-btn ds-btn--primary ds-btn--lg" href="#bt-comp"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg>컴포넌트 보기</a><a class="ds-btn ds-btn--secondary ds-btn--lg" href="https://github.com/wndgur2/design-system">GitHub<svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a></div>
+  </section>
+  <section class="bt t-num" style="--i:1"><b>5.9<small>KB</small></b><span>CSS 전체 gzip</span></section>
+  <section class="bt t-num t-accent" style="--i:2"><b>60<small>fps</small></b><span>4배 느린 폰에서도</span></section>
+  <section class="bt t-color" style="--i:3">
+    <h2 class="bt-label">색</h2>
+    <div class="bt-sw"><span style="--c:var(--ds-accent)" title="accent #386F3B / #9CC68F"><i></i><code>accent</code></span><span style="--c:var(--ds-accent-soft)" title="accent-soft #E9F0E0 / #243020"><i></i><code>accent-soft</code></span><span style="--c:var(--ds-accent-ink)" title="accent-ink #2D5C30 / #B5D8A8"><i></i><code>accent-ink</code></span><span style="--c:var(--ds-ink)" title="ink #1F1C17 / #F1ECE2"><i></i><code>ink</code></span><span style="--c:var(--ds-ink-2)" title="ink-2 #5A5449 / #C2BAAB"><i></i><code>ink-2</code></span><span style="--c:var(--ds-surface-2)" title="surface-2 #ECE8DF / #28251F"><i></i><code>surface-2</code></span></div>
+  </section>
+  <section class="bt t-type" style="--i:4"><h2 class="bt-label">타이포</h2><p class="bt-aa">Aa<span>가</span></p><p class="ds-small ds-muted">시스템 글꼴 · 0KB · 한영 한 줄</p></section>
+  <section class="bt t-dark" style="--i:5">
+    <h2 class="bt-label">다크에서도</h2>
+    <div>
+  <label class="ds-toggle-row" for="bt-t-a"><span>푸시하면 자동 배포</span><input class="ds-switch" type="checkbox" role="switch" id="bt-t-a" checked></label>
+  <label class="ds-toggle-row" for="bt-t-b"><span>실패 알림 받기</span><input class="ds-switch" type="checkbox" role="switch" id="bt-t-b"></label>
+</div>
+    <div class="ds-progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="사용량"><span style="--value:.64"></span></div>
+  </section>
+  <section class="bt t-motion" style="--i:6"><h2 class="bt-label">모션</h2><div class="bt-orbit" aria-hidden="true"><i></i><i></i><i></i></div><p class="ds-small ds-muted">transform · opacity만</p></section>
+  <section class="bt t-tabs" id="bt-comp" style="--i:7"><h2 class="bt-label">탭</h2><div class="ds-tabs">
+  <div class="ds-seg" role="radiogroup" aria-label="프로젝트 보기">
+    <label><input type="radio" name="bt-tab" checked><span><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5L12 4l7.5 6.5V19a1 1 0 0 1-1 1H15v-5.5H9V20H5.5a1 1 0 0 1-1-1z"/></svg>개요</span></label>
+    <label><input type="radio" name="bt-tab"><span><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5a2.1 2.1 0 0 0 4 0"/></svg>활동</span></label>
+    <label><input type="radio" name="bt-tab"><span><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>설정</span></label>
+  </div>
+  <div class="ds-panels">
+    <p class="ds-muted">이번 주 배포 12회, 실패 0회. 평균 빌드 시간은 41초입니다.</p>
+    <p class="ds-muted">지민 님이 3분 전에 main에 푸시했습니다. 미리보기가 준비됐습니다.</p>
+    <p class="ds-muted">리전은 서울, 자동 배포는 켜져 있습니다.</p>
+  </div>
+</div></section>
+  <section class="bt t-alerts" style="--i:8"><h2 class="bt-label">알림</h2><div class="ds-row" style="--ds-gap:6px">
+  <button class="ds-btn ds-btn--sm ds-btn--secondary" data-lx-alert="bt-alerts" data-tone="success"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.25 12.25l2.5 2.5 5-5.25"/></svg>성공</button>
+  <button class="ds-btn ds-btn--sm ds-btn--secondary" data-lx-alert="bt-alerts" data-tone="warn"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.9a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/><path d="M12 9.75v4M12 16.75v.01"/></svg>주의</button>
+  <button class="ds-btn ds-btn--sm ds-btn--secondary" data-lx-alert="bt-alerts" data-tone="danger"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5"/></svg>오류</button>
+</div>
+<div class="ds-stack" id="bt-alerts" style="--ds-gap:10px">
+  <div class="ds-alert ds-alert--success" role="status"><strong>배포를 마쳤어요</strong><span>새 버전이 모든 리전에 적용되었습니다.</span><button class="ds-alert-close" data-ds-dismiss aria-label="닫기"></button></div>
+  <div class="ds-alert ds-alert--warn" role="status"><strong>사용량 80% 도달</strong><span>요금제를 올리거나 사용량을 줄여 주세요.</span><button class="ds-alert-close" data-ds-dismiss aria-label="닫기"></button></div>
+</div></section>
+  <section class="bt t-buttons" style="--i:9"><h2 class="bt-label">버튼</h2><div class="ds-row">
+  <button class="ds-btn ds-btn--primary"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>저장하기</button>
+  <button class="ds-btn ds-btn--soft"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>초대하기</button>
+  <button class="ds-btn ds-btn--secondary">취소</button>
+  <button class="ds-btn ds-btn--ghost">더 보기<svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></svg></button>
+</div><div class="ds-row" style="--ds-gap:6px">
+  <button class="ds-btn ds-btn--sm ds-btn--secondary" data-ds-toast="설정을 저장했어요" data-ds-tone="success"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.25 12.25l2.5 2.5 5-5.25"/></svg>토스트</button>
+  <button class="ds-btn ds-btn--sm ds-btn--secondary" data-ds-toast="링크를 복사했어요"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>링크 복사</button>
+  <button class="ds-btn ds-btn--sm ds-btn--danger" commandfor="lx-dlg" command="show-modal"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>삭제</button>
+</div></section>
+  <section class="bt t-form" style="--i:10"><h2 class="bt-label">입력</h2><div class="ds-field">
+  <label class="ds-label" for="bt-q">검색</label>
+  <span class="ds-input-icon"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M15.75 15.75L20 20"/></svg><input class="ds-input" id="bt-q" placeholder="Search projects"></span>
+</div><div class="ds-stack" style="--ds-gap:10px">
+  <label class="ds-check"><input type="checkbox" checked>주간 리포트 받기</label>
+  <label class="ds-check"><input type="checkbox">마케팅 소식 받기</label>
+  <label class="ds-check"><input type="radio" name="bt-ship" checked>일반 배송</label>
+  <label class="ds-check"><input type="radio" name="bt-ship">빠른 배송</label>
+</div></section>
+  <section class="bt t-icons" style="--i:11"><h2 class="bt-label">아이콘 24</h2><div class="bt-icons"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M15.75 15.75L20 20"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5L12 4l7.5 6.5V19a1 1 0 0 1-1 1H15v-5.5H9V20H5.5a1 1 0 0 1-1-1z"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.75"/><path d="M4.75 20a7.25 7.25 0 0 1 14.5 0"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5a2.1 2.1 0 0 0 4 0"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.5"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.75 12S6.2 5.75 12 5.75 21.25 12 21.25 12 17.8 18.25 12 18.25 2.75 12 2.75 12z"/><circle cx="12" cy="12" r="2.75"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.25M12 7.75v.01"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></div></section>
+  <section class="bt t-radius" style="--i:12"><h2 class="bt-label">모서리</h2><div class="bt-nest" aria-hidden="true"><i></i><i></i><i></i></div><p class="ds-small ds-muted">연속 곡선 · 높이의 34%</p></section>
+  <section class="bt t-badges" style="--i:13"><h2 class="bt-label">상태</h2><div class="ds-row" style="--ds-gap:6px">
+  <span class="ds-badge ds-badge--accent ds-badge--dot">운영 중</span>
+  <span class="ds-badge ds-badge--info">검토 중</span>
+  <span class="ds-badge ds-badge--warn">대기</span>
+  <span class="ds-badge ds-badge--danger">실패</span>
+  <span class="ds-badge ds-badge--accent"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Verified</span>
+</div><div class="ds-stack" style="--ds-gap:12px">
+  <div class="ds-progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="사용량"><span style="--value:.64"></span></div>
+  <div class="ds-progress ds-progress--indeterminate" role="progressbar" aria-label="불러오는 중"><span></span></div>
+</div></section>
+</main>
+<dialog class="ds-dialog" id="lx-dlg" closedby="any" aria-labelledby="lx-dlg-t">
+  <h2 id="lx-dlg-t">프로젝트를 삭제할까요?</h2>
+  <p>‘새싹 마켓’과 배포 기록이 모두 삭제됩니다. 되돌릴 수 없습니다.</p>
+  <div class="ds-dialog-actions">
+    <button class="ds-btn ds-btn--secondary" commandfor="lx-dlg" command="close">취소</button>
+    <button class="ds-btn ds-btn--danger" commandfor="lx-dlg" command="close" data-ds-toast="프로젝트를 삭제했어요"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>삭제</button>
+  </div>
+</dialog>
+<nav class="lx-switch" aria-label="레이아웃 제안">
+  <a class="lx-switch-btn" href="/layouts/canvas.html" aria-label="이전 제안: 무한 캔버스"><svg class="ds-icon" style="transform:scaleX(-1)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></svg></a>
+  <a class="lx-switch-name" href="/layouts/"><b>1/5</b> 벤토 그리드</a>
+  <a class="lx-switch-btn" href="/layouts/chapters.html" aria-label="다음 제안: 가로 챕터"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></svg></a>
+</nav>
+<script src="/layouts/js/common.js" defer></script>
+<script src="/layouts/js/bento.js" defer></script>
+</body>
+</html>
