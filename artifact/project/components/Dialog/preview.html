@@ -1,0 +1,21 @@
+<!-- @dsCard group="Overlays" height=340 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dialog — preview</title>
+<style>body{margin:0}.pv{padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{flex-direction:column;align-items:stretch}</style>
+</head>
+<body>
+<div class="pv">
+  <button class="ds-btn ds-btn--danger" commandfor="dlg" command="show-modal"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>프로젝트 삭제</button>
+  <span class="ds-muted ds-small">눌러서 열어 보세요. 폭이 600px보다 좁으면 아래에서 올라옵니다.</span>
+</div>
+<dialog class="ds-dialog" id="dlg" closedby="any" aria-labelledby="dlg-t">
+  <h2 id="dlg-t">프로젝트를 삭제할까요?</h2>
+  <p>‘새싹 마켓’과 배포 기록이 모두 삭제됩니다. 되돌릴 수 없습니다.</p>
+  <div class="ds-dialog-actions">
+    <button class="ds-btn ds-btn--secondary" commandfor="dlg" command="close">취소</button>
+    <button class="ds-btn ds-btn--danger" commandfor="dlg" command="close">삭제</button>
+  </div>
+</dialog>
+</body>
+</html>

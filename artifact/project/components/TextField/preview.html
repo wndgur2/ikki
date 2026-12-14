@@ -1,0 +1,28 @@
+<!-- @dsCard group="Forms" height=480 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TextField — preview</title>
+<style>body{margin:0}.pv{padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{flex-direction:column;align-items:stretch}</style>
+</head>
+<body>
+<div class="pv col" style="gap:16px;max-width:420px">
+  <div class="ds-field">
+    <label class="ds-label" for="email">이메일</label>
+    <input class="ds-input" id="email" type="email" placeholder="name@example.com" required>
+    <p class="ds-hint">잘못된 형식을 넣고 다른 곳을 누르면 오류로 표시됩니다.</p>
+  </div>
+  <div class="ds-field">
+    <label class="ds-label" for="q">검색</label>
+    <span class="ds-input-icon"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M15.75 15.75L20 20"/></svg><input class="ds-input" id="q" type="search" placeholder="Search projects"></span>
+  </div>
+  <div class="ds-field">
+    <label class="ds-label" for="plan">요금제</label>
+    <select class="ds-select" id="plan"><option>무료</option><option>프로</option><option>팀</option></select>
+  </div>
+  <div class="ds-field">
+    <label class="ds-label" for="memo">메모</label>
+    <textarea class="ds-textarea" id="memo" placeholder="자유롭게 적어 주세요"></textarea>
+  </div>
+</div>
+</body>
+</html>

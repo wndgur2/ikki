@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 시스템 시안</title>
+<meta name="claude:search" content="웹과 모바일용 디자인 시스템의 레퍼런스 페이지입니다. 따뜻한 이끼색 강조색, 둥근 모서리, 부드러운 애니메이션을 가진 토큰과 버튼, 입력창, 스위치, 탭, 대화상자, 토스트 같은 컴포넌트를 직접 눌러 볼 수 있습니다. 스타일 가이드, UI 키트, 컴포넌트 라이브러리와 비슷합니다.">
+<link rel="stylesheet" href="dist/ds.min.css">
+<script src="dist/ds.js" defer></script>
+<style>
+  .top { position: sticky; top: 0; z-index: 50; background: var(--ds-bg); border-bottom: 1px solid var(--ds-border); }
+  .top-in { display: flex; align-items: center; gap: var(--ds-space-4); min-height: 3.75rem; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+  .brand-mark { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 9px; corner-shape: superellipse(1.5); background: var(--ds-accent); color: var(--ds-on-accent); }
+  .brand-mark .ds-icon { width: 1.1rem; height: 1.1rem; }
+  .nav { display: flex; gap: var(--ds-space-1); overflow-x: auto; scrollbar-width: none; flex: 1; }
+  .nav a { flex: none; padding: 8px 12px; border-radius: var(--ds-radius-sm); color: var(--ds-ink-2); font-size: var(--ds-text-sm); font-weight: 600; text-decoration: none; }
+  .nav a:hover { background: var(--ds-surface-2); color: var(--ds-ink); }
+  html { scroll-padding-top: 5rem; }
+  @media (max-width: 759px) {
+    .top-in { flex-wrap: wrap; justify-content: space-between; gap: 0 var(--ds-space-3); padding-top: 8px; }
+    .top .ds-seg { flex: none; }
+    .nav { order: 3; flex-basis: 100%; margin-inline: -12px; }
+    .brand .ds-badge { display: none; }
+    html { scroll-padding-top: 7.5rem; }
+    .stat { padding: var(--ds-space-3); }
+    .stat span { display: block; font-size: var(--ds-text-xs); line-height: 1.4; }
+  }
+
+  .band { padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .band + .band { border-top: 1px solid var(--ds-border); }
+  .band-head { display: grid; gap: var(--ds-space-2); margin-bottom: var(--ds-space-8); max-width: 40rem; }
+
+  .hero { background: var(--ds-surface); }
+  .hero-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 1.05fr; } }
+  .hero h1 { margin-bottom: var(--ds-space-5); }
+  .eyebrow { margin-bottom: var(--ds-space-3); color: var(--ds-accent-ink); font-size: var(--ds-text-sm); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-3); margin-top: var(--ds-space-8); }
+  .stat { padding: var(--ds-space-4); border-radius: var(--ds-radius-md); background: var(--ds-raised); border: 1px solid var(--ds-border); }
+  .stat b { display: block; font-size: var(--ds-text-2xl); letter-spacing: -.03em; color: var(--ds-accent-ink); line-height: 1.1; }
+  .stat span { font-size: var(--ds-text-sm); color: var(--ds-ink-2); }
+
+  .mock { position: relative; }
+  .mock > .ds-card { box-shadow: var(--ds-shadow-lg); border-radius: var(--ds-radius-xl); gap: var(--ds-space-5); }
+  .mock-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-3); }
+  .mock-head h3 { font-size: var(--ds-text-lg); }
+  .mock-two { display: grid; gap: var(--ds-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+  .usage { display: grid; gap: var(--ds-space-2); }
+  .usage div { display: flex; justify-content: space-between; font-size: var(--ds-text-sm); color: var(--ds-ink-2); }
+  .mock-foot { display: flex; gap: var(--ds-space-2); justify-content: flex-end; flex-wrap: wrap; }
+  .float { position: absolute; right: -1rem; top: -1.5rem; display: none; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--ds-radius-full); background: var(--ds-raised); border: 1px solid var(--ds-border); box-shadow: var(--ds-shadow-md); font-size: var(--ds-text-sm); font-weight: 600; }
+  @media (min-width: 1100px) { .float { display: flex; } }
+
+  .swatches { --ds-min: 10rem; }
+  .sw { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); overflow: hidden; background: var(--ds-raised); }
+  .sw > div { height: 4.5rem; border-bottom: 1px solid var(--ds-border); }
+  .sw p { padding: 10px 12px; font-size: var(--ds-text-sm); line-height: 1.4; }
+  .sw code { display: block; color: var(--ds-ink-3); font-size: var(--ds-text-xs); }
+
+  .type-row { display: grid; gap: var(--ds-space-1) var(--ds-space-6); padding-block: var(--ds-space-4); border-bottom: 1px solid var(--ds-border); align-items: baseline; }
+  @media (min-width: 700px) { .type-row { grid-template-columns: 10rem minmax(0, 1fr); } }
+  .type-row code { color: var(--ds-ink-3); font-size: var(--ds-text-xs); }
+  .type-row p { line-height: 1.2; letter-spacing: -.02em; font-weight: 700; overflow-wrap: anywhere; }
+  .type-row p.body { font-weight: 400; letter-spacing: 0; line-height: 1.6; }
+  .type-row .ko { color: var(--ds-ink-2); }
+
+  .split { display: grid; gap: var(--ds-space-8); }
+  @media (min-width: 800px) { .split { grid-template-columns: 1fr 1fr; } }
+  .space-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: var(--ds-space-3); font-size: var(--ds-text-sm); color: var(--ds-ink-2); padding-block: 4px; }
+  .space-row i { display: block; height: .75rem; border-radius: 3px; background: var(--ds-accent); }
+  .radii { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: var(--ds-space-3); }
+  .radii div { corner-shape: superellipse(1.5); aspect-ratio: 1; display: grid; place-items: end start; padding: 10px; background: var(--ds-accent-soft); color: var(--ds-accent-ink); border: 1.5px solid var(--ds-accent); font-size: var(--ds-text-xs); font-weight: 600; }
+
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--ds-space-2); }
+  .ic { display: grid; justify-items: center; gap: 10px; padding: var(--ds-space-4) 8px var(--ds-space-3); border-radius: var(--ds-radius-md); corner-shape: superellipse(1.5); color: var(--ds-ink); }
+  .ic:hover { background: var(--ds-surface); }
+  .ic .ds-icon { width: 24px; height: 24px; }
+  .ic span { font-size: var(--ds-text-xs); color: var(--ds-ink-3); font-family: var(--ds-mono); }
+  .lanes { display: grid; gap: var(--ds-space-3); }
+  .lane { container-type: inline-size; display: grid; gap: 6px; }
+  .lane > span { font-size: var(--ds-text-sm); color: var(--ds-ink-2); }
+  .lane > div { height: 3rem; padding: 6px; border-radius: var(--ds-radius-full); background: var(--ds-surface-2); }
+  .lane i { display: block; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ds-accent); }
+  .lane:nth-child(1) i { transition: transform var(--ds-dur-1) var(--ds-ease); }
+  .lane:nth-child(2) i { transition: transform var(--ds-dur-2) var(--ds-ease); }
+  .lane:nth-child(3) i { transition: transform var(--ds-dur-3) var(--ds-ease); }
+  .lane:nth-child(4) i { transition: transform var(--ds-dur-3) var(--ds-ease-spring); }
+  .motion:has(#motion-go:checked) .lane i { transform: translateX(calc(100cqw - 2.25rem - 12px)); }
+
+  .specimens { --ds-min: 20rem; --ds-gap: var(--ds-space-5); }
+  .spec { gap: var(--ds-space-5); }
+  .spec h3 { font-size: var(--ds-text-lg); }
+  .spec-label { font-size: var(--ds-text-xs); color: var(--ds-ink-3); font-weight: 600; margin-bottom: calc(var(--ds-space-2) * -1); }
+  .wide { grid-column: 1 / -1; }
+
+  pre { margin: 0; padding: var(--ds-space-5); overflow-x: auto; border-radius: var(--ds-radius-md); background: var(--ds-surface-2); font-size: var(--ds-text-sm); line-height: 1.6; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); }
+  table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--ds-border); vertical-align: top; }
+  th { color: var(--ds-ink-2); font-weight: 600; background: var(--ds-surface); }
+  tr:last-child td { border-bottom: 0; }
+  td b { color: var(--ds-accent-ink); }
+  .cx { display: inline-grid; place-items: center; min-width: 3.5rem; height: 2rem; padding: 0 10px; border-radius: 8px; border: 1px solid var(--ds-border); font-weight: 600; }
+  .cx i { width: 1.25rem; height: 1.25rem; border: 2px solid; border-radius: 6px; }
+  footer { padding-block: var(--ds-space-8); color: var(--ds-ink-3); font-size: var(--ds-text-sm); border-top: 1px solid var(--ds-border); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="ds-container top-in">
+    <span class="brand"><span class="brand-mark"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg></span>디자인 시스템 <span class="ds-badge ds-badge--accent">v0.2 시안</span></span>
+    <nav class="nav" aria-label="섹션">
+      <a href="#color">색</a><a href="#type">타이포</a><a href="#icons">아이콘</a><a href="#space">간격·라운드</a><a href="#motion">모션</a><a href="#components">컴포넌트</a><a href="#usage">사용법</a><a href="#perf">성능</a>
+    </nav>
+    <div class="ds-seg" role="radiogroup" aria-label="테마" id="theme-seg">
+      <label><input type="radio" name="theme" value="system" checked><span>시스템</span></label>
+      <label><input type="radio" name="theme" value="light"><span>라이트</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>다크</span></label>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band hero">
+    <div class="ds-container hero-grid">
+      <div>
+        <p class="eyebrow">Calm, rounded, fast</p>
+        <h1 class="ds-display">깔끔하고, 둥글고, 빠른 인터페이스</h1>
+        <p class="ds-lead">따뜻한 종이색 바탕과 차분한 이끼색 강조 하나, 부드러운 모션으로 만든 웹 디자인 시스템입니다. 모든 컴포넌트는 CSS만으로 동작하고, 애니메이션은 transform과 opacity만 씁니다.</p>
+        <div class="stats">
+          <div class="stat"><b data-size="css">5.8KB</b><span>CSS 전체 (gzip)</span></div>
+          <div class="stat"><b data-size="js">1.7KB</b><span>선택 JS (gzip)</span></div>
+          <div class="stat"><b>0KB</b><span>웹폰트 다운로드</span></div>
+        </div>
+      </div>
+
+      <div class="mock">
+        <div class="float"><span class="ds-avatars"><span class="ds-avatar" style="--ds-avatar:1.75rem">지</span><span class="ds-avatar" style="--ds-avatar:1.75rem">민</span></span>2명이 함께 편집 중</div>
+        <form class="ds-card" onsubmit="return false">
+          <div class="mock-head">
+            <h3>프로젝트 설정</h3>
+            <span class="ds-badge ds-badge--accent ds-badge--dot">운영 중</span>
+          </div>
+          <div class="mock-two">
+            <div class="ds-field">
+              <label class="ds-label" for="m-name">프로젝트 이름</label>
+              <input class="ds-input" id="m-name" value="새싹 마켓">
+            </div>
+            <div class="ds-field">
+              <label class="ds-label" for="m-region">리전</label>
+              <select class="ds-select" id="m-region"><option>서울</option><option>도쿄</option><option>싱가포르</option></select>
+            </div>
+          </div>
+          <div>
+            <label class="ds-toggle-row" for="m-deploy"><span>main 브랜치에 푸시하면 자동 배포</span><input class="ds-switch" type="checkbox" role="switch" id="m-deploy" checked></label>
+            <label class="ds-toggle-row" for="m-alert"><span>배포 실패 알림 받기</span><input class="ds-switch" type="checkbox" role="switch" id="m-alert"></label>
+          </div>
+          <div class="usage">
+            <div><span>이번 달 사용량</span><span>64%</span></div>
+            <div class="ds-progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="이번 달 사용량"><span style="--value:.64"></span></div>
+          </div>
+          <div class="mock-foot">
+            <button class="ds-btn ds-btn--secondary" type="reset">되돌리기</button>
+            <button class="ds-btn ds-btn--primary" type="button" data-ds-toast="설정을 저장했어요" data-ds-tone="success"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>저장</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="color">
+    <div class="ds-container">
+      <div class="band-head">
+        <h2 class="ds-h1">색</h2>
+        <p class="ds-muted">바탕은 따뜻한 종이색, 강조는 형광기 없는 이끼색 하나입니다. 녹색은 행동과 상태에만 씁니다. 각 칸의 값은 라이트 / 다크이고, 아래 표의 조합은 모두 WCAG AA를 넘습니다.</p>
+      </div>
+      <div class="ds-grid swatches">
+        <div class="sw"><div style="background:var(--ds-accent)"></div><p>accent<code>#386F3B / #9CC68F</code></p></div>
+        <div class="sw"><div style="background:var(--ds-accent-soft)"></div><p>accent-soft<code>#E9F0E0 / #243020</code></p></div>
+        <div class="sw"><div style="background:var(--ds-accent-ink)"></div><p>accent-ink<code>#2D5C30 / #B5D8A8</code></p></div>
+        <div class="sw"><div style="background:var(--ds-ink)"></div><p>ink<code>#1F1C17 / #F1ECE2</code></p></div>
+        <div class="sw"><div style="background:var(--ds-ink-2)"></div><p>ink-2<code>#5A5449 / #C2BAAB</code></p></div>
+        <div class="sw"><div style="background:var(--ds-ink-3)"></div><p>ink-3<code>#6F685B / #A79F90</code></p></div>
+        <div class="sw"><div style="background:var(--ds-bg)"></div><p>bg<code>#FCFAF6 / #171511</code></p></div>
+        <div class="sw"><div style="background:var(--ds-surface)"></div><p>surface<code>#F5F2EB / #1E1B16</code></p></div>
+        <div class="sw"><div style="background:var(--ds-surface-2)"></div><p>surface-2<code>#ECE8DF / #28251F</code></p></div>
+        <div class="sw"><div style="background:var(--ds-raised)"></div><p>raised<code>#FFFFFF / #221F1A</code></p></div>
+        <div class="sw"><div style="background:var(--ds-border-strong)"></div><p>border-strong<code>#857E70 / #7A7365</code></p></div>
+        <div class="sw"><div style="background:var(--ds-inverse)"></div><p>inverse<code>#2A2620 / #F1ECE2</code></p></div>
+        <div class="sw"><div style="background:var(--ds-danger)"></div><p>danger<code>#B3402B / #E8907A</code></p></div>
+        <div class="sw"><div style="background:var(--ds-danger-soft)"></div><p>danger-soft<code>#F8E9E3 / #35201A</code></p></div>
+        <div class="sw"><div style="background:var(--ds-warn-soft)"></div><p>warn-soft<code>#F6EDD8 / #33291A</code></p></div>
+        <div class="sw"><div style="background:var(--ds-info-soft)"></div><p>info-soft<code>#E6EEF3 / #1C2A33</code></p></div>
+      </div>
+      <h3 class="ds-h3" style="margin:var(--ds-space-12) 0 var(--ds-space-4)">대비 검증</h3>
+      <div class="table-wrap">
+        <table id="contrast-table">
+          <thead><tr><th>글자·선</th><th>바탕</th><th>예시</th><th>기준</th><th>라이트</th><th>다크</th></tr></thead>
+          <tbody>
+            <tr><td><code>ink</code></td><td><code>bg</code></td><td><span class="cx" style="background:var(--ds-bg);color:var(--ds-ink)">Aa 가</span></td><td>4.5:1 글자</td><td><b>16.29</b></td><td><b>15.49</b></td></tr>
+            <tr><td><code>ink-2</code></td><td><code>bg</code></td><td><span class="cx" style="background:var(--ds-bg);color:var(--ds-ink-2)">Aa 가</span></td><td>4.5:1 글자</td><td><b>7.2</b></td><td><b>9.47</b></td></tr>
+            <tr><td><code>ink</code></td><td><code>surface</code></td><td><span class="cx" style="background:var(--ds-surface);color:var(--ds-ink)">Aa 가</span></td><td>4.5:1 글자</td><td><b>15.19</b></td><td><b>14.58</b></td></tr>
+            <tr><td><code>ink-2</code></td><td><code>surface</code></td><td><span class="cx" style="background:var(--ds-surface);color:var(--ds-ink-2)">Aa 가</span></td><td>4.5:1 글자</td><td><b>6.71</b></td><td><b>8.91</b></td></tr>
+            <tr><td><code>ink</code></td><td><code>surface-2</code></td><td><span class="cx" style="background:var(--ds-surface-2);color:var(--ds-ink)">Aa 가</span></td><td>4.5:1 글자</td><td><b>13.89</b></td><td><b>12.98</b></td></tr>
+            <tr><td><code>ink-2</code></td><td><code>surface-2</code></td><td><span class="cx" style="background:var(--ds-surface-2);color:var(--ds-ink-2)">Aa 가</span></td><td>4.5:1 글자</td><td><b>6.14</b></td><td><b>7.93</b></td></tr>
+            <tr><td><code>ink</code></td><td><code>raised</code></td><td><span class="cx" style="background:var(--ds-raised);color:var(--ds-ink)">Aa 가</span></td><td>4.5:1 글자</td><td><b>16.98</b></td><td><b>13.95</b></td></tr>
+            <tr><td><code>ink-2</code></td><td><code>raised</code></td><td><span class="cx" style="background:var(--ds-raised);color:var(--ds-ink-2)">Aa 가</span></td><td>4.5:1 글자</td><td><b>7.5</b></td><td><b>8.53</b></td></tr>
+            <tr><td><code>ink-3</code></td><td><code>bg</code></td><td><span class="cx" style="background:var(--ds-bg);color:var(--ds-ink-3)">Aa 가</span></td><td>4.5:1 글자</td><td><b>5.29</b></td><td><b>6.95</b></td></tr>
+            <tr><td><code>ink-3</code></td><td><code>raised</code></td><td><span class="cx" style="background:var(--ds-raised);color:var(--ds-ink-3)">Aa 가</span></td><td>4.5:1 글자</td><td><b>5.52</b></td><td><b>6.26</b></td></tr>
+            <tr><td><code>ink-3</code></td><td><code>surface</code></td><td><span class="cx" style="background:var(--ds-surface);color:var(--ds-ink-3)">Aa 가</span></td><td>4.5:1 글자</td><td><b>4.93</b></td><td><b>6.54</b></td></tr>
+            <tr><td><code>on-accent</code></td><td><code>accent</code></td><td><span class="cx" style="background:var(--ds-accent);color:var(--ds-on-accent)">Aa 가</span></td><td>4.5:1 글자</td><td><b>5.99</b></td><td><b>8.47</b></td></tr>
+            <tr><td><code>accent-ink</code></td><td><code>accent-soft</code></td><td><span class="cx" style="background:var(--ds-accent-soft);color:var(--ds-accent-ink)">Aa 가</span></td><td>4.5:1 글자</td><td><b>6.71</b></td><td><b>8.79</b></td></tr>
+            <tr><td><code>accent-ink</code></td><td><code>bg</code></td><td><span class="cx" style="background:var(--ds-bg);color:var(--ds-accent-ink)">Aa 가</span></td><td>4.5:1 글자</td><td><b>7.5</b></td><td><b>11.59</b></td></tr>
+            <tr><td><code>accent-ink</code></td><td><code>raised</code></td><td><span class="cx" style="background:var(--ds-raised);color:var(--ds-accent-ink)">Aa 가</span></td><td>4.5:1 글자</td><td><b>7.82</b></td><td><b>10.44</b></td></tr>
+            <tr><td><code>on-danger</code></td><td><code>danger</code></td><td><span class="cx" style="background:var(--ds-danger);color:var(--ds-on-danger)">Aa 가</span></td><td>4.5:1 글자</td><td><b>5.7</b></td><td><b>7.44</b></td></tr>
+            <tr><td><code>danger-ink</code></td><td><code>danger-soft</code></td><td><span class="cx" style="background:var(--ds-danger-soft);color:var(--ds-danger-ink)">Aa 가</span></td><td>4.5:1 글자</td><td><b>6.1</b></td><td><b>8.18</b></td></tr>
+            <tr><td><code>danger-ink</code></td><td><code>raised</code></td><td><span class="cx" style="background:var(--ds-raised);color:var(--ds-danger-ink)">Aa 가</span></td><td>4.5:1 글자</td><td><b>7.22</b></td><td><b>8.78</b></td></tr>
+            <tr><td><code>warn-ink</code></td><td><code>warn-soft</code></td><td><span class="cx" style="background:var(--ds-warn-soft);color:var(--ds-warn-ink)">Aa 가</span></td><td>4.5:1 글자</td><td><b>5.81</b></td><td><b>8.48</b></td></tr>
+            <tr><td><code>info-ink</code></td><td><code>info-soft</code></td><td><span class="cx" style="background:var(--ds-info-soft);color:var(--ds-info-ink)">Aa 가</span></td><td>4.5:1 글자</td><td><b>6.3</b></td><td><b>8.18</b></td></tr>
+            <tr><td><code>on-inverse</code></td><td><code>inverse</code></td><td><span class="cx" style="background:var(--ds-inverse);color:var(--ds-on-inverse)">Aa 가</span></td><td>4.5:1 글자</td><td><b>13.58</b></td><td><b>14.42</b></td></tr>
+            <tr><td><code>inverse-ok</code></td><td><code>inverse</code></td><td><span class="cx" style="background:var(--ds-inverse)"><i style="border-color:var(--ds-inverse-ok)"></i></span></td><td>3:1 선·아이콘</td><td><b>7.8</b></td><td><b>5.09</b></td></tr>
+            <tr><td><code>inverse-bad</code></td><td><code>inverse</code></td><td><span class="cx" style="background:var(--ds-inverse)"><i style="border-color:var(--ds-inverse-bad)"></i></span></td><td>3:1 선·아이콘</td><td><b>6.23</b></td><td><b>4.84</b></td></tr>
+            <tr><td><code>border-strong</code></td><td><code>raised</code></td><td><span class="cx" style="background:var(--ds-raised)"><i style="border-color:var(--ds-border-strong)"></i></span></td><td>3:1 선·아이콘</td><td><b>4.03</b></td><td><b>3.49</b></td></tr>
+            <tr><td><code>border-strong</code></td><td><code>bg</code></td><td><span class="cx" style="background:var(--ds-bg)"><i style="border-color:var(--ds-border-strong)"></i></span></td><td>3:1 선·아이콘</td><td><b>3.86</b></td><td><b>3.88</b></td></tr>
+            <tr><td><code>border-strong</code></td><td><code>surface-2</code></td><td><span class="cx" style="background:var(--ds-surface-2)"><i style="border-color:var(--ds-border-strong)"></i></span></td><td>3:1 선·아이콘</td><td><b>3.29</b></td><td><b>3.25</b></td></tr>
+            <tr><td><code>accent</code></td><td><code>raised</code></td><td><span class="cx" style="background:var(--ds-raised)"><i style="border-color:var(--ds-accent)"></i></span></td><td>3:1 선·아이콘</td><td><b>5.99</b></td><td><b>8.51</b></td></tr>
+            <tr><td><code>accent</code></td><td><code>bg</code></td><td><span class="cx" style="background:var(--ds-bg)"><i style="border-color:var(--ds-accent)"></i></span></td><td>3:1 선·아이콘</td><td><b>5.75</b></td><td><b>9.45</b></td></tr>
+            <tr><td><code>accent</code></td><td><code>surface-2</code></td><td><span class="cx" style="background:var(--ds-surface-2)"><i style="border-color:var(--ds-accent)"></i></span></td><td>3:1 선·아이콘</td><td><b>4.9</b></td><td><b>7.92</b></td></tr>
+            <tr><td><code>danger</code></td><td><code>raised</code></td><td><span class="cx" style="background:var(--ds-raised)"><i style="border-color:var(--ds-danger)"></i></span></td><td>3:1 선·아이콘</td><td><b>5.7</b></td><td><b>6.8</b></td></tr>
+            <tr><td><code>focus</code></td><td><code>bg</code></td><td><span class="cx" style="background:var(--ds-bg)"><i style="border-color:var(--ds-focus)"></i></span></td><td>3:1 선·아이콘</td><td><b>5.75</b></td><td><b>11.59</b></td></tr>
+            <tr><td><code>focus</code></td><td><code>raised</code></td><td><span class="cx" style="background:var(--ds-raised)"><i style="border-color:var(--ds-focus)"></i></span></td><td>3:1 선·아이콘</td><td><b>5.99</b></td><td><b>10.44</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ds-muted ds-small" style="margin-top:var(--ds-space-3)">글자는 4.5:1, 입력창 테두리·아이콘·포커스 링은 3:1(WCAG 1.4.11)이 기준입니다. 값은 <code>npm run measure</code>가 tokens.css에서 계산한 것입니다.</p>
+    </div>
+  </section>
+
+  <section class="band" id="type">
+    <div class="ds-container">
+      <div class="band-head">
+        <h2 class="ds-h1">타이포</h2>
+        <p class="ds-muted">한글과 영문을 같은 줄에 섞어도 높이와 굵기가 맞도록, 기기에 있는 글꼴을 씁니다(Pretendard가 설치돼 있으면 Pretendard, 영문은 SF·Segoe UI·Roboto). 큰 제목은 화면 폭에 따라 부드럽게 줄어듭니다.</p>
+      </div>
+      <div class="type-row"><code>display · 36–60px</code><p style="font-size:var(--ds-text-4xl)">Calm by design<br><span class="ko">차분하게 반응하는 화면</span></p></div>
+      <div class="type-row"><code>h1 · 30–44px</code><p style="font-size:var(--ds-text-3xl)">Build faster, 더 빠르게</p></div>
+      <div class="type-row"><code>h2 · 24–32px</code><p style="font-size:var(--ds-text-2xl)">Project settings · 프로젝트 설정</p></div>
+      <div class="type-row"><code>h3 · 20–24px</code><p style="font-size:var(--ds-text-xl)">Deploy on push · 푸시하면 배포</p></div>
+      <div class="type-row"><code>lead · 18px</code><p class="body ds-muted" style="font-size:var(--ds-text-lg)">A small, warm design system for the web. 작은 화면에서도 같은 코드로 동작합니다.</p></div>
+      <div class="type-row"><code>body · 16px / 1.6</code><p class="body" style="font-size:var(--ds-text-md)">본문은 16px, 줄 간격 1.6입니다. Mixed text like “API 키 3개, 99.9% uptime” keeps one baseline. 숫자는 <span style="font-variant-numeric:tabular-nums">tabular-nums</span>로 자릿수를 맞춥니다: 1,234,567 / 8,910.</p></div>
+      <div class="type-row"><code>label · 14px 600</code><p class="body" style="font-size:var(--ds-text-sm);font-weight:600">Email address · 이메일 주소</p></div>
+      <div class="type-row"><code>caption · 12px 600</code><p class="body" style="font-size:var(--ds-text-xs);font-weight:600;letter-spacing:.02em">LIVE · 운영 중 · v0.2</p></div>
+      <div class="type-row"><code>mono · 14px</code><p class="body" style="font-family:var(--ds-mono);font-size:var(--ds-text-sm)">npm run build → dist/ds.min.css (5.8KB gzip)</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="space">
+    <div class="ds-container">
+      <div class="band-head">
+        <h2 class="ds-h1">간격·라운드</h2>
+        <p class="ds-muted">간격은 4px 단위입니다. 모서리는 작은 요소일수록 덜, 큰 표면일수록 더 둥글게 합니다. 지원하는 브라우저(Chrome 139+)에서는 원호 대신 곡률이 서서히 변하는 연속 곡선(superellipse)으로 그립니다.</p>
+      </div>
+      <div class="split">
+        <div>
+          <div class="space-row"><span>space-1 · 4</span><i style="width:4px"></i></div>
+          <div class="space-row"><span>space-2 · 8</span><i style="width:8px"></i></div>
+          <div class="space-row"><span>space-3 · 12</span><i style="width:12px"></i></div>
+          <div class="space-row"><span>space-4 · 16</span><i style="width:16px"></i></div>
+          <div class="space-row"><span>space-6 · 24</span><i style="width:24px"></i></div>
+          <div class="space-row"><span>space-8 · 32</span><i style="width:32px"></i></div>
+          <div class="space-row"><span>space-12 · 48</span><i style="width:48px"></i></div>
+          <div class="space-row"><span>space-16 · 64</span><i style="width:64px"></i></div>
+        </div>
+        <div class="radii">
+          <div style="border-radius:var(--ds-radius-xs)">xs · 6</div>
+          <div style="border-radius:var(--ds-radius-sm)">sm · 10</div>
+          <div style="border-radius:var(--ds-radius-md)">md · 14</div>
+          <div style="border-radius:var(--ds-radius-lg)">lg · 20</div>
+          <div style="border-radius:var(--ds-radius-xl)">xl · 28</div>
+          <div style="border-radius:var(--ds-radius-full);place-items:center">full</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="icons">
+    <div class="ds-container">
+      <div class="band-head">
+        <h2 class="ds-h1">아이콘</h2>
+        <p class="ds-muted">24px 격자, 1.75px 선, 둥근 끝으로 그린 24개입니다. 글자색(<code>currentColor</code>)을 따르고, 글자 크기에 맞춰 커집니다. <code>icons/*.svg</code>를 그대로 넣거나 <code>&lt;svg class="ds-icon"&gt;</code>로 씁니다. 장식이면 <code>aria-hidden</code>, 버튼에 아이콘만 있으면 <code>aria-label</code>을 붙입니다.</p>
+      </div>
+      <div class="icons">
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>check</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>plus</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg><span>minus</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span>close</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg><span>chevron-down</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></svg><span>chevron-right</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span>arrow-right</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M15.75 15.75L20 20"/></svg><span>search</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>menu</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5L12 4l7.5 6.5V19a1 1 0 0 1-1 1H15v-5.5H9V20H5.5a1 1 0 0 1-1-1z"/></svg><span>home</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.75"/><path d="M4.75 20a7.25 7.25 0 0 1 14.5 0"/></svg><span>user</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5a2.1 2.1 0 0 0 4 0"/></svg><span>bell</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>settings</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>calendar</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span>copy</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.5"/></svg><span>share</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span>external</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg><span>trash</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.75 12S6.2 5.75 12 5.75 21.25 12 21.25 12 17.8 18.25 12 18.25 2.75 12 2.75 12z"/><circle cx="12" cy="12" r="2.75"/></svg><span>eye</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.25M12 7.75v.01"/></svg><span>info</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.25 12.25l2.5 2.5 5-5.25"/></svg><span>check-circle</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.9a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/><path d="M12 9.75v4M12 16.75v.01"/></svg><span>alert-triangle</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5"/></svg><span>x-circle</span></div>
+        <div class="ic"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg><span>leaf</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band motion" id="motion">
+    <div class="ds-container">
+      <div class="band-head">
+        <h2 class="ds-h1">모션</h2>
+        <p class="ds-muted">짧은 피드백은 120ms, 일반 전환은 200ms, 큰 이동은 320ms입니다. 눌렀을 때 살짝 튀는 느낌은 spring 곡선으로 냅니다. 기기에서 "동작 줄이기"를 켜면 모두 즉시 바뀝니다.</p>
+      </div>
+      <label class="ds-toggle-row" style="justify-content:flex-start;margin-bottom:var(--ds-space-4)" for="motion-go"><input class="ds-switch" type="checkbox" role="switch" id="motion-go"><span>움직여 보기</span></label>
+      <div class="lanes">
+        <div class="lane"><span>dur-1 · 120ms · ease</span><div><i></i></div></div>
+        <div class="lane"><span>dur-2 · 200ms · ease</span><div><i></i></div></div>
+        <div class="lane"><span>dur-3 · 320ms · ease</span><div><i></i></div></div>
+        <div class="lane"><span>dur-3 · 320ms · spring</span><div><i></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="components">
+    <div class="ds-container">
+      <div class="band-head">
+        <h2 class="ds-h1">컴포넌트</h2>
+        <p class="ds-muted">모두 직접 눌러 볼 수 있습니다. 토스트와 알림 닫기를 빼면 JavaScript 없이 동작합니다.</p>
+      </div>
+
+      <div class="ds-grid specimens">
+        <div class="ds-card spec wide">
+          <h3>버튼</h3>
+          <p class="spec-label">종류</p>
+          <div class="ds-row">
+            <button class="ds-btn ds-btn--primary"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>저장하기</button>
+            <button class="ds-btn ds-btn--soft"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>초대하기</button>
+            <button class="ds-btn ds-btn--secondary">취소</button>
+            <button class="ds-btn"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>복제</button>
+            <button class="ds-btn ds-btn--ghost">더 보기<svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></svg></button>
+            <button class="ds-btn ds-btn--danger"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>삭제</button>
+          </div>
+          <p class="spec-label">크기와 상태</p>
+          <div class="ds-row">
+            <button class="ds-btn ds-btn--primary ds-btn--sm">작게</button>
+            <button class="ds-btn ds-btn--primary">기본</button>
+            <button class="ds-btn ds-btn--primary ds-btn--lg">크게</button>
+            <button class="ds-btn ds-btn--secondary ds-btn--icon" aria-label="추가" data-ds-tip="추가"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button class="ds-btn ds-btn--secondary ds-btn--icon" aria-label="공유" data-ds-tip="공유"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.5"/></svg></button>
+            <button class="ds-btn ds-btn--primary" aria-busy="true">저장 중</button>
+            <button class="ds-btn ds-btn--primary" disabled>비활성</button>
+          </div>
+        </div>
+
+        <div class="ds-card spec">
+          <h3>입력</h3>
+          <div class="ds-field">
+            <label class="ds-label" for="f-email">이메일</label>
+            <input class="ds-input" id="f-email" type="email" placeholder="name@example.com" required>
+            <p class="ds-hint">잘못된 형식을 넣고 다른 곳을 누르면 빨간색으로 바뀝니다.</p>
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="f-search">검색</label>
+            <span class="ds-input-icon"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M15.75 15.75L20 20"/></svg><input class="ds-input" id="f-search" type="search" placeholder="Search projects"></span>
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="f-plan">요금제</label>
+            <select class="ds-select" id="f-plan"><option>무료</option><option>프로</option><option>팀</option></select>
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="f-memo">메모</label>
+            <textarea class="ds-textarea" id="f-memo" placeholder="자유롭게 적어 주세요"></textarea>
+          </div>
+        </div>
+
+        <div class="ds-card spec">
+          <h3>선택 컨트롤</h3>
+          <div class="ds-stack" style="--ds-gap:var(--ds-space-3)">
+            <label class="ds-check"><input type="checkbox" checked>주간 리포트 받기</label>
+            <label class="ds-check"><input type="checkbox">마케팅 소식 받기</label>
+            <label class="ds-check"><input type="checkbox" disabled>사용할 수 없는 옵션</label>
+          </div>
+          <hr class="ds-divider">
+          <div class="ds-stack" style="--ds-gap:var(--ds-space-3)" role="radiogroup" aria-label="배송 방법">
+            <label class="ds-check"><input type="radio" name="ship" checked>일반 배송</label>
+            <label class="ds-check"><input type="radio" name="ship">빠른 배송</label>
+          </div>
+          <hr class="ds-divider">
+          <div>
+            <label class="ds-toggle-row" for="s-1"><span>다크 모드 따라가기</span><input class="ds-switch" type="checkbox" role="switch" id="s-1" checked></label>
+            <label class="ds-toggle-row" for="s-2"><span>소리 알림</span><input class="ds-switch" type="checkbox" role="switch" id="s-2"></label>
+          </div>
+        </div>
+
+        <div class="ds-card spec">
+          <h3>탭</h3>
+          <p class="ds-muted ds-small">선택 표시가 spring 곡선으로 미끄러져 옮겨 갑니다. 화살표 키로도 움직입니다.</p>
+          <div class="ds-tabs">
+            <div class="ds-seg" role="radiogroup" aria-label="프로젝트 보기">
+              <label><input type="radio" name="tab1" checked><span><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5L12 4l7.5 6.5V19a1 1 0 0 1-1 1H15v-5.5H9V20H5.5a1 1 0 0 1-1-1z"/></svg>개요</span></label>
+              <label><input type="radio" name="tab1"><span><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5a2.1 2.1 0 0 0 4 0"/></svg>활동</span></label>
+              <label><input type="radio" name="tab1"><span><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>설정</span></label>
+            </div>
+            <div class="ds-panels">
+              <p class="ds-muted">개요 탭입니다. 선택한 탭의 내용이 아래에서 살짝 올라오며 나타납니다.</p>
+              <p class="ds-muted">활동 탭입니다. 라디오 버튼 기반이라 키보드 화살표로도 이동합니다.</p>
+              <p class="ds-muted">설정 탭입니다. JavaScript 없이 :has() 선택자로 동작합니다.</p>
+            </div>
+          </div>
+          <p class="spec-label">Segmented · 기간</p>
+          <div class="ds-seg" role="radiogroup" aria-label="기간" style="justify-self:start">
+            <label><input type="radio" name="range" checked><span>Day</span></label>
+            <label><input type="radio" name="range"><span>Week</span></label>
+            <label><input type="radio" name="range"><span>Month</span></label>
+            <label><input type="radio" name="range"><span>Year</span></label>
+          </div>
+        </div>
+
+        <div class="ds-card spec">
+          <h3>아코디언</h3>
+          <div class="ds-acc-group">
+            <details class="ds-acc" open><summary>요금은 언제 청구되나요?</summary><p>매달 1일에 지난달 사용량만큼 청구됩니다.</p></details>
+            <details class="ds-acc"><summary>팀원을 몇 명까지 초대할 수 있나요?</summary><p>프로 요금제는 10명, 팀 요금제는 제한이 없습니다.</p></details>
+            <details class="ds-acc"><summary>해지하면 데이터는 어떻게 되나요?</summary><p>30일 동안 보관한 뒤 삭제합니다.</p></details>
+          </div>
+        </div>
+
+        <div class="ds-card spec">
+          <h3>배지·아바타</h3>
+          <div class="ds-row">
+            <span class="ds-badge ds-badge--accent ds-badge--dot">운영 중</span>
+            <span class="ds-badge">초안</span>
+            <span class="ds-badge ds-badge--info">검토 중</span>
+            <span class="ds-badge ds-badge--warn">대기</span>
+            <span class="ds-badge ds-badge--danger">실패</span>
+            <span class="ds-badge ds-badge--accent"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Verified</span>
+          </div>
+          <div class="ds-row">
+            <span class="ds-avatars"><span class="ds-avatar">지</span><span class="ds-avatar">민</span><span class="ds-avatar">서</span><span class="ds-avatar" style="background:var(--ds-surface-2);color:var(--ds-ink-2)">+4</span></span>
+          </div>
+        </div>
+
+        <div class="ds-card spec">
+          <h3>알림</h3>
+          <p class="ds-muted ds-small">× 로 닫으면 아래 알림이 미끄러져 올라옵니다. 버튼으로 다시 넣어 볼 수 있습니다.</p>
+          <div class="ds-row" style="--ds-gap:6px">
+            <button class="ds-btn ds-btn--sm ds-btn--secondary" data-add-alert="success"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.25 12.25l2.5 2.5 5-5.25"/></svg>성공</button>
+            <button class="ds-btn ds-btn--sm ds-btn--secondary" data-add-alert="info"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.25M12 7.75v.01"/></svg>안내</button>
+            <button class="ds-btn ds-btn--sm ds-btn--secondary" data-add-alert="warn"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.9a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/><path d="M12 9.75v4M12 16.75v.01"/></svg>주의</button>
+            <button class="ds-btn ds-btn--sm ds-btn--secondary" data-add-alert="danger"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5"/></svg>오류</button>
+          </div>
+          <div class="ds-stack alerts" id="alerts" style="--ds-gap:10px">
+            <div class="ds-alert ds-alert--success" role="status"><strong>배포를 마쳤어요</strong><span>새 버전이 모든 리전에 적용되었습니다.</span><button class="ds-alert-close" data-ds-dismiss aria-label="닫기"></button></div>
+            <div class="ds-alert" role="status"><strong>점검 예정</strong><span>12월 20일 오전 2시에 10분간 점검합니다.</span><button class="ds-alert-close" data-ds-dismiss aria-label="닫기"></button></div>
+            <div class="ds-alert ds-alert--warn" role="status"><strong>사용량 80% 도달</strong><span>요금제를 올리거나 사용량을 줄여 주세요.</span><button class="ds-alert-close" data-ds-dismiss aria-label="닫기"></button></div>
+            <div class="ds-alert ds-alert--danger" role="alert"><strong>결제 실패</strong><span>카드 정보를 확인해 주세요.</span><button class="ds-alert-close" data-ds-dismiss aria-label="닫기"></button></div>
+          </div>
+        </div>
+
+        <div class="ds-card spec">
+          <h3>진행·로딩</h3>
+          <div class="ds-progress" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="업로드"><span style="--value:.4"></span></div>
+          <div class="ds-progress ds-progress--indeterminate" role="progressbar" aria-label="불러오는 중"><span></span></div>
+          <div class="ds-row" style="--ds-gap:var(--ds-space-4)">
+            <span class="ds-skeleton" style="width:2.5rem;height:2.5rem;border-radius:50%"></span>
+            <span class="ds-stack" style="--ds-gap:8px;flex:1"><span class="ds-skeleton" style="width:60%"></span><span class="ds-skeleton" style="width:85%"></span></span>
+            <span class="ds-spinner" style="color:var(--ds-accent)" role="status" aria-label="불러오는 중"></span>
+          </div>
+        </div>
+
+        <div class="ds-card spec">
+          <h3>카드</h3>
+          <a class="ds-card ds-card--interactive" href="#components">
+            <span class="ds-badge ds-badge--accent" style="align-self:flex-start">새 기능</span>
+            <strong>마우스를 올리면 떠오르는 카드</strong>
+            <span class="ds-muted ds-small">그림자는 미리 그려 두고 투명도만 바꿉니다.</span>
+          </a>
+        </div>
+
+        <div class="ds-card spec">
+          <h3>대화상자·토스트</h3>
+          <p class="ds-muted ds-small">휴대폰 폭에서는 대화상자가 아래에서 올라오는 시트로 바뀝니다. 토스트는 새 것이 아래에서 미끄러져 들어오고, 떠 있던 것은 위로 밀려 올라갑니다(최대 4개).</p>
+          <div class="ds-row">
+            <button class="ds-btn ds-btn--danger" commandfor="dlg-delete" command="show-modal"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>프로젝트 삭제</button>
+          </div>
+          <p class="spec-label">토스트</p>
+          <div class="ds-row" style="--ds-gap:6px">
+            <button class="ds-btn ds-btn--sm ds-btn--secondary" data-ds-toast="설정을 저장했어요" data-ds-tone="success"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.25 12.25l2.5 2.5 5-5.25"/></svg>성공</button>
+            <button class="ds-btn ds-btn--sm ds-btn--secondary" data-ds-toast="링크를 복사했어요"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>기본</button>
+            <button class="ds-btn ds-btn--sm ds-btn--secondary" data-ds-toast="연결이 끊겼어요. 다시 시도해 주세요" data-ds-tone="danger"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5"/></svg>오류</button>
+            <button class="ds-btn ds-btn--sm ds-btn--soft" id="toast-burst">3개 연속</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="usage">
+    <div class="ds-container">
+      <div class="band-head">
+        <h2 class="ds-h1">사용법</h2>
+        <p class="ds-muted">CSS 파일 하나와 선택 JS 하나만 넣으면 됩니다. 모든 스타일은 cascade layer 안에 있어서, 프로젝트 CSS가 !important 없이 덮어씁니다.</p>
+      </div>
+<pre><code>&lt;link rel="stylesheet" href="ds.min.css"&gt;
+&lt;script src="ds.js" defer&gt;&lt;/script&gt;  &lt;!-- 대화상자 폴백, 토스트, 테마 저장 --&gt;
+
+&lt;button class="ds-btn ds-btn--primary"&gt;저장하기&lt;/button&gt;
+&lt;input class="ds-switch" type="checkbox" role="switch"&gt;
+&lt;div class="ds-alert ds-alert--success"&gt;…&lt;button class="ds-alert-close" data-ds-dismiss aria-label="닫기"&gt;&lt;/button&gt;&lt;/div&gt;
+
+ds.toast("저장했어요", { tone: "success" });  // 새 토스트가 들어오면 기존 것은 위로 밀림
+ds.dismiss(alertEl);                          // 닫히면 아래 요소가 빈자리로 미끄러짐
+ds.setTheme("dark");  // "light" | "dark" | null(시스템)</code></pre>
+    </div>
+  </section>
+
+  <section class="band" id="perf">
+    <div class="ds-container">
+      <div class="band-head">
+        <h2 class="ds-h1">성능</h2>
+        <p class="ds-muted">2026-12-14 측정. Chrome 헤드리스로 390px 폭 휴대폰을 흉내 내고, CPU를 4배 느리게 해서(Lighthouse의 "보통 성능 폰" 기준) 시나리오마다 5번 돌린 중앙값입니다. <code>npm run measure</code>로 다시 잴 수 있습니다.</p>
+      </div>
+      <div class="ds-grid" style="--ds-min:14rem;margin-bottom:var(--ds-space-8)">
+        <div class="stat"><b>60fps</b><span>가장 무거운 시나리오에서도 · 목표 60fps</span></div>
+        <div class="stat"><b>5.8KB</b><span>CSS 전체 gzip · 목표 15KB 이하</span></div>
+        <div class="stat"><b>9 / 9</b><span>JS를 꺼도 동작한 컴포넌트</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>시나리오 (4초씩)</th><th>fps</th><th>25ms 넘은 프레임</th></tr></thead>
+          <tbody>
+            <tr><td>모션 레인 4개 왕복 (스위치 토글)</td><td><b>60</b></td><td>0 / 240</td></tr>
+            <tr><td>대화상자 열기·닫기 반복 (바텀 시트)</td><td><b>60</b></td><td>0 / 240</td></tr>
+            <tr><td>토스트 연속 표시</td><td><b>60</b></td><td>0 / 240</td></tr>
+            <tr><td>알림 추가·닫기 반복 (아래 알림이 미끄러짐)</td><td><b>60</b></td><td>0 / 240</td></tr>
+            <tr><td>스켈레톤·스피너·진행바 상시 애니메이션</td><td><b>60</b></td><td>0 / 240</td></tr>
+            <tr><td>스위치·체크박스·탭 연타</td><td><b>60</b></td><td>0 / 240</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ds-muted ds-small" style="margin-top:var(--ds-space-4)">웹폰트 요청 0개, 레이아웃 흔들림(CLS) 0. 상시 애니메이션이 도는 동안 레이아웃 재계산 0회. 색 조합 32개가 라이트·다크 모두 WCAG AA 기준을 넘습니다(위 대비 검증 표).</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="ds-container">디자인 시스템 v0.2 시안 · 예시 문구는 모두 가상의 내용입니다.</div></footer>
+
+<dialog class="ds-dialog" id="dlg-delete" closedby="any" aria-labelledby="dlg-title">
+  <h2 id="dlg-title">프로젝트를 삭제할까요?</h2>
+  <p>‘새싹 마켓’과 배포 기록이 모두 삭제됩니다. 되돌릴 수 없습니다.</p>
+  <div class="ds-dialog-actions">
+    <button class="ds-btn ds-btn--secondary" commandfor="dlg-delete" command="close">취소</button>
+    <button class="ds-btn ds-btn--danger" commandfor="dlg-delete" command="close" data-ds-toast="프로젝트를 삭제했어요"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>삭제</button>
+  </div>
+</dialog>
+
+<script>
+{
+  const seg = document.getElementById('theme-seg');
+  const saved = (() => { try { return localStorage.getItem('ds-theme'); } catch { return null; } })();
+  if (saved) seg.querySelector(`input[value="${saved}"]`).checked = true;
+  seg.addEventListener('change', (e) => window.ds?.setTheme(e.target.value === 'system' ? null : e.target.value));
+}
+{
+  // Alert test bench: add one of each tone; × dismisses through ds.js.
+  const copy = {
+    success: ['배포를 마쳤어요', '새 버전이 모든 리전에 적용되었습니다.'],
+    info: ['점검 예정', '12월 20일 오전 2시에 10분간 점검합니다.'],
+    warn: ['사용량 80% 도달', '요금제를 올리거나 사용량을 줄여 주세요.'],
+    danger: ['결제 실패', '카드 정보를 확인해 주세요.'],
+  };
+  const box = document.getElementById('alerts');
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-add-alert]');
+    if (!b) return;
+    const t = b.dataset.addAlert;
+    const el = document.createElement('div');
+    el.className = 'ds-alert ds-enter' + (t === 'info' ? '' : ' ds-alert--' + t);
+    el.setAttribute('role', t === 'danger' ? 'alert' : 'status');
+    el.innerHTML = `<strong>${copy[t][0]}</strong><span>${copy[t][1]}</span><button class="ds-alert-close" data-ds-dismiss aria-label="닫기"></button>`;
+    box.prepend(el);
+  });
+  document.getElementById('toast-burst').addEventListener('click', () => {
+    ['업로드를 시작했어요', '파일 3개를 올렸어요', '미리보기를 만들었어요'].forEach((m, i) =>
+      setTimeout(() => window.ds?.toast(m, { tone: i === 2 ? 'success' : 'neutral' }), i * 350));
+  });
+}
+</script>
+</body>
+</html>

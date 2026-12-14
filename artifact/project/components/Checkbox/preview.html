@@ -1,0 +1,18 @@
+<!-- @dsCard group="Forms" height=190 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Checkbox — preview</title>
+<style>body{margin:0}.pv{padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{flex-direction:column;align-items:stretch}</style>
+</head>
+<body>
+<div class="pv col" style="gap:12px">
+  <label class="ds-check"><input type="checkbox" checked>주간 리포트 받기</label>
+  <label class="ds-check"><input type="checkbox">마케팅 소식 받기</label>
+  <label class="ds-check"><input type="checkbox" disabled>사용할 수 없는 옵션</label>
+  <div role="radiogroup" aria-label="배송 방법" class="ds-row" style="gap:20px">
+    <label class="ds-check"><input type="radio" name="ship" checked>일반 배송</label>
+    <label class="ds-check"><input type="radio" name="ship">빠른 배송</label>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>디자인 시스템</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--ds-bg); color:var(--ds-ink); font-family:var(--ds-font); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .a { fill:var(--ds-accent); }
+  .k { fill:var(--ds-ink); }
+  .i { fill:var(--ds-accent-soft); }
+  .s { fill:var(--ds-surface-2); }
+  .off { fill:var(--ds-border-strong); }
+  .t { fill:var(--ds-bg); }
+  .xl { rx:var(--ds-radius-xl); }
+  .lg { rx:var(--ds-radius-lg); }
+  .words { position:absolute; left:40px; bottom:36px; max-width:440px; }
+  .name { margin:0; font-size:68px; line-height:.95; font-weight:700; letter-spacing:-.035em; color:var(--ds-ink); white-space:nowrap; }
+  .tag { margin:12px 0 0 2px; font-size:14px; line-height:20px; color:var(--ds-ink-2); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      ds-accent 192x192 bled off the top (the identity, largest) · ds-ink 240x136 bled off the right · ds-surface-2 pill 432x80 along the bottom · ds-accent-soft disc r40 on the ink block (light on dark in both themes) — about a third of 960x288
+  arrangement one big accent tile with a dark satellite to its right, a long pill under both; gutters ds-space-4 (16)
+  pattern     pills and discs, from "넉넉한 둥근 모서리 + 스위치는 spring으로 움직인다": six switch pills (48x28, rx 14) on the long pill, on/off alternating like a row of settings
+  scales      sides in ds-space-4 multiples; corners ds-radius-xl (28) and ds-radius-lg (20); pills rx = half their height (ds-radius-full)
+-->
+<rect class="a xl" x="32" y="-28" width="192" height="192" rx="28"/>
+<rect class="k lg" x="240" y="24" width="256" height="140" rx="20"/>
+<circle class="i" cx="400" cy="94" r="40"/>
+<rect class="s" x="32" y="180" width="464" height="80" rx="40"/>
+<rect class="a" x="64" y="206" width="48" height="28" rx="14"/><circle class="t" cx="98" cy="220" r="10"/>
+<rect class="off" x="128" y="206" width="48" height="28" rx="14"/><circle class="t" cx="142" cy="220" r="10"/>
+<rect class="a" x="192" y="206" width="48" height="28" rx="14"/><circle class="t" cx="226" cy="220" r="10"/>
+<rect class="a" x="256" y="206" width="48" height="28" rx="14"/><circle class="t" cx="290" cy="220" r="10"/>
+<rect class="off" x="320" y="206" width="48" height="28" rx="14"/><circle class="t" cx="334" cy="220" r="10"/>
+<rect class="a" x="384" y="206" width="48" height="28" rx="14"/><circle class="t" cx="418" cy="220" r="10"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">디자인 시스템</h1>
+<p class="tag">깔끔하고, 둥글고, 빠른 인터페이스를 위한 따뜻한 디자인 시스템</p>
+</div>
+</div>
+</body>
+</html>

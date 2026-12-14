@@ -1,0 +1,343 @@
+{
+  "date": "2026-12-14",
+  "chrome": "159.0.8154.58",
+  "cpuSlowdown": 4,
+  "runs": 5,
+  "size": {
+    "dist/ds.min.css": {
+      "raw": 23716,
+      "gzip": 5901,
+      "brotli": 5244
+    },
+    "dist/ds.js": {
+      "raw": 4302,
+      "gzip": 1760,
+      "brotli": 1500
+    }
+  },
+  "net": {
+    "fonts": 0,
+    "scripts": [
+      "dist/ds.js"
+    ],
+    "css": [
+      "dist/ds.min.css"
+    ]
+  },
+  "cls": 0,
+  "fps": {
+    "모션 레인 4개 왕복 (스위치 토글)": {
+      "fps": 60,
+      "p95": 16.8,
+      "dropped": 0,
+      "frames": 240,
+      "layouts": 18
+    },
+    "대화상자 열기·닫기 반복 (바텀 시트)": {
+      "fps": 59.8,
+      "p95": 16.7,
+      "dropped": 1,
+      "frames": 240,
+      "layouts": 13
+    },
+    "토스트 연속 표시": {
+      "fps": 60,
+      "p95": 16.8,
+      "dropped": 0,
+      "frames": 240,
+      "layouts": 35
+    },
+    "알림 추가·닫기 반복 (아래 알림이 미끄러짐)": {
+      "fps": 60,
+      "p95": 16.7,
+      "dropped": 0,
+      "frames": 240,
+      "layouts": 42
+    },
+    "스켈레톤·스피너·진행바 상시 애니메이션": {
+      "fps": 60,
+      "p95": 16.8,
+      "dropped": 0,
+      "frames": 240,
+      "layouts": 1
+    },
+    "스위치·체크박스·탭 연타": {
+      "fps": 60,
+      "p95": 16.7,
+      "dropped": 0,
+      "frames": 240,
+      "layouts": 29
+    },
+    "__idleLayouts": 0,
+    "__idleStyle": 68
+  },
+  "noJs": {
+    "스위치": true,
+    "체크박스": true,
+    "라디오": true,
+    "탭": true,
+    "아코디언": true,
+    "툴팁": true,
+    "입력 오류 표시": true,
+    "모션 데모": true,
+    "대화상자 (command 속성)": true
+  },
+  "contrast": [
+    {
+      "fg": "ink",
+      "bg": "bg",
+      "min": 4.5,
+      "light": 16.29,
+      "dark": 15.49,
+      "pass": true
+    },
+    {
+      "fg": "ink-2",
+      "bg": "bg",
+      "min": 4.5,
+      "light": 7.2,
+      "dark": 9.47,
+      "pass": true
+    },
+    {
+      "fg": "ink",
+      "bg": "surface",
+      "min": 4.5,
+      "light": 15.19,
+      "dark": 14.58,
+      "pass": true
+    },
+    {
+      "fg": "ink-2",
+      "bg": "surface",
+      "min": 4.5,
+      "light": 6.71,
+      "dark": 8.91,
+      "pass": true
+    },
+    {
+      "fg": "ink",
+      "bg": "surface-2",
+      "min": 4.5,
+      "light": 13.89,
+      "dark": 12.98,
+      "pass": true
+    },
+    {
+      "fg": "ink-2",
+      "bg": "surface-2",
+      "min": 4.5,
+      "light": 6.14,
+      "dark": 7.93,
+      "pass": true
+    },
+    {
+      "fg": "ink",
+      "bg": "raised",
+      "min": 4.5,
+      "light": 16.98,
+      "dark": 13.95,
+      "pass": true
+    },
+    {
+      "fg": "ink-2",
+      "bg": "raised",
+      "min": 4.5,
+      "light": 7.5,
+      "dark": 8.53,
+      "pass": true
+    },
+    {
+      "fg": "ink-3",
+      "bg": "bg",
+      "min": 4.5,
+      "light": 5.29,
+      "dark": 6.95,
+      "pass": true
+    },
+    {
+      "fg": "ink-3",
+      "bg": "raised",
+      "min": 4.5,
+      "light": 5.52,
+      "dark": 6.26,
+      "pass": true
+    },
+    {
+      "fg": "ink-3",
+      "bg": "surface",
+      "min": 4.5,
+      "light": 4.93,
+      "dark": 6.54,
+      "pass": true
+    },
+    {
+      "fg": "on-accent",
+      "bg": "accent",
+      "min": 4.5,
+      "light": 5.99,
+      "dark": 8.47,
+      "pass": true
+    },
+    {
+      "fg": "accent-ink",
+      "bg": "accent-soft",
+      "min": 4.5,
+      "light": 6.71,
+      "dark": 8.79,
+      "pass": true
+    },
+    {
+      "fg": "accent-ink",
+      "bg": "bg",
+      "min": 4.5,
+      "light": 7.5,
+      "dark": 11.59,
+      "pass": true
+    },
+    {
+      "fg": "accent-ink",
+      "bg": "raised",
+      "min": 4.5,
+      "light": 7.82,
+      "dark": 10.44,
+      "pass": true
+    },
+    {
+      "fg": "on-danger",
+      "bg": "danger",
+      "min": 4.5,
+      "light": 5.7,
+      "dark": 7.44,
+      "pass": true
+    },
+    {
+      "fg": "danger-ink",
+      "bg": "danger-soft",
+      "min": 4.5,
+      "light": 6.1,
+      "dark": 8.18,
+      "pass": true
+    },
+    {
+      "fg": "danger-ink",
+      "bg": "raised",
+      "min": 4.5,
+      "light": 7.22,
+      "dark": 8.78,
+      "pass": true
+    },
+    {
+      "fg": "warn-ink",
+      "bg": "warn-soft",
+      "min": 4.5,
+      "light": 5.81,
+      "dark": 8.48,
+      "pass": true
+    },
+    {
+      "fg": "info-ink",
+      "bg": "info-soft",
+      "min": 4.5,
+      "light": 6.3,
+      "dark": 8.18,
+      "pass": true
+    },
+    {
+      "fg": "on-inverse",
+      "bg": "inverse",
+      "min": 4.5,
+      "light": 13.58,
+      "dark": 14.42,
+      "pass": true
+    },
+    {
+      "fg": "inverse-ok",
+      "bg": "inverse",
+      "min": 3,
+      "light": 7.8,
+      "dark": 5.09,
+      "pass": true
+    },
+    {
+      "fg": "inverse-bad",
+      "bg": "inverse",
+      "min": 3,
+      "light": 6.23,
+      "dark": 4.84,
+      "pass": true
+    },
+    {
+      "fg": "border-strong",
+      "bg": "raised",
+      "min": 3,
+      "light": 4.03,
+      "dark": 3.49,
+      "pass": true
+    },
+    {
+      "fg": "border-strong",
+      "bg": "bg",
+      "min": 3,
+      "light": 3.86,
+      "dark": 3.88,
+      "pass": true
+    },
+    {
+      "fg": "border-strong",
+      "bg": "surface-2",
+      "min": 3,
+      "light": 3.29,
+      "dark": 3.25,
+      "pass": true
+    },
+    {
+      "fg": "accent",
+      "bg": "raised",
+      "min": 3,
+      "light": 5.99,
+      "dark": 8.51,
+      "pass": true
+    },
+    {
+      "fg": "accent",
+      "bg": "bg",
+      "min": 3,
+      "light": 5.75,
+      "dark": 9.45,
+      "pass": true
+    },
+    {
+      "fg": "accent",
+      "bg": "surface-2",
+      "min": 3,
+      "light": 4.9,
+      "dark": 7.92,
+      "pass": true
+    },
+    {
+      "fg": "danger",
+      "bg": "raised",
+      "min": 3,
+      "light": 5.7,
+      "dark": 6.8,
+      "pass": true
+    },
+    {
+      "fg": "focus",
+      "bg": "bg",
+      "min": 3,
+      "light": 5.75,
+      "dark": 11.59,
+      "pass": true
+    },
+    {
+      "fg": "focus",
+      "bg": "raised",
+      "min": 3,
+      "light": 5.99,
+      "dark": 10.44,
+      "pass": true
+    }
+  ]
+}

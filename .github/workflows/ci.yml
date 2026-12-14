@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # dist/ is committed and served as-is by Vercel, so it must match the source.
+      - name: dist is up to date
+        run: |
+          if ! git diff --quiet -- dist icons src/icon-masks.css; then
+            git --no-pager diff --stat -- dist icons src/icon-masks.css
+            echo "::error::Run 'npm run build' and commit dist/."
+            exit 1
+          fi
+
+      - name: Serve reference page
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:4173/ >/dev/null && break; sleep 0.5; done
+
+      # Size budget, WCAG contrast and no-JS behaviour gate the build; fps is reported only.
+      - name: Measure
+        env:
+          CHROME: /usr/bin/google-chrome
+          DS_URL: http://127.0.0.1:4173/
+        run: npm run measure
+
+      - name: Report
+        if: always()
+        run: cat docs/perf.md >> "$GITHUB_STEP_SUMMARY"

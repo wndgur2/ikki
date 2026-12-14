@@ -1,0 +1,6 @@
+/* Entry point. Everything lives in @layer ds.*, so any unlayered host CSS wins without !important. */
+@layer ds.tokens, ds.base, ds.utilities, ds.components;
+@import "./tokens.css";
+@import "./icon-masks.css";
+@import "./base.css";
+@import "./components.css";

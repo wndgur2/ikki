@@ -1,0 +1,21 @@
+<!-- @dsCard group="Feedback" height=330 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Toast — preview</title>
+<style>body{margin:0}.pv{padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{flex-direction:column;align-items:stretch}</style>
+</head>
+<body>
+<div class="pv">
+  <button class="ds-btn ds-btn--primary" data-ds-toast="설정을 저장했어요" data-ds-tone="success"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>저장</button>
+  <button class="ds-btn ds-btn--secondary" data-ds-toast="링크를 복사했어요"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>링크 복사</button>
+  <button class="ds-btn ds-btn--secondary" data-ds-toast="연결이 끊겼어요" data-ds-tone="danger">오류</button>
+  <button class="ds-btn ds-btn--soft" id="burst">3개 연속</button>
+  <span class="ds-muted ds-small" style="flex-basis:100%">여러 번 눌러 보세요. 새 토스트가 들어오면 떠 있던 것은 위로 밀려 올라갑니다.</span>
+</div>
+<script>
+  document.getElementById("burst").addEventListener("click", () =>
+    ["업로드를 시작했어요", "파일 3개를 올렸어요", "미리보기를 만들었어요"].forEach((m, i) =>
+      setTimeout(() => window.ds.toast(m, { tone: i === 2 ? "success" : "neutral" }), i * 350)));
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "design-system",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/icons.mjs && lightningcss --minify --bundle --targets 'chrome >= 123, safari >= 17.5, firefox >= 129' src/index.css -o dist/ds.min.css && cp src/ds.js dist/ds.js && rm -rf dist/icons && cp -R icons dist/icons",
+    "measure": "node scripts/measure.mjs"
+  },
+  "devDependencies": {
+    "lightningcss-cli": "1.30.2",
+    "playwright-core": "1.56.1"
+  }
+}
