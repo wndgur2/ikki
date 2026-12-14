@@ -111,6 +111,20 @@ const scenarios = {
       const t = await window.__sample(4000); clearInterval(iv); return t;
     });
   },
+  "벤토: 예시 사이트 전환 + 음악 재생 + 채팅": async (page) => {
+    await page.goto(new globalThis.URL("layouts/bento.html", URL).href, { waitUntil: "load" });
+    await page.evaluate(() => document.getElementById("bt-made").scrollIntoView());
+    await page.waitForTimeout(600);
+    return page.evaluate(async () => {
+      document.querySelector(".mu-toggle").click();
+      document.querySelector(".t-chat").scrollIntoView({ block: "center" });
+      document.querySelector(".t-show").scrollIntoView();
+      const sites = [...document.querySelectorAll('.sc-tabs input[name="site"]')], ph = [...document.querySelectorAll('.ph-bar input')];
+      let i = 0;
+      const iv = setInterval(() => { sites[i % 3].click(); ph[i % 3].click(); i++; }, 500);
+      const t = await window.__sample(4000); clearInterval(iv); return t;
+    });
+  },
 };
 
 const fps = {};

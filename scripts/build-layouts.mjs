@@ -3,6 +3,7 @@
 // Motion rule holds everywhere: only transform and opacity animate.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { svg as I } from "./icons.mjs";
+import { showcase } from "./bento-showcase.mjs";
 
 const OUT = "layouts";
 const tok = readFileSync("src/tokens.css", "utf8");
@@ -12,7 +13,7 @@ const kb = (f) => (perf.size[f].gzip / 1024).toFixed(1);
 const CSS_KB = kb("dist/ds.min.css"), JS_KB = kb("dist/ds.js");
 
 export const LAYOUTS = [
-  { id: "bento", n: 1, name: "Bento", ko: "벤토 그리드", line: "크기가 다른 타일이 한 화면을 채웁니다. 타일마다 하나의 주제, 커서를 따라 움직이는 빛, 반대 테마 타일로 리듬을 줍니다." },
+  { id: "bento", n: 1, name: "Bento", ko: "벤토 그리드", line: "크기가 다른 타일이 한 화면을 채웁니다. 이 시스템으로 만든 예시 사이트 3개와 앱, 위젯이 타일 안에서 실제로 동작합니다." },
   { id: "chapters", n: 2, name: "Chapters", ko: "가로 챕터", line: "세로로 스크롤하면 화면 가득한 장이 가로로 넘어갑니다. 장마다 한 가지 이야기만 크게 보여 줍니다." },
   { id: "playground", n: 3, name: "Playground", ko: "플레이그라운드", line: "왼쪽 조절기로 모서리, 밀도, 글자 크기, 모션 속도를 바꾸면 오른쪽 실제 화면이 즉시 따라 바뀌고, 그 설정의 CSS가 만들어집니다." },
   { id: "editorial", n: 4, name: "Editorial", ko: "에디토리얼", line: "잡지처럼 거대한 타이포와 번호 매긴 장, 흐르는 띠, 스크롤에 맞춰 드러나는 그림으로 시스템을 읽게 만듭니다." },
@@ -138,39 +139,53 @@ ${js.map((f) => `<script src="/layouts/js/${f}.js" defer></script>`).join("\n")}
 `;
 
 // ── 1. Bento ─────────────────────────────────────────────
-const bento = () => `${head("Bento")}
+const bento = () => `${head("Bento", '<link rel="stylesheet" href="/layouts/bento.css">\n')}
 <body class="lx-bento">
 <header class="bt-top">
   <a class="lx-brand" href="/"><span class="lx-mark">${I("leaf")}</span>디자인 시스템</a>
+  <nav class="bt-nav" aria-label="섹션"><a href="#bt-made">예시</a><a href="#bt-base">기초</a><a href="https://github.com/wndgur2/design-system">GitHub</a></nav>
   ${themeSeg()}
 </header>
-<main class="bt-grid" data-spot>
+<main data-spot>
+<div class="bt-grid g1">
   <section class="bt t-hero" style="--i:0">
     <p class="lx-eyebrow">Calm, rounded, fast</p>
     <h1>깔끔하고,<br>둥글고, <em>빠르게.</em></h1>
-    <p class="ds-lead">따뜻한 종이색 위에 이끼색 하나. 모든 컴포넌트가 CSS만으로 움직입니다.</p>
-    <div class="ds-row"><a class="ds-btn ds-btn--primary ds-btn--lg" href="#bt-comp">${I("arrow-right")}컴포넌트 보기</a><a class="ds-btn ds-btn--secondary ds-btn--lg" href="https://github.com/wndgur2/design-system">GitHub${I("external")}</a></div>
+    <p class="ds-lead">따뜻한 종이색 위에 이끼색 하나. 모든 컴포넌트가 CSS만으로 움직이고, 강조색 토큰 하나로 브랜드가 바뀝니다.</p>
+    <div class="ds-row"><a class="ds-btn ds-btn--primary ds-btn--lg" href="#bt-made">${I("arrow-right")}예시 사이트 보기</a><a class="ds-btn ds-btn--secondary ds-btn--lg" href="#bt-base">기초 둘러보기</a></div>
   </section>
   <section class="bt t-num" style="--i:1"><b>${CSS_KB}<small>KB</small></b><span>CSS 전체 gzip</span></section>
   <section class="bt t-num t-accent" style="--i:2"><b>60<small>fps</small></b><span>4배 느린 폰에서도</span></section>
-  <section class="bt t-color" style="--i:3">
+  <section class="bt t-brands" style="--i:3">
+    <h2 class="bt-label">브랜드 4개, 시스템 1개</h2>
+    <div class="bt-brands">${[["moss", "새싹 마켓", "#386F3B"], ["dusk", "노을 스테이", "#A8452B"], ["wave", "물결 노트", "#2C6386"], ["plum", "자두 플레이어", "#80406F"]].map(([k, n, h]) => `<span class="br-${k}"><i></i><b>${n}</b><code>${h}</code></span>`).join("")}</div>
+  </section>
+</div>
+<h2 class="bt-sec" id="bt-made"><span>01</span>이 시스템으로 만든 것</h2>
+<div class="bt-grid g2">
+  ${showcase()}
+</div>
+<h2 class="bt-sec" id="bt-base"><span>02</span>기초</h2>
+<div class="bt-grid g3">
+  <section class="bt t-color" style="--i:0">
     <h2 class="bt-label">색</h2>
     <div class="bt-sw">${SWATCHES.slice(0, 6).map((n) => `<span style="--c:var(--ds-${n})" title="${n} ${hex(n).join(" / ")}"><i></i><code>${n}</code></span>`).join("")}</div>
   </section>
-  <section class="bt t-type" style="--i:4"><h2 class="bt-label">타이포</h2><p class="bt-aa">Aa<span>가</span></p><p class="ds-small ds-muted">시스템 글꼴 · 0KB · 한영 한 줄</p></section>
-  <section class="bt t-dark" style="--i:5">
+  <section class="bt t-type" style="--i:1"><h2 class="bt-label">타이포</h2><p class="bt-aa">Aa<span>가</span></p><p class="ds-small ds-muted">시스템 글꼴 · 0KB · 한영 한 줄</p></section>
+  <section class="bt t-dark" style="--i:2">
     <h2 class="bt-label">다크에서도</h2>
     ${toggles("bt-t")}
     <div class="ds-progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="사용량"><span style="--value:.64"></span></div>
   </section>
-  <section class="bt t-motion" style="--i:6"><h2 class="bt-label">모션</h2><div class="bt-orbit" aria-hidden="true"><i></i><i></i><i></i></div><p class="ds-small ds-muted">transform · opacity만</p></section>
-  <section class="bt t-tabs" id="bt-comp" style="--i:7"><h2 class="bt-label">탭</h2>${tabs("bt-tab")}</section>
-  <section class="bt t-alerts" style="--i:8"><h2 class="bt-label">알림</h2>${alertBench("bt-alerts")}</section>
-  <section class="bt t-buttons" style="--i:9"><h2 class="bt-label">버튼</h2>${buttons()}${toastButtons()}</section>
-  <section class="bt t-form" style="--i:10"><h2 class="bt-label">입력</h2>${field("bt-q", "검색", "Search projects", "search")}${checks("bt-ship")}</section>
-  <section class="bt t-icons" style="--i:11"><h2 class="bt-label">아이콘 24</h2><div class="bt-icons">${ICON_SET.map((n) => I(n)).join("")}</div></section>
-  <section class="bt t-radius" style="--i:12"><h2 class="bt-label">모서리</h2><div class="bt-nest" aria-hidden="true"><i></i><i></i><i></i></div><p class="ds-small ds-muted">연속 곡선 · 높이의 34%</p></section>
-  <section class="bt t-badges" style="--i:13"><h2 class="bt-label">상태</h2>${badges()}${progress()}</section>
+  <section class="bt t-motion" style="--i:3"><h2 class="bt-label">모션</h2><div class="bt-orbit" aria-hidden="true"><i></i><i></i><i></i></div><p class="ds-small ds-muted">transform · opacity만</p></section>
+  <section class="bt t-tabs" style="--i:4"><h2 class="bt-label">탭</h2>${tabs("bt-tab")}</section>
+  <section class="bt t-alerts" style="--i:5"><h2 class="bt-label">알림</h2>${alertBench("bt-alerts")}</section>
+  <section class="bt t-buttons" style="--i:6"><h2 class="bt-label">버튼</h2>${buttons()}${toastButtons()}</section>
+  <section class="bt t-form" style="--i:7"><h2 class="bt-label">입력</h2>${field("bt-q", "검색", "Search projects", "search")}${checks("bt-ship")}</section>
+  <section class="bt t-icons" style="--i:8"><h2 class="bt-label">아이콘 24</h2><div class="bt-icons">${ICON_SET.map((n) => I(n)).join("")}</div></section>
+  <section class="bt t-radius" style="--i:9"><h2 class="bt-label">모서리</h2><div class="bt-nest" aria-hidden="true"><i></i><i></i><i></i></div><p class="ds-small ds-muted">연속 곡선 · 높이의 34%</p></section>
+  <section class="bt t-badges" style="--i:10"><h2 class="bt-label">상태</h2>${badges()}${progress()}</section>
+</div>
 </main>
 ${foot("bento", ["bento"])}`;
 

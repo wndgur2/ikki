@@ -56,7 +56,7 @@
     },
     "스켈레톤·스피너·진행바 상시 애니메이션": {
       "fps": 60,
-      "p95": 16.8,
+      "p95": 16.7,
       "dropped": 0,
       "frames": 240,
       "layouts": 1
@@ -68,8 +68,15 @@
       "frames": 240,
       "layouts": 25
     },
+    "벤토: 예시 사이트 전환 + 음악 재생 + 채팅": {
+      "fps": 60,
+      "p95": 16.7,
+      "dropped": 0,
+      "frames": 241,
+      "layouts": 22
+    },
     "__idleLayouts": 0,
-    "__idleStyle": 68
+    "__idleStyle": 67
   },
   "noJs": {
     "스위치": true,
