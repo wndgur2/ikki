@@ -5,14 +5,14 @@
   "runs": 5,
   "size": {
     "dist/ds.min.css": {
-      "raw": 23716,
-      "gzip": 5901,
-      "brotli": 5244
+      "raw": 24259,
+      "gzip": 6022,
+      "brotli": 5358
     },
     "dist/ds.js": {
-      "raw": 4302,
-      "gzip": 1760,
-      "brotli": 1500
+      "raw": 4725,
+      "gzip": 1929,
+      "brotli": 1640
     }
   },
   "net": {
@@ -28,21 +28,21 @@
   "fps": {
     "모션 레인 4개 왕복 (스위치 토글)": {
       "fps": 60,
-      "p95": 16.8,
+      "p95": 16.7,
       "dropped": 0,
       "frames": 240,
       "layouts": 18
     },
     "대화상자 열기·닫기 반복 (바텀 시트)": {
-      "fps": 59.8,
+      "fps": 60,
       "p95": 16.7,
-      "dropped": 1,
+      "dropped": 0,
       "frames": 240,
       "layouts": 13
     },
     "토스트 연속 표시": {
       "fps": 60,
-      "p95": 16.8,
+      "p95": 16.7,
       "dropped": 0,
       "frames": 240,
       "layouts": 35
@@ -52,7 +52,7 @@
       "p95": 16.7,
       "dropped": 0,
       "frames": 240,
-      "layouts": 42
+      "layouts": 41
     },
     "스켈레톤·스피너·진행바 상시 애니메이션": {
       "fps": 60,
@@ -66,7 +66,7 @@
       "p95": 16.7,
       "dropped": 0,
       "frames": 240,
-      "layouts": 29
+      "layouts": 25
     },
     "__idleLayouts": 0,
     "__idleStyle": 68

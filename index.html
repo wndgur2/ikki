@@ -130,8 +130,8 @@
         <h1 class="ds-display">깔끔하고, 둥글고, 빠른 인터페이스</h1>
         <p class="ds-lead">따뜻한 종이색 바탕과 차분한 이끼색 강조 하나, 부드러운 모션으로 만든 웹 디자인 시스템입니다. 모든 컴포넌트는 CSS만으로 동작하고, 애니메이션은 transform과 opacity만 씁니다.</p>
         <div class="stats">
-          <div class="stat"><b data-size="css">5.8KB</b><span>CSS 전체 (gzip)</span></div>
-          <div class="stat"><b data-size="js">1.7KB</b><span>선택 JS (gzip)</span></div>
+          <div class="stat"><b data-size="css">5.9KB</b><span>CSS 전체 (gzip)</span></div>
+          <div class="stat"><b data-size="js">1.9KB</b><span>선택 JS (gzip)</span></div>
           <div class="stat"><b>0KB</b><span>웹폰트 다운로드</span></div>
         </div>
       </div>
@@ -252,7 +252,7 @@
       <div class="type-row"><code>body · 16px / 1.6</code><p class="body" style="font-size:var(--ds-text-md)">본문은 16px, 줄 간격 1.6입니다. Mixed text like “API 키 3개, 99.9% uptime” keeps one baseline. 숫자는 <span style="font-variant-numeric:tabular-nums">tabular-nums</span>로 자릿수를 맞춥니다: 1,234,567 / 8,910.</p></div>
       <div class="type-row"><code>label · 14px 600</code><p class="body" style="font-size:var(--ds-text-sm);font-weight:600">Email address · 이메일 주소</p></div>
       <div class="type-row"><code>caption · 12px 600</code><p class="body" style="font-size:var(--ds-text-xs);font-weight:600;letter-spacing:.02em">LIVE · 운영 중 · v0.2</p></div>
-      <div class="type-row"><code>mono · 14px</code><p class="body" style="font-family:var(--ds-mono);font-size:var(--ds-text-sm)">npm run build → dist/ds.min.css (5.8KB gzip)</p></div>
+      <div class="type-row"><code>mono · 14px</code><p class="body" style="font-family:var(--ds-mono);font-size:var(--ds-text-sm)">npm run build → dist/ds.min.css (5.9KB gzip)</p></div>
     </div>
   </section>
 
@@ -524,6 +524,7 @@
 &lt;div class="ds-alert ds-alert--success"&gt;…&lt;button class="ds-alert-close" data-ds-dismiss aria-label="닫기"&gt;&lt;/button&gt;&lt;/div&gt;
 
 ds.toast("저장했어요", { tone: "success" });  // 새 토스트가 들어오면 기존 것은 위로 밀림
+ds.insert(alertEl, list);                     // 들어오면 아래 요소가 밀려 내려감
 ds.dismiss(alertEl);                          // 닫히면 아래 요소가 빈자리로 미끄러짐
 ds.setTheme("dark");  // "light" | "dark" | null(시스템)</code></pre>
     </div>
@@ -537,7 +538,7 @@ ds.setTheme("dark");  // "light" | "dark" | null(시스템)</code></pre>
       </div>
       <div class="ds-grid" style="--ds-min:14rem;margin-bottom:var(--ds-space-8)">
         <div class="stat"><b>60fps</b><span>가장 무거운 시나리오에서도 · 목표 60fps</span></div>
-        <div class="stat"><b>5.8KB</b><span>CSS 전체 gzip · 목표 15KB 이하</span></div>
+        <div class="stat"><b>5.9KB</b><span>CSS 전체 gzip · 목표 15KB 이하</span></div>
         <div class="stat"><b>9 / 9</b><span>JS를 꺼도 동작한 컴포넌트</span></div>
       </div>
       <div class="table-wrap">
@@ -590,10 +591,10 @@ ds.setTheme("dark");  // "light" | "dark" | null(시스템)</code></pre>
     if (!b) return;
     const t = b.dataset.addAlert;
     const el = document.createElement('div');
-    el.className = 'ds-alert ds-enter' + (t === 'info' ? '' : ' ds-alert--' + t);
+    el.className = 'ds-alert' + (t === 'info' ? '' : ' ds-alert--' + t);
     el.setAttribute('role', t === 'danger' ? 'alert' : 'status');
     el.innerHTML = `<strong>${copy[t][0]}</strong><span>${copy[t][1]}</span><button class="ds-alert-close" data-ds-dismiss aria-label="닫기"></button>`;
-    box.prepend(el);
+    window.ds.insert(el, box);
   });
   document.getElementById('toast-burst').addEventListener('click', () => {
     ['업로드를 시작했어요', '파일 3개를 올렸어요', '미리보기를 만들었어요'].forEach((m, i) =>

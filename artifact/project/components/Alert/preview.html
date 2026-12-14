@@ -25,10 +25,10 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-add]"); if (!b) return;
     const t = b.dataset.add, box = document.getElementById("alerts"), el = document.createElement("div");
-    el.className = "ds-alert ds-enter" + (t === "info" ? "" : " ds-alert--" + t);
+    el.className = "ds-alert" + (t === "info" ? "" : " ds-alert--" + t);
     el.setAttribute("role", t === "danger" ? "alert" : "status");
     el.innerHTML = "<strong>" + copy[t][0] + "</strong><span>" + copy[t][1] + "</span><button class=\"ds-alert-close\" data-ds-dismiss aria-label=\"닫기\"></button>";
-    box.prepend(el);
+    window.ds.insert(el, box);
   });
 </script>
 </body>

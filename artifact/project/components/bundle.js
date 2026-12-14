@@ -18,7 +18,7 @@
       if (!el.isConnected) return;
       const dy = before[i] - el.getBoundingClientRect().top;
       if (Math.abs(dy) < 0.5) return;
-      el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)", composite: "add" });
+      el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 440, easing: "cubic-bezier(.16,1,.3,1)", composite: "add" }); // --ds-dur-4, --ds-ease-out
     });
   };
 
@@ -55,6 +55,14 @@
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) t.close();
     });
   }
+
+  // Insert an element so it enters softly and the elements after it slide down to make room.
+  const insert = (el, parent, before = parent.firstElementChild) => {
+    el.classList.add("ds-enter");
+    el.addEventListener("animationend", () => el.classList.remove("ds-enter"), { once: true });
+    flip([...parent.children], () => parent.insertBefore(el, before));
+    return el;
+  };
 
   let region;
   const MAX_TOASTS = 4;
@@ -101,5 +109,5 @@
     try { t === "light" || t === "dark" ? localStorage.setItem(KEY, t) : localStorage.removeItem(KEY); } catch {}
   };
 
-  window.ds = { toast, dismiss: leave, setTheme };
+  window.ds = { toast, insert, dismiss: leave, setTheme };
 })();

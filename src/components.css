@@ -278,12 +278,33 @@
   }
   .ds-tabs { display: grid; gap: var(--ds-space-4); }
   .ds-tabs > .ds-seg { justify-self: start; }
-  .ds-panels > * { display: none; animation: ds-in var(--ds-dur-3) var(--ds-ease); }
+  /* Panels share one grid cell, so switching never changes the height (the tallest panel sets it).
+     The old panel fades out fast in place; the new one waits for it, then rises in slowly. */
+  .ds-panels { display: grid; }
+  .ds-panels > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition:
+      opacity var(--ds-dur-1) var(--ds-ease),
+      transform 0s linear var(--ds-dur-1),
+      visibility 0s linear var(--ds-dur-1);
+  }
   .ds-tabs:has(.ds-seg > :nth-child(1) input:checked) .ds-panels > :nth-child(1),
   .ds-tabs:has(.ds-seg > :nth-child(2) input:checked) .ds-panels > :nth-child(2),
   .ds-tabs:has(.ds-seg > :nth-child(3) input:checked) .ds-panels > :nth-child(3),
   .ds-tabs:has(.ds-seg > :nth-child(4) input:checked) .ds-panels > :nth-child(4),
-  .ds-tabs:has(.ds-seg > :nth-child(5) input:checked) .ds-panels > :nth-child(5) { display: block; }
+  .ds-tabs:has(.ds-seg > :nth-child(5) input:checked) .ds-panels > :nth-child(5) {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity var(--ds-dur-4) var(--ds-ease-out) var(--ds-dur-1),
+      transform var(--ds-dur-4) var(--ds-ease-out) var(--ds-dur-1),
+      visibility 0s;
+  }
 
   /* ── Accordion: <details class="ds-acc"> ───────────── */
   .ds-acc {
@@ -448,7 +469,9 @@
   }
 
   /* Plays once when an element is inserted. */
-  .ds-enter { animation: ds-in var(--ds-dur-3) var(--ds-ease); }
+  /* Inserted with ds.insert(): it fades and settles in from slightly smaller while the
+     items after it slide down to make room (they paint over it until the gap opens). */
+  .ds-enter { transform-origin: 50% 0; animation: ds-enter var(--ds-dur-4) var(--ds-ease-out) calc(var(--ds-dur-1) * .8) backwards; }
 
   /* ── Progress, skeleton ─────────────────────────────── */
   .ds-progress {
@@ -635,6 +658,7 @@
 
   @keyframes ds-spin { to { transform: rotate(1turn); } }
   @keyframes ds-in { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes ds-enter { from { opacity: 0; transform: translateY(-4px) scale(.97); } }
   @keyframes ds-toast-in { from { opacity: 0; transform: translateX(calc(100% + 16px)); } }
   @keyframes ds-toast-up { from { opacity: 0; transform: translateY(calc(100% + 16px)); } }
   @keyframes ds-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(250%); } }

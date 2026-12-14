@@ -179,14 +179,18 @@ put("README.md", `# ${NAME}
 | \`--ds-dur-1\` | ${dur(1)} | 누르는 순간의 반응 |
 | \`--ds-dur-2\` | ${dur(2)} | 색 레이어, 툴팁, 토스트 사라짐 |
 | \`--ds-dur-3\` | ${dur(3)} | 스위치 이동, 대화상자, 아코디언 |
+| \`--ds-dur-4\` | ${dur(4)} | 들어오는 내용: 탭 패널, 새 알림, 밀려나는 목록 |
 | \`--ds-ease\` | \`${decl.ease}\` | 기본 감속 곡선 |
 | \`--ds-ease-spring\` | \`${decl["ease-spring"]}\` | 살짝 튀는 곡선. 스위치, 체크, 누름 복귀 |
+| \`--ds-ease-out\` | \`${decl["ease-out"]}\` | 길고 부드럽게 멈추는 곡선. 새로 들어오는 내용 |
 
 - **애니메이션은 \`transform\`과 \`opacity\`만 움직입니다.** 그래야 브라우저가 레이아웃과 페인트 없이 GPU에서 처리합니다. 배경색이나 그림자가 바뀌어야 하면, 그 상태를 미리 그린 가상 요소를 두고 투명도만 바꿉니다(버튼 hover, 스위치 트랙, 카드 그림자).
 - 높이(\`height\`)나 너비, \`box-shadow\`, \`filter\`는 애니메이션하지 않습니다.
 - **탭 전환**: 선택 표시 하나가 \`translateX\`로 다음 항목까지 spring 곡선을 따라 미끄러지고, 새 패널은 아래에서 6px 올라오며 나타납니다.
 - **토스트**: 새 토스트는 오른쪽(휴대폰은 아래)에서 들어오고, 떠 있던 토스트는 FLIP 방식으로 위로 밀려 올라갑니다. 최대 4개이고 넘치면 가장 오래된 것이 먼저 나갑니다.
+- **알림 추가**: 아래 알림들이 먼저 밀려 내려가 자리를 만들고, 새 알림은 그 밑에서 살짝 작은 크기로부터 나타납니다.
 - **알림 닫기**: 닫힌 알림이 흐려진 뒤 빠지고, 아래 알림이 같은 방식으로 빈자리까지 미끄러집니다.
+- 나가는 것은 짧게(120–200ms), 들어오는 것은 길게(440ms) 움직입니다. 둘이 동시에 보이지 않게 들어오는 쪽을 조금 늦게 시작합니다.
 - 기기에서 "동작 줄이기"를 켜면 모든 전환이 1ms로 끝나고, 스켈레톤 반짝임은 멈춥니다.
 
 ## 성능 규칙
@@ -232,6 +236,8 @@ export interface ToastOptions {
 export interface Ds {
   /** Shows a toast in the bottom-right (full width on phones). Returns a function that closes it. */
   toast(message: string, options?: ToastOptions): () => void;
+  /** Inserts an element (default: first child) so it enters softly while the elements after it slide down. */
+  insert(element: Element, parent: Element, before?: Element | null): Element;
   /** Fades an element out, removes it, and slides its following siblings into the gap (alerts use this). */
   dismiss(element: Element): void;
   /** Fixes the theme ("light" | "dark") and remembers it; null follows the device again. */
@@ -401,7 +407,8 @@ ${Object.keys(icons).map((n) => `  <div style="display:grid;justify-items:center
 같은 자리에서 내용을 바꿔 보여 주는 탭입니다.
 
 - \`.ds-tabs\` 안에 SegmentedControl(\`.ds-seg\`)과 \`.ds-panels\`를 둡니다. n번째 라디오가 n번째 패널을 보여 줍니다(최대 5개).
-- 탭을 바꾸면 선택 표시가 새 탭까지 미끄러져 가고(\`translateX\`, spring 320ms), 새 패널은 opacity와 translateY로 아래에서 올라옵니다. 키보드 포커스도 같은 표시 위에 링으로 보입니다.
+- 탭을 바꾸면 선택 표시가 새 탭까지 미끄러져 갑니다(\`translateX\`, spring 320ms). 이전 패널은 제자리에서 120ms 만에 사라지고, 새 패널은 그 뒤에 10px 아래에서 440ms 동안 천천히 올라옵니다. 키보드 포커스도 같은 표시 위에 링으로 보입니다.
+- 패널은 한 칸에 겹쳐 있어서 탭을 바꿔도 높이가 변하지 않습니다(가장 긴 패널이 높이를 정함). 길이 차이가 큰 내용은 탭 대신 페이지를 나누세요.
 - JS 없이 \`:has()\`로 동작합니다. 화살표 키로 탭 사이를 움직입니다.
 - 탭 사이를 오가도 입력한 값이 사라지지 않습니다(숨길 뿐 지우지 않음).
 - 페이지 이동이 필요하면 탭 대신 링크를 씁니다.
@@ -494,10 +501,10 @@ ${Object.keys(icons).map((n) => `  <div style="display:grid;justify-items:center
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-add]"); if (!b) return;
     const t = b.dataset.add, box = document.getElementById("alerts"), el = document.createElement("div");
-    el.className = "ds-alert ds-enter" + (t === "info" ? "" : " ds-alert--" + t);
+    el.className = "ds-alert" + (t === "info" ? "" : " ds-alert--" + t);
     el.setAttribute("role", t === "danger" ? "alert" : "status");
     el.innerHTML = "<strong>" + copy[t][0] + "</strong><span>" + copy[t][1] + "</span><button class=\\"ds-alert-close\\" data-ds-dismiss aria-label=\\"닫기\\"></button>";
-    box.prepend(el);
+    window.ds.insert(el, box);
   });
 </script>`,
     readme: `# Alert
@@ -509,7 +516,7 @@ ${Object.keys(icons).map((n) => `  <div style="display:grid;justify-items:center
 - 제목은 무슨 일인지, 설명은 사용자가 할 일을 씁니다.
 - 종류마다 상태 아이콘(info, check-circle, alert-triangle, x-circle)이 앞에 붙습니다. CSS 마스크라서 HTML에 넣지 않아도 됩니다.
 - 닫을 수 있게 하려면 \`<button class="ds-alert-close" data-ds-dismiss aria-label="닫기">\`를 넣습니다(\`ds.js\` 필요). 닫힌 알림은 흐려진 뒤 빠지고, 아래 알림이 빈자리로 미끄러져 올라옵니다. 코드로는 \`ds.dismiss(el)\`.
-- 새로 넣는 알림에 \`.ds-enter\`를 붙이면 아래에서 살짝 올라오며 나타납니다.
+- 새 알림은 \`ds.insert(el, list)\`로 넣습니다. 아래 알림들이 먼저 미끄러져 내려가 자리를 만들고(440ms), 새 알림은 그 밑에서 살짝 작은 크기로부터 천천히 나타납니다.
 - 오류는 \`role="alert"\`(바로 읽힘), 나머지는 \`role="status"\`.
 ` },
   { name: "Progress", group: "Feedback", height: 130,
