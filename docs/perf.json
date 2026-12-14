@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "chrome": "159.0.8154.58",
   "cpuSlowdown": 4,
   "runs": 5,
   "size": {
     "dist/ds.min.css": {
-      "raw": 24445,
-      "gzip": 6052,
-      "brotli": 5391
+      "raw": 24486,
+      "gzip": 6068,
+      "brotli": 5403
     },
     "dist/ds.js": {
       "raw": 4725,
@@ -18,13 +18,13 @@
   "net": {
     "fonts": 0,
     "scripts": [
-      "site/site.js?v=5bacfc66",
+      "site/site.js?v=4f0bb4d4",
       "dist/ds.js?v=f20906e2",
       "site/docs.js?v=fefd5211"
     ],
     "css": [
-      "dist/ds.min.css?v=495f216c",
-      "site/site.css?v=9eb0226e",
+      "dist/ds.min.css?v=0eb041fb",
+      "site/site.css?v=2580c5a7",
       "site/docs.css?v=cf03dfea"
     ]
   },
@@ -35,28 +35,28 @@
       "p95": 16.7,
       "dropped": 0,
       "frames": 240,
-      "layouts": 19
+      "layouts": 18
     },
     "대화상자 열기·닫기 반복 (바텀 시트)": {
-      "fps": 59.3,
+      "fps": 60,
       "p95": 16.8,
-      "dropped": 1,
-      "frames": 237,
-      "layouts": 14
+      "dropped": 0,
+      "frames": 240,
+      "layouts": 13
     },
     "토스트 연속 표시": {
-      "fps": 59.3,
-      "p95": 16.7,
-      "dropped": 1,
-      "frames": 238,
-      "layouts": 36
-    },
-    "알림 추가·닫기 반복 (아래 알림이 미끄러짐)": {
       "fps": 60,
       "p95": 16.7,
       "dropped": 0,
-      "frames": 241,
-      "layouts": 36
+      "frames": 240,
+      "layouts": 35
+    },
+    "알림 추가·닫기 반복 (아래 알림이 미끄러짐)": {
+      "fps": 60,
+      "p95": 16.8,
+      "dropped": 0,
+      "frames": 240,
+      "layouts": 35
     },
     "스켈레톤·스피너·진행바 상시 애니메이션": {
       "fps": 60,
@@ -69,15 +69,15 @@
       "fps": 60,
       "p95": 16.7,
       "dropped": 0,
-      "frames": 241,
-      "layouts": 31
+      "frames": 240,
+      "layouts": 30
     },
     "홈: 예시 사이트 전환 + 음악 재생 + 채팅": {
       "fps": 60,
-      "p95": 16.8,
+      "p95": 16.7,
       "dropped": 0,
       "frames": 240,
-      "layouts": 25
+      "layouts": 26
     },
     "__idleLayouts": 0,
     "__idleStyle": 66

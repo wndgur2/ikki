@@ -59,6 +59,8 @@
     // (read before the view transition starts: hit testing finds nothing while it captures)
     const y = Math.min(innerHeight * .3, 240), hit = scrollY > 0 && d.elementFromPoint(innerWidth / 2, y);
     const spot = hit && pathTo(hit), top = spot && hit.getBoundingClientRect().top, y0 = scrollY;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const from = d.querySelector(".st-lang-pill")?.getBoundingClientRect();
     const update = () => {
       const was = [...fields(d.body)], toasts = d.querySelector(".ds-toasts");
       life.abort(); life = new AbortController();
@@ -90,8 +92,12 @@
         if (el) scrollBy({ top: el.getBoundingClientRect().top - top, behavior: "instant" });
       }
       mounts.forEach(start);
+      // slide the pill from the old language to the new one (transform only; the header stays live during the swap)
+      const pill = d.querySelector(".st-lang-pill"), to = pill?.getBoundingClientRect();
+      if (from && to?.width && !still) pill.animate(
+        [{ transform: `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})` }, { transform: "none" }],
+        { duration: 340, easing: getComputedStyle(root).getPropertyValue("--ds-ease-glide") || "ease-out" });
     };
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!d.startViewTransition || still) return update();
     root.classList.add("st-lang-vt");
     const vt = d.startViewTransition(update);

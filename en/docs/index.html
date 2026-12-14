@@ -8,11 +8,11 @@
 <link rel="alternate" hreflang="ko" href="/docs/">
 <link rel="alternate" hreflang="en" href="/en/docs/">
 <link rel="icon" href="/icons/leaf.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/dist/ds.min.css?v=495f216c">
-<link rel="stylesheet" href="/site/site.css?v=9eb0226e">
+<link rel="stylesheet" href="/dist/ds.min.css?v=0eb041fb">
+<link rel="stylesheet" href="/site/site.css?v=2580c5a7">
 <link rel="stylesheet" href="/site/docs.css?v=cf03dfea">
 <script>window.__lang={"ko":"/docs/","en":"/en/docs/"}</script>
-<script src="/site/site.js?v=5bacfc66"></script>
+<script src="/site/site.js?v=4f0bb4d4"></script>
 <script src="/dist/ds.js?v=f20906e2" defer></script>
 <script src="/site/docs.js?v=fefd5211" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"immediate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
@@ -417,9 +417,9 @@ ds.setTheme("dark");                      // "light" | "dark" | null (follow dev
 
 <section id="perf">
   <h2>Performance</h2>
-  <p>Measured on 2026-12-14: headless Chrome emulating a 390px-wide phone with the CPU slowed 4× (Lighthouse’s mid-tier mobile), median of 5 runs per scenario. Rerun with <code>npm run measure</code>.</p>
+  <p>Measured on 2026-12-15: headless Chrome emulating a 390px-wide phone with the CPU slowed 4× (Lighthouse’s mid-tier mobile), median of 5 runs per scenario. Rerun with <code>npm run measure</code>.</p>
   <div class="dc-facts" style="margin-bottom:24px">
-    <div class="stat"><b>59.3fps</b><span>Heaviest scenario</span></div>
+    <div class="stat"><b>60fps</b><span>Heaviest scenario</span></div>
     <div class="stat"><b>5.9KB</b><span>CSS gzip · budget 15KB</span></div>
     <div class="stat"><b>0</b><span>Layout shift (CLS)</span></div>
     <div class="stat"><b>32 / 32</b><span>Color pairs passing WCAG AA</span></div>
@@ -427,7 +427,7 @@ ds.setTheme("dark");                      // "light" | "dark" | null (follow dev
   <div class="table-wrap">
     <table>
       <thead><tr><th>Scenario (4s each)</th><th>fps</th><th>Frames over 25ms</th></tr></thead>
-      <tbody><tr><td>Four motion lanes back and forth (switch toggle)</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>Dialog opening and closing (bottom sheet)</td><td><b>59.3</b></td><td>1 / 237</td></tr><tr><td>Toasts in a row</td><td><b>59.3</b></td><td>1 / 238</td></tr><tr><td>Alerts added and dismissed (the rest slide)</td><td><b>60</b></td><td>0 / 241</td></tr><tr><td>Skeleton, spinner and progress running nonstop</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>Rapid switch, checkbox and tab taps</td><td><b>60</b></td><td>0 / 241</td></tr><tr><td>Home: switching sites, music playing, chat</td><td><b>60</b></td><td>0 / 240</td></tr></tbody>
+      <tbody><tr><td>Four motion lanes back and forth (switch toggle)</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>Dialog opening and closing (bottom sheet)</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>Toasts in a row</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>Alerts added and dismissed (the rest slide)</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>Skeleton, spinner and progress running nonstop</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>Rapid switch, checkbox and tab taps</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>Home: switching sites, music playing, chat</td><td><b>60</b></td><td>0 / 240</td></tr></tbody>
     </table>
   </div>
   <h3>With JavaScript off</h3>

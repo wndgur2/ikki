@@ -8,11 +8,11 @@
 <link rel="alternate" hreflang="ko" href="/docs/">
 <link rel="alternate" hreflang="en" href="/en/docs/">
 <link rel="icon" href="/icons/leaf.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/dist/ds.min.css?v=495f216c">
-<link rel="stylesheet" href="/site/site.css?v=9eb0226e">
+<link rel="stylesheet" href="/dist/ds.min.css?v=0eb041fb">
+<link rel="stylesheet" href="/site/site.css?v=2580c5a7">
 <link rel="stylesheet" href="/site/docs.css?v=cf03dfea">
 <script>window.__lang={"ko":"/docs/","en":"/en/docs/"}</script>
-<script src="/site/site.js?v=5bacfc66"></script>
+<script src="/site/site.js?v=4f0bb4d4"></script>
 <script src="/dist/ds.js?v=f20906e2" defer></script>
 <script src="/site/docs.js?v=fefd5211" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"immediate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
@@ -417,9 +417,9 @@ ds.setTheme("dark");                      // "light" | "dark" | null (기기 설
 
 <section id="perf">
   <h2>성능과 접근성</h2>
-  <p>2026-12-14에 쟀어요. Chrome 헤드리스로 390px 폭 폰을 흉내 내고 CPU를 4배 늦춘 뒤(Lighthouse의 ‘보통 폰’ 기준) 시나리오마다 5번 돌린 중앙값이에요. <code>npm run measure</code>로 다시 잴 수 있어요.</p>
+  <p>2026-12-15에 쟀어요. Chrome 헤드리스로 390px 폭 폰을 흉내 내고 CPU를 4배 늦춘 뒤(Lighthouse의 ‘보통 폰’ 기준) 시나리오마다 5번 돌린 중앙값이에요. <code>npm run measure</code>로 다시 잴 수 있어요.</p>
   <div class="dc-facts" style="margin-bottom:24px">
-    <div class="stat"><b>59.3fps</b><span>가장 무거운 시나리오</span></div>
+    <div class="stat"><b>60fps</b><span>가장 무거운 시나리오</span></div>
     <div class="stat"><b>5.9KB</b><span>CSS gzip · 목표 15KB 이하</span></div>
     <div class="stat"><b>0</b><span>레이아웃 흔들림(CLS)</span></div>
     <div class="stat"><b>32 / 32</b><span>WCAG AA 통과한 색 조합</span></div>
@@ -427,7 +427,7 @@ ds.setTheme("dark");                      // "light" | "dark" | null (기기 설
   <div class="table-wrap">
     <table>
       <thead><tr><th>시나리오 (4초씩)</th><th>fps</th><th>25ms 넘은 프레임</th></tr></thead>
-      <tbody><tr><td>모션 레인 4개 왕복 (스위치 토글)</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>대화상자 열기·닫기 반복 (바텀 시트)</td><td><b>59.3</b></td><td>1 / 237</td></tr><tr><td>토스트 연속 표시</td><td><b>59.3</b></td><td>1 / 238</td></tr><tr><td>알림 추가·닫기 반복 (아래 알림이 미끄러짐)</td><td><b>60</b></td><td>0 / 241</td></tr><tr><td>스켈레톤·스피너·진행바 상시 애니메이션</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>스위치·체크박스·탭 연타</td><td><b>60</b></td><td>0 / 241</td></tr><tr><td>홈: 예시 사이트 전환 + 음악 재생 + 채팅</td><td><b>60</b></td><td>0 / 240</td></tr></tbody>
+      <tbody><tr><td>모션 레인 4개 왕복 (스위치 토글)</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>대화상자 열기·닫기 반복 (바텀 시트)</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>토스트 연속 표시</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>알림 추가·닫기 반복 (아래 알림이 미끄러짐)</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>스켈레톤·스피너·진행바 상시 애니메이션</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>스위치·체크박스·탭 연타</td><td><b>60</b></td><td>0 / 240</td></tr><tr><td>홈: 예시 사이트 전환 + 음악 재생 + 채팅</td><td><b>60</b></td><td>0 / 240</td></tr></tbody>
     </table>
   </div>
   <h3>JavaScript를 끈 상태</h3>

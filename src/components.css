@@ -206,7 +206,7 @@
       border-radius: 50%;
       background: #fff;
       box-shadow: 0 1px 3px rgb(40 30 15 / .25);
-      transition: transform var(--ds-dur-3) var(--ds-ease-spring);
+      transition: transform var(--ds-dur-3) var(--ds-ease-glide);
     }
     &:checked::after { opacity: 1; }
     &:checked::before { transform: translateX(1.125rem); }
@@ -251,7 +251,7 @@
       background: var(--ds-raised);
       box-shadow: var(--ds-shadow-sm);
       transform: translateX(calc(var(--_i) * 100%));
-      transition: transform var(--ds-dur-3) var(--ds-ease-spring);
+      transition: transform var(--ds-dur-3) var(--ds-ease-glide);
     }
     &:not(:has(input:checked))::before { opacity: 0; }
     &:has(> :nth-child(2):last-child) { --_n: 2; }
