@@ -1,26 +1,7 @@
 /* Bento proposal: hero, "made with" showcase, foundations.
    Example brands re-theme the system by overriding accent tokens only. Motion: transform and opacity only. */
 
-/* ── brand accents (contrast checked: accent on raised ≥ 5.9:1, on-accent ≥ 5.9:1, accent-ink on soft ≥ 6.8:1) ── */
-.br-moss { --br: #386f3b; }
-.br-dusk {
-  --br: #a8452b;
-  --ds-accent: light-dark(#a8452b, #ee9c7f); --ds-accent-hover: light-dark(#8a3620, #f6b8a1);
-  --ds-on-accent: light-dark(#fff, #2a1209); --ds-accent-soft: light-dark(#fbe9e1, #3a2219);
-  --ds-accent-ink: light-dark(#8a3620, #f6b8a1); --ds-focus: var(--ds-accent);
-}
-.br-wave {
-  --br: #2c6386;
-  --ds-accent: light-dark(#2c6386, #93c0de); --ds-accent-hover: light-dark(#204f6e, #b4d5eb);
-  --ds-on-accent: light-dark(#fff, #0d2232); --ds-accent-soft: light-dark(#e3eef5, #1b2c38);
-  --ds-accent-ink: light-dark(#204f6e, #b4d5eb); --ds-focus: var(--ds-accent);
-}
-.br-plum {
-  --br: #80406f;
-  --ds-accent: light-dark(#80406f, #dba3cb); --ds-accent-hover: light-dark(#66305a, #ebc1de);
-  --ds-on-accent: light-dark(#fff, #2a1023); --ds-accent-soft: light-dark(#f3e6ef, #33202d);
-  --ds-accent-ink: light-dark(#66305a, #ebc1de); --ds-focus: var(--ds-accent);
-}
+/* brand accents (.br-*) live in /site/site.css */
 
 /* ── page frame ── */
 .bt-top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--ds-surface) 88%, transparent); backdrop-filter: blur(12px); }
@@ -28,12 +9,16 @@
 .bt-nav a { padding: 8px 12px; border-radius: 999px; color: var(--ds-ink-2); font-size: var(--ds-text-sm); font-weight: 600; text-decoration: none; }
 .bt-nav a:hover { color: var(--ds-ink); background: var(--ds-surface-2); }
 .lx-bento .bt-grid { padding-bottom: 12px; }
-.lx-bento main { padding-bottom: 120px; }
+.lx-bento main { padding-block: 20px 120px; }
 .bt-sec {
   display: flex; align-items: baseline; gap: 14px; width: min(100% - 2rem, 1320px); margin: 72px auto 20px; scroll-margin-top: 84px;
   font-size: clamp(2rem, 4.4vw, 3.75rem); line-height: 1; letter-spacing: -.045em;
 }
 .bt-sec span { color: var(--ds-accent-ink); font-family: var(--ds-mono); font-size: var(--ds-text-sm); font-weight: 700; letter-spacing: 0; }
+.bt-more { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--ds-accent-ink); font-size: var(--ds-text-sm); font-weight: 700; letter-spacing: 0; text-decoration: none; }
+.bt-more:hover { text-decoration: underline; }
+.lx-bento .st-head { background: color-mix(in srgb, var(--ds-surface) 88%, transparent); }
+.lx-bento .st-foot { margin-top: 0; }
 @media (min-width: 1080px) {
   .bt-grid.g1 { grid-template-areas: "h h h h h h h n n n a a" "h h h h h h h n n n a a" "h h h h h h h k k k k k" "h h h h h h h k k k k k"; }
   .bt-grid.g2 { grid-template-areas: "S S S S S S S S P P P P" "W W W W M M M M Q Q Q Q"; grid-auto-rows: auto; }
@@ -70,9 +55,12 @@
 .sc-dots i:nth-child(2) { background: #e8c27c; } .sc-dots i:nth-child(3) { background: #9cc68f; }
 .sc-url { display: grid; min-width: 220px; padding: 5px 16px; border-radius: 999px; background: var(--ds-raised); color: var(--ds-ink-2); font-family: var(--ds-mono); font-size: var(--ds-text-xs); text-align: center; }
 .sc-url > span { grid-area: 1 / 1; opacity: 0; transform: translateY(4px); transition: opacity var(--ds-dur-2) var(--ds-ease), transform var(--ds-dur-3) var(--ds-ease-out); }
-.sc-tabs:has(.ds-seg > :nth-child(1) input:checked) .sc-url > :nth-child(1),
-.sc-tabs:has(.ds-seg > :nth-child(2) input:checked) .sc-url > :nth-child(2),
-.sc-tabs:has(.ds-seg > :nth-child(3) input:checked) .sc-url > :nth-child(3) { opacity: 1; transform: none; }
+.sc-open { display: grid; justify-self: end; }
+.sc-open > a { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 4px; justify-self: end; color: var(--ds-accent-ink); font-size: var(--ds-text-xs); font-weight: 700; text-decoration: none; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity var(--ds-dur-2) var(--ds-ease), visibility 0s linear var(--ds-dur-2); }
+.sc-open > a:hover { text-decoration: underline; }
+.sc-tabs:has(.ds-seg > :nth-child(1) input:checked) :is(.sc-url, .sc-open) > :nth-child(1),
+.sc-tabs:has(.ds-seg > :nth-child(2) input:checked) :is(.sc-url, .sc-open) > :nth-child(2),
+.sc-tabs:has(.ds-seg > :nth-child(3) input:checked) :is(.sc-url, .sc-open) > :nth-child(3) { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 
 .sc-site { display: grid; gap: 22px; padding: 18px clamp(16px, 3vw, 32px) 28px; background: var(--ds-bg); color: var(--ds-ink); }
 .sc-nav { display: flex; align-items: center; gap: 20px; }
@@ -165,8 +153,8 @@
 .wv-price > span { grid-area: 1 / 1; transition: opacity var(--ds-dur-2) var(--ds-ease), transform var(--ds-dur-3) var(--ds-ease-spring); }
 .wv-price small { grid-area: 1 / 2; color: var(--ds-ink-2); font-size: var(--ds-text-sm); font-weight: 500; letter-spacing: 0; }
 .wv-price .y { opacity: 0; transform: translateY(10px); }
-.wv-pricing:has(#wv-year:checked) .wv-price .m { opacity: 0; transform: translateY(-10px); }
-.wv-pricing:has(#wv-year:checked) .wv-price .y { opacity: 1; transform: none; }
+.wv-pricing:has(.wv-year:checked) .wv-price .m { opacity: 0; transform: translateY(-10px); }
+.wv-pricing:has(.wv-year:checked) .wv-price .y { opacity: 1; transform: none; }
 
 /* ── phone: 숲길 ── */
 .t-phone { overflow: hidden; background: radial-gradient(120% 70% at 50% 100%, var(--ds-accent-soft), var(--ds-raised) 70%); }
@@ -297,7 +285,7 @@
 @media (max-width: 699px) {
   .sc-head .ds-seg { width: 100%; }
   .sc-head .ds-seg span { font-size: 12px; gap: 5px; }
-  .sc-bar { grid-template-columns: auto 1fr; } .sc-bar-end { display: none; }
+  .sc-bar { grid-template-columns: auto 1fr; } .sc-open { display: none; }
   .sc-url { min-width: 0; }
   .sc-links { display: none; }
   .sc-nav { justify-content: space-between; }

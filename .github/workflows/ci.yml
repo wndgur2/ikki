@@ -32,7 +32,17 @@ jobs:
             exit 1
           fi
 
-      - name: Serve reference page
+      # Home, docs, examples and layout drafts are generated HTML; they must match their generators.
+      - name: Pages are up to date
+        run: |
+          npm run pages
+          if [ -n "$(git status --porcelain -- index.html en docs/index.html examples layouts)" ]; then
+            git status --short -- index.html en docs/index.html examples layouts
+            echo "::error::Run 'npm run pages' and commit the generated HTML."
+            exit 1
+          fi
+
+      - name: Serve site
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 >/dev/null 2>&1 &
           for i in $(seq 1 20); do curl -sf http://127.0.0.1:4173/ >/dev/null && break; sleep 0.5; done

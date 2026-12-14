@@ -1,10 +1,12 @@
 // Measures the three success criteria against the built files and the reference page.
-// Usage: npm run build && npm run measure  (needs the page served at $DS_URL, default http://localhost:4173/)
+// Usage: npm run build && npm run measure  (needs the site served at $DS_URL, default http://localhost:4173/)
+// Component checks run on the docs page (/docs/); the busiest scenario runs on the home page (/).
 import { readFileSync, writeFileSync } from "node:fs";
 import { gzipSync, brotliCompressSync, constants } from "node:zlib";
 import { chromium } from "playwright-core";
 
-const URL = process.env.DS_URL || "http://localhost:4173/";
+const BASE = process.env.DS_URL || "http://localhost:4173/";
+const URL = new globalThis.URL("docs/", BASE).href;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const CPU_SLOWDOWN = 4; // Lighthouse's "mid-tier mobile" CPU throttle
 const RUNS = 5;
@@ -111,9 +113,9 @@ const scenarios = {
       const t = await window.__sample(4000); clearInterval(iv); return t;
     });
   },
-  "벤토: 예시 사이트 전환 + 음악 재생 + 채팅": async (page) => {
-    await page.goto(new globalThis.URL("layouts/bento.html", URL).href, { waitUntil: "load" });
-    await page.evaluate(() => document.getElementById("bt-made").scrollIntoView());
+  "홈: 예시 사이트 전환 + 음악 재생 + 채팅": async (page) => {
+    await page.goto(BASE, { waitUntil: "load" });
+    await page.evaluate(() => document.getElementById("made").scrollIntoView());
     await page.waitForTimeout(600);
     return page.evaluate(async () => {
       document.querySelector(".mu-toggle").click();
@@ -178,8 +180,8 @@ let cls = 0;
   page.on("request", (r) => {
     const t = r.resourceType();
     if (t === "font") net.fonts++;
-    if (t === "script") net.scripts.push(r.url().replace(URL, ""));
-    if (t === "stylesheet") net.css.push(r.url().replace(URL, ""));
+    if (t === "script") net.scripts.push(r.url().replace(BASE, ""));
+    if (t === "stylesheet") net.css.push(r.url().replace(BASE, ""));
   });
   await page.addInitScript(() => {
     window.__cls = 0;
@@ -230,7 +232,7 @@ const md = [
   `# 성능 측정 결과 (${result.date})`,
   "",
   `환경: Chrome ${chromeVersion} 헤드리스, 390×844 모바일 에뮬레이션(DPR 3, 터치), CPU ${CPU_SLOWDOWN}배 감속(Lighthouse "mid-tier mobile" 기준), 시나리오마다 ${RUNS}회 실행 후 중앙값.`,
-  "재현: `npm run build && npm run measure` (레퍼런스 페이지를 http://localhost:4173/ 에 띄운 상태)",
+  "재현: `npm run build && npm run measure` (저장소 루트를 http://localhost:4173/ 에 띄운 상태)",
   "",
   "## 완성 기준",
   "",

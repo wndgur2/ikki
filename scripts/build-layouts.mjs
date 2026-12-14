@@ -139,7 +139,7 @@ ${js.map((f) => `<script src="/layouts/js/${f}.js" defer></script>`).join("\n")}
 `;
 
 // ── 1. Bento ─────────────────────────────────────────────
-const bento = () => `${head("Bento", '<link rel="stylesheet" href="/layouts/bento.css">\n')}
+const bento = () => `${head("Bento", '<link rel="stylesheet" href="/site/site.css">\n<link rel="stylesheet" href="/layouts/bento.css">\n')}
 <body class="lx-bento">
 <header class="bt-top">
   <a class="lx-brand" href="/"><span class="lx-mark">${I("leaf")}</span>디자인 시스템</a>

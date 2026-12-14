@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss · A clean, fast design system for the web</title>
+<meta name="description" content="A warm, lightweight design system that starts with one CSS file.">
+<link rel="alternate" hreflang="ko" href="/">
+<link rel="alternate" hreflang="en" href="/en/">
+<link rel="icon" href="/icons/leaf.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/dist/ds.min.css">
+<link rel="stylesheet" href="/site/site.css">
+<link rel="stylesheet" href="/layouts/layouts.css">
+<link rel="stylesheet" href="/layouts/bento.css">
+<script>window.__lang={"ko":"/","en":"/en/"}</script>
+<script src="/site/site.js"></script>
+<script src="/dist/ds.js" defer></script>
+<script src="/layouts/js/common.js" defer></script>
+<script src="/layouts/js/bento.js" defer></script>
+</head>
+<body class="lx-bento">
+<header class="st-head">
+  <a class="st-brand" href="/en/"><span class="st-mark"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg></span>Moss</a>
+  <nav class="st-nav" aria-label="Main"><a href="/en/" aria-current="page">Home</a><a href="/en/docs/">Docs</a><a href="/en/examples/">Examples</a><a href="https://github.com/wndgur2/design-system">GitHub</a></nav>
+  <div class="st-tools"><nav class="st-lang" aria-label="Language"><a href="/" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="/en/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></nav><div class="ds-seg st-theme" role="radiogroup" aria-label="Theme">
+  <label><input type="radio" name="theme" value="system" checked><span>Auto</span></label>
+  <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+  <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+</div></div>
+</header>
+<main data-spot>
+<div class="bt-grid g1">
+  <section class="bt t-hero" style="--i:0">
+    <p class="lx-eyebrow">Moss design system</p>
+    <h1>Clean.<br><em>Fast.</em></h1>
+    <p class="ds-lead">Warm paper and a single moss green. Components run on CSS alone, and changing one accent gives you a different brand.</p>
+    <div class="ds-row"><a class="ds-btn ds-btn--primary ds-btn--lg" href="/en/docs/">Get started<svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg></a><a class="ds-btn ds-btn--secondary ds-btn--lg" href="#made">See it in use</a></div>
+  </section>
+  <section class="bt t-num" style="--i:1"><b>5.9<small>KB</small></b><span>All the CSS, gzipped</span></section>
+  <section class="bt t-num t-accent" style="--i:2"><b>60<small>fps</small></b><span>On a phone slowed 4×</span></section>
+  <section class="bt t-brands" style="--i:3">
+    <h2 class="bt-label">Four brands, one system</h2>
+    <div class="bt-brands"><span class="br-moss"><i></i><b>Sprout Market</b><code>#386F3B</code></span><span class="br-dusk"><i></i><b>Dusk Stay</b><code>#A8452B</code></span><span class="br-wave"><i></i><b>Ripple Notes</b><code>#2C6386</code></span><span class="br-plum"><i></i><b>Jadu Player</b><code>#80406F</code></span></div>
+  </section>
+</div>
+<h2 class="bt-sec" id="made"><span>01</span>Built with Moss</h2>
+<div class="bt-grid g2">
+  <section class="bt t-show" style="--i:4">
+  <div class="ds-tabs sc-tabs">
+    <div class="sc-head">
+      <div><h2 class="bt-label">Example sites</h2><p class="sc-sub">Same components. Only the accent changes.</p></div>
+      <div class="ds-seg" role="radiogroup" aria-label="Example sites">
+        <label><input type="radio" name="site" checked><span><i class="sw" style="--c:#386f3b"></i>Sprout</span></label>
+        <label><input type="radio" name="site"><span><i class="sw" style="--c:#a8452b"></i>Dusk</span></label>
+        <label><input type="radio" name="site"><span><i class="sw" style="--c:#2c6386"></i>Ripple</span></label>
+      </div>
+    </div>
+    <div class="sc-browser">
+      <div class="sc-bar"><span class="sc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sc-url" aria-hidden="true"><span>sprout.market</span><span>dusk.stay</span><span>ripple.notes</span></span>
+        <span class="sc-open"><a href="/en/examples/sprout/">Open full site<svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a><a href="/en/examples/noeul/">Open full site<svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a><a href="/en/examples/mulgyeol/">Open full site<svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a></span></div>
+      <div class="ds-panels"><div class="sc-site br-moss" aria-label="Sprout Market example">
+  <header class="sc-nav">
+    <b class="sc-logo"><span class="sc-logo-mark"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg></span>Sprout Market</b>
+    <nav class="sc-links"><a>In season</a><a>Fruit</a><a>Weekly box</a></nav>
+    <button class="sc-cart" type="button" aria-label="Cart, 0 items" data-cart-btn><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="sc-count" data-cart-count>0</span></button>
+  </header>
+  <div class="sc-hero">
+    <div class="sc-hero-txt">
+      <p class="sc-kicker"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg>Picked at 6 this morning</p>
+      <h3 class="sc-h">From the field<br>to your table overnight.</h3>
+      <p class="sc-p">Seasonal produce from 32 nearby farms, on your doorstep the next morning.</p>
+      <div class="ds-row"><a class="ds-btn ds-btn--primary" href="/en/examples/sprout/">Open the site<svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg></a><span class="ds-badge ds-badge--accent ds-badge--dot">Free delivery on your first order</span></div>
+    </div>
+    <svg class="sc-art" viewBox="0 0 240 180" aria-hidden="true">
+  <circle cx="122" cy="94" r="80" fill="var(--ds-accent-soft)"/>
+  <path d="M86 78c-12-26 4-48 30-52-2 26-12 42-30 52z" fill="#6aa35b"/>
+  <path d="M120 70c4-28 28-40 54-36-8 24-28 36-54 36z" fill="#3f7a3b"/>
+  <path d="M146 70l30 72c3 7-6 11-10 5l-36-64z" fill="#e3843d"/><path d="M150 82l8-4M157 98l8-4M164 114l7-3" stroke="#c96a26" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="94" cy="112" r="30" fill="#d4553a"/><circle cx="84" cy="101" r="7" fill="#fff" opacity=".3"/>
+  <path d="M82 84l12 7 12-7-5 10H87z" fill="#3f7a3b"/>
+  <path d="M50 122h140l-15 46H65z" fill="#cfa86f"/><path d="M50 122h140" stroke="#a9834d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M80 134v24M106 134v24M132 134v24M158 134v24" stroke="#a9834d" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+</svg>
+  </div>
+  <div class="sc-products">
+    <article class="sc-product">
+      <div class="sc-thumb"><svg viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#f6e3d6"/><circle cx="62" cy="64" r="24" fill="#d4553a"/><circle cx="98" cy="60" r="20" fill="#c94a31"/><circle cx="82" cy="82" r="17" fill="#dd6446"/><circle cx="55" cy="56" r="5" fill="#fff" opacity=".3"/><path d="M60 38l6 6 7-5-3 8M96 38l4 6 6-4-2 7" stroke="#3f7a3b" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div>
+      <div class="sc-pmeta"><span class="sc-rate"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>4.9</span><span class="ds-small ds-muted">Haetsal Farm · Nonsan</span></div>
+      <h4>Cherry tomatoes, 500g</h4>
+      <div class="sc-buy"><b>₩6,900</b><button class="ds-btn ds-btn--soft ds-btn--sm ds-btn--icon" type="button" aria-label="Add Cherry tomatoes, 500g" data-cart="Cherry tomatoes, 500g"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    </article><article class="sc-product">
+      <div class="sc-thumb"><svg viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#f7ead6"/><path d="M44 34l52 52c4 4 10-2 6-6L50 28z" fill="#e3843d"/><path d="M70 30l46 46c4 4 10-2 6-6L76 24z" fill="#ec9547"/><path d="M38 30c-8-10-4-18 4-20 2 8 0 14-4 20zM46 26c0-12 8-16 16-14-4 8-8 12-16 14zM66 26c-6-10-2-18 6-20 2 8 0 14-6 20zM74 22c2-12 10-14 18-12-4 8-10 11-18 12z" fill="#4f8a43"/></svg></div>
+      <div class="sc-pmeta"><span class="sc-rate"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>4.8</span><span class="ds-small ds-muted">Dume Farm · Jeju</span></div>
+      <h4>Unwashed carrots, 1kg</h4>
+      <div class="sc-buy"><b>₩4,500</b><button class="ds-btn ds-btn--soft ds-btn--sm ds-btn--icon" type="button" aria-label="Add Unwashed carrots, 1kg" data-cart="Unwashed carrots, 1kg"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    </article><article class="sc-product">
+      <div class="sc-thumb"><svg viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#e7efdc"/><circle cx="80" cy="62" r="34" fill="#8cbf6a"/><circle cx="62" cy="58" r="22" fill="#a6d07f"/><circle cx="98" cy="56" r="22" fill="#9bc874"/><circle cx="80" cy="70" r="18" fill="#c3e09c"/><path d="M80 52v34M68 64l12 8 12-8" stroke="#6ea250" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+      <div class="sc-pmeta"><span class="sc-rate"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>4.9</span><span class="ds-small ds-muted">Chorok Garden · Icheon</span></div>
+      <h4>Butterhead lettuce, 2 heads</h4>
+      <div class="sc-buy"><b>₩3,800</b><button class="ds-btn ds-btn--soft ds-btn--sm ds-btn--icon" type="button" aria-label="Add Butterhead lettuce, 2 heads" data-cart="Butterhead lettuce, 2 heads"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    </article>
+  </div>
+</div><div class="sc-site br-dusk" aria-label="Dusk Stay example">
+  <header class="sc-nav">
+    <b class="sc-logo"><span class="sc-logo-mark"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></span>Dusk Stay</b>
+    <nav class="sc-links"><a>Stays</a><a>Monthly</a><a>Host with us</a></nav>
+    <a class="ds-btn ds-btn--secondary ds-btn--sm" href="/en/examples/noeul/">Open the site</a>
+  </header>
+  <div class="sd-hero">
+    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="sky-hero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7cfae"/><stop offset="1" stop-color="#ec9a72"/></linearGradient></defs>
+  <rect width="400" height="220" fill="url(#sky-hero)"/><circle cx="280" cy="118" r="34" fill="#fde3c4"/>
+  <path d="M0 140C60 110 120 130 170 118S290 96 400 128V220H0z" fill="#c8704f"/>
+  <path d="M0 168C80 148 140 176 210 162S330 146 400 166V220H0z" fill="#9c4f37"/>
+  <path d="M0 196C100 184 190 204 260 194S360 186 400 196V220H0z" fill="#6e3526"/>
+</svg>
+    <div class="sd-hero-txt"><h3 class="sc-h">This weekend,<br>chase the sunset.</h3></div>
+    <form class="sd-search" onsubmit="return false">
+      <label class="sd-f"><span>Where</span><span class="ds-input-icon"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-6-5.6-6-10.5a6 6 0 0 1 12 0c0 4.9-6 10.5-6 10.5z"/><circle cx="12" cy="10" r="2.2"/></svg><input class="ds-input" value="Gangneung" aria-label="Destination"></span></label>
+      <label class="sd-f"><span>When</span><span class="ds-input-icon"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><input class="ds-input" value="Dec 20 – 22" aria-label="Dates"></span></label>
+      <label class="sd-f sd-f--s"><span>Guests</span><span class="ds-input-icon"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.75"/><path d="M4.75 20a7.25 7.25 0 0 1 14.5 0"/></svg><input class="ds-input" value="2" aria-label="Guests"></span></label>
+      <button class="ds-btn ds-btn--primary ds-btn--icon" type="button" aria-label="Search stays" data-ds-toast="38 stays found"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M15.75 15.75L20 20"/></svg></button>
+    </form>
+  </div>
+  <div class="sd-stays">
+    <article class="sd-stay">
+      <div class="sd-img"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="sky-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ea"/><stop offset="1" stop-color="#f2d2b3"/></linearGradient></defs>
+  <rect width="400" height="220" fill="url(#sky-sea)"/><circle cx="280" cy="118" r="34" fill="#fff3dc"/>
+  <path d="M0 140C60 110 120 130 170 118S290 96 400 128V220H0z" fill="#7fb6c6"/>
+  <path d="M0 168C80 148 140 176 210 162S330 146 400 166V220H0z" fill="#4f8fa6"/>
+  <path d="M0 196C100 184 190 204 260 194S360 186 400 196V220H0z" fill="#2f6c82"/>
+</svg>
+        <label class="sd-fav"><input type="checkbox" aria-label="Save Little house by the sea"><svg class="ds-icon i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg><svg class="ds-icon i-heart-fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></label>
+        <span class="ds-badge sd-tag">Guest favourite</span>
+      </div>
+      <div class="sd-row"><h4>Little house by the sea</h4><span class="sc-rate"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>4.92</span></div>
+      <p class="ds-small ds-muted">Gangneung · Sacheonjin</p>
+      <p class="sd-price"><b>₩182,000</b> / night</p>
+    </article><article class="sd-stay">
+      <div class="sd-img"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="sky-forest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe8c8"/><stop offset="1" stop-color="#f3dcb8"/></linearGradient></defs>
+  <rect width="400" height="220" fill="url(#sky-forest)"/><circle cx="280" cy="118" r="34" fill="#fff1d2"/>
+  <path d="M0 140C60 110 120 130 170 118S290 96 400 128V220H0z" fill="#8fb57a"/>
+  <path d="M0 168C80 148 140 176 210 162S330 146 400 166V220H0z" fill="#5f8f55"/>
+  <path d="M0 196C100 184 190 204 260 194S360 186 400 196V220H0z" fill="#3d6b3d"/>
+</svg>
+        <label class="sd-fav"><input type="checkbox" aria-label="Save Clay house in the woods"><svg class="ds-icon i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg><svg class="ds-icon i-heart-fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></label>
+        
+      </div>
+      <div class="sd-row"><h4>Clay house in the woods</h4><span class="sc-rate"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>4.88</span></div>
+      <p class="ds-small ds-muted">Pyeongchang · Bongpyeong</p>
+      <p class="sd-price"><b>₩146,000</b> / night</p>
+    </article><article class="sd-stay">
+      <div class="sd-img"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="sky-town" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d4bd"/><stop offset="1" stop-color="#f0b28e"/></linearGradient></defs>
+  <rect width="400" height="220" fill="url(#sky-town)"/><circle cx="280" cy="118" r="34" fill="#fde6c8"/>
+  <path d="M0 140C60 110 120 130 170 118S290 96 400 128V220H0z" fill="#c98a6a"/>
+  <path d="M0 168C80 148 140 176 210 162S330 146 400 166V220H0z" fill="#a0634a"/>
+  <path d="M0 196C100 184 190 204 260 194S360 186 400 196V220H0z" fill="#6f3f30"/>
+</svg>
+        <label class="sd-fav"><input type="checkbox" aria-label="Save Hanok behind stone walls" checked><svg class="ds-icon i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg><svg class="ds-icon i-heart-fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></label>
+        
+      </div>
+      <div class="sd-row"><h4>Hanok behind stone walls</h4><span class="sc-rate"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>4.95</span></div>
+      <p class="ds-small ds-muted">Gyeongju · Hwangnam</p>
+      <p class="sd-price"><b>₩214,000</b> / night</p>
+    </article>
+  </div>
+</div><div class="sc-site br-wave" aria-label="Ripple Notes example">
+  <header class="sc-nav">
+    <b class="sc-logo"><span class="sc-logo-mark"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></span>Ripple Notes</b>
+    <nav class="sc-links"><a>Features</a><a>Pricing</a><a>Teams</a></nav>
+    <a class="ds-btn ds-btn--secondary ds-btn--sm" href="/en/examples/mulgyeol/app.html">Open the app</a>
+  </header>
+  <div class="wv-hero">
+    <span class="ds-badge ds-badge--accent"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/></svg>New · Meeting notes that tidy themselves</span>
+    <h3 class="sc-h wv-h">Write it down as it comes.<br>Shape it together.</h3>
+    <form class="wv-signup" onsubmit="return false">
+      <input class="ds-input" type="email" placeholder="work@company.com" aria-label="Work email">
+      <button class="ds-btn ds-btn--primary" type="button" data-ds-toast="Invite sent" data-ds-tone="success">Start free</button>
+    </form>
+  </div>
+  <div class="wv-app" aria-hidden="true">
+    <aside><i class="on"></i><i></i><i></i><i></i><b></b><i></i><i></i></aside>
+    <div class="wv-doc">
+      <p class="wv-doc-t">December product sync</p>
+      <i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:85%"></i>
+      <div class="wv-callout"><i style="--w:70%"></i><i style="--w:52%"></i></div>
+      <i style="--w:88%"></i><i style="--w:64%"></i>
+      <span class="wv-cursor c1"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6 14z"/></svg><em>Seoyeon</em></span>
+      <span class="wv-cursor c2"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6 14z"/></svg><em>Doyun</em></span>
+    </div>
+  </div>
+  <div class="wv-pricing">
+    <label class="ds-toggle-row wv-yearly"><span>Pay yearly <span class="ds-badge ds-badge--accent">2 months free</span></span><input class="ds-switch wv-year" type="checkbox" role="switch"></label>
+    <div class="wv-plans">
+      <div class="wv-plan"><b>Personal</b><p class="wv-price"><span>₩0</span></p><p class="ds-small ds-muted">Unlimited notes, 2 devices</p></div>
+      <div class="wv-plan is-pop"><b>Team <span class="ds-badge ds-badge--accent">Most popular</span></b><p class="wv-price"><span class="m">₩8,000</span><span class="y">₩6,700</span><small>/ user / mo</small></p><p class="ds-small ds-muted">Live editing, meeting summaries</p></div>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </div>
+</section><section class="bt t-phone" style="--i:5">
+  <h2 class="bt-label">App · Trails</h2>
+  <div class="ph-stage">
+    <span class="ph-float f1"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.25 12.25l2.5 2.5 5-5.25"/></svg>8.2 km walked today</span>
+    <span class="ph-float f2"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg>640 m to the summit</span>
+    <div class="ph" aria-label="Trails app example">
+      <span class="ph-notch" aria-hidden="true"></span>
+      <div class="ds-tabs ph-tabs">
+        <div class="ds-seg ph-bar" role="radiogroup" aria-label="Trails menu">
+          <label><input type="radio" name="ph" checked><span><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5L12 4l7.5 6.5V19a1 1 0 0 1-1 1H15v-5.5H9V20H5.5a1 1 0 0 1-1-1z"/></svg>Home</span></label>
+          <label><input type="radio" name="ph"><span><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/></svg>Trails</span></label>
+          <label><input type="radio" name="ph"><span><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-5"/></svg>Stats</span></label>
+        </div>
+        <div class="ds-panels ph-panels">
+          <div class="ph-screen">
+            <p class="ds-small ds-muted">Saturday · Clear, 4°</p>
+            <h3 class="ph-h">Morning,<br>Jimin</h3>
+            <div class="ph-card">
+              <svg class="ph-map" viewBox="0 0 260 130" aria-hidden="true">
+  <rect width="260" height="130" fill="var(--ds-accent-soft)"/>
+  <g fill="none" stroke="var(--ds-accent)" stroke-opacity=".22" stroke-width="1.5">
+    <ellipse cx="170" cy="62" rx="70" ry="42"/><ellipse cx="170" cy="62" rx="50" ry="29"/><ellipse cx="170" cy="62" rx="30" ry="17"/><ellipse cx="172" cy="62" rx="12" ry="7"/>
+    <ellipse cx="40" cy="110" rx="60" ry="30"/><ellipse cx="40" cy="110" rx="36" ry="17"/>
+  </g>
+  <path d="M30 104C60 96 70 70 100 74S140 96 160 78 172 58 172 62" fill="none" stroke="var(--ds-accent)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 8"/>
+  <circle cx="30" cy="104" r="6" fill="var(--ds-raised)" stroke="var(--ds-accent)" stroke-width="3"/>
+  <circle cx="172" cy="62" r="7" fill="var(--ds-accent)"/><circle cx="172" cy="62" r="2.5" fill="var(--ds-on-accent)"/>
+</svg>
+              <div class="ph-card-b">
+                <div class="sd-row"><b>Bukhansan Trail, Section 3</b><span class="ds-badge ds-badge--accent">Easy</span></div>
+                <div class="ph-stats"><p><b>4.2</b><small>km</small></p><p><b>1:50</b><small>time</small></p><p><b>210</b><small>m climb</small></p></div>
+                <button class="ds-btn ds-btn--primary ds-btn--block" type="button" data-ds-toast="Tracking started" data-ds-tone="success"><svg class="ds-icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M8.5 5.8v12.4L18.5 12z"/></svg>Start</button>
+              </div>
+            </div>
+          </div>
+          <div class="ph-screen">
+            <h3 class="ph-h">Picked for this week</h3>
+            <div class="ph-row"><span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>Bukhansan Trail, Section 3</b><small>4.2 km · 1 h 50 min</small></span><span class="ds-badge ds-badge--accent">Easy</span></div><div class="ph-row"><span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>Gwanaksan Yeonjudae</b><small>6.8 km · 3 h 20 min</small></span><span class="ds-badge ds-badge--warn">Moderate</span></div><div class="ph-row"><span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>Seoraksan Dinosaur Ridge</b><small>21 km · 12 h</small></span><span class="ds-badge ds-badge--danger">Hard</span></div>
+            <div class="ds-alert ds-alert--warn ph-alert" role="status"><strong>Part of Seoraksan is closed</strong><span>It reopens on December 15.</span></div>
+          </div>
+          <div class="ph-screen">
+            <h3 class="ph-h">December</h3>
+            <p class="ph-big"><b>38.6</b><small>km</small></p>
+            <div class="ph-week" aria-label="Distance by day"><span><i style="--h:0.3"></i><small>M</small></span><span><i style="--h:0"></i><small>T</small></span><span><i style="--h:0.55"></i><small>W</small></span><span><i style="--h:0.2"></i><small>T</small></span><span><i style="--h:0"></i><small>F</small></span><span><i style="--h:1"></i><small>S</small></span><span><i style="--h:0.7"></i><small>S</small></span></div>
+            <div class="ph-stats"><p><b>6</b><small>hikes</small></p><p><b>14:20</b><small>hours</small></p><p><b>2,140</b><small>m climb</small></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><section class="bt t-wallet br-moss" style="--i:6">
+  <div class="sc-wtop"><h2 class="bt-label">Widget · Spending</h2><span class="ds-badge ds-badge--accent"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>12% less than last month</span></div>
+  <p class="wl-sum"><small>Spent in December</small><b>₩1,284,300</b></p>
+  <div class="wl-bars" aria-label="Spending by day"><span><i style="--h:0.45;--d:0"></i><small>M</small></span><span><i style="--h:0.3;--d:1"></i><small>T</small></span><span><i style="--h:0.62;--d:2"></i><small>W</small></span><span><i style="--h:0.38;--d:3"></i><small>T</small></span><span><i style="--h:0.9;--d:4"></i><small>F</small></span><span class="on"><i style="--h:1;--d:5"></i><small>S</small></span><span><i style="--h:0.55;--d:6"></i><small>S</small></span></div>
+  <ul class="wl-cats">
+    <li><span>Food</span><b>₩538,000</b><div class="ds-progress" role="progressbar" aria-label="Food share" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"><span style="--value:0.42"></span></div></li><li><span>Home</span><b>₩346,700</b><div class="ds-progress" role="progressbar" aria-label="Home share" aria-valuenow="27" aria-valuemin="0" aria-valuemax="100"><span style="--value:0.27"></span></div></li><li><span>Transport</span><b>₩231,200</b><div class="ds-progress" role="progressbar" aria-label="Transport share" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100"><span style="--value:0.18"></span></div></li>
+  </ul>
+</section><section class="bt t-music br-plum" style="--i:7">
+  <h2 class="bt-label">Widget · Music</h2>
+  <div class="mu">
+    <div class="mu-art" aria-hidden="true"><span class="mu-disc"><i></i></span><span class="mu-cover"><b>Slow<br>Morning</b></span></div>
+    <div class="mu-meta"><b>Slow Morning</b><span class="ds-small ds-muted">Jadu · Orchard Tapes</span></div>
+    <div class="mu-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="mu-prog" aria-hidden="true"><span></span></div>
+    <div class="mu-time ds-small ds-muted" aria-hidden="true"><span>1:12</span><span>3:34</span></div>
+    <div class="mu-ctl">
+      <button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Previous"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M17.5 6.5v11L10 12z"/><path d="M7 6.5v11"/></svg></button>
+      <label class="ds-btn ds-btn--primary ds-btn--icon ds-btn--lg mu-play"><input class="mu-toggle" type="checkbox" aria-label="Play"><svg class="ds-icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ds-icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke-width="2.4"/></svg></label>
+      <button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Next"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M6.5 6.5v11L14 12z"/><path d="M17 6.5v11"/></svg></button>
+    </div>
+  </div>
+</section><section class="bt t-chat" style="--i:8">
+  <div class="sc-wtop"><h2 class="bt-label">Widget · Team chat</h2><span class="ds-badge ds-badge--accent ds-badge--dot">3 online</span></div>
+  <p class="cx-ch"># design-system</p>
+  <div class="cx-list" data-chat aria-live="polite">
+    <div class="cx-msg"><span class="ds-avatar">S</span><p><b>Seoyeon</b>The tab transition feels so smooth 👀</p></div>
+    <div class="cx-msg"><span class="ds-avatar">D</span><p><b>Doyun</b>Holding 60fps on my phone too</p></div>
+    <div class="cx-msg me"><p>Nice. I'll ship it to main today</p></div>
+  </div>
+  <p class="cx-typing" aria-hidden="true"><span><i></i><i></i><i></i></span><span data-typing-label></span></p>
+  <form class="cx-form" data-chat-form>
+    <input class="ds-input" placeholder="Write a message" aria-label="Message" maxlength="80">
+    <button class="ds-btn ds-btn--primary ds-btn--icon" aria-label="Send"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5L19.5 4.5l-5 15-3-6.5z"/></svg></button>
+  </form>
+</section>
+</div>
+<h2 class="bt-sec" id="basics"><span>02</span>Foundations<a class="bt-more" href="/en/docs/">Read the docs<svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg></a></h2>
+<div class="bt-grid g3">
+  <section class="bt t-color" style="--i:0">
+    <h2 class="bt-label">Color</h2>
+    <div class="bt-sw"><span style="--c:var(--ds-accent)" title="accent #386F3B / #9CC68F"><i></i><code>accent</code></span><span style="--c:var(--ds-accent-soft)" title="accent-soft #E9F0E0 / #243020"><i></i><code>accent-soft</code></span><span style="--c:var(--ds-accent-ink)" title="accent-ink #2D5C30 / #B5D8A8"><i></i><code>accent-ink</code></span><span style="--c:var(--ds-ink)" title="ink #1F1C17 / #F1ECE2"><i></i><code>ink</code></span><span style="--c:var(--ds-ink-2)" title="ink-2 #5A5449 / #C2BAAB"><i></i><code>ink-2</code></span><span style="--c:var(--ds-surface-2)" title="surface-2 #ECE8DF / #28251F"><i></i><code>surface-2</code></span></div>
+  </section>
+  <section class="bt t-type" style="--i:1"><h2 class="bt-label">Type</h2><p class="bt-aa">Aa<span>가</span></p><p class="ds-small ds-muted">System fonts, so there’s nothing to download.</p></section>
+  <section class="bt t-dark" style="--i:2">
+    <h2 class="bt-label">Dark mode</h2>
+    <div>
+  <label class="ds-toggle-row" for="bt-t-a"><span>Deploy on push</span><input class="ds-switch" type="checkbox" role="switch" id="bt-t-a" checked></label>
+  <label class="ds-toggle-row" for="bt-t-b"><span>Notify me on failure</span><input class="ds-switch" type="checkbox" role="switch" id="bt-t-b"></label>
+</div>
+    <div class="ds-progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Usage"><span style="--value:.64"></span></div>
+  </section>
+  <section class="bt t-motion" style="--i:3"><h2 class="bt-label">Motion</h2><div class="bt-orbit" aria-hidden="true"><i></i><i></i><i></i></div><p class="ds-small ds-muted">Only transform and opacity move.</p></section>
+  <section class="bt t-tabs" style="--i:4"><h2 class="bt-label">Tabs</h2><div class="ds-tabs">
+  <div class="ds-seg" role="radiogroup" aria-label="Project view">
+    <label><input type="radio" name="bt-tab" checked><span><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5L12 4l7.5 6.5V19a1 1 0 0 1-1 1H15v-5.5H9V20H5.5a1 1 0 0 1-1-1z"/></svg>Overview</span></label>
+    <label><input type="radio" name="bt-tab"><span><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5a2.1 2.1 0 0 0 4 0"/></svg>Activity</span></label>
+    <label><input type="radio" name="bt-tab"><span><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</span></label>
+  </div>
+  <div class="ds-panels">
+    <p class="ds-muted">12 deploys this week, none failed. Builds took 41 seconds on average.</p>
+    <p class="ds-muted">Jimin pushed to main 3 minutes ago. The preview is ready.</p>
+    <p class="ds-muted">Region: Seoul. Auto-deploy is on.</p>
+  </div>
+</div></section>
+  <section class="bt t-alerts" style="--i:5"><h2 class="bt-label">Alerts</h2><div class="ds-row" style="--ds-gap:6px">
+  <button class="ds-btn ds-btn--sm ds-btn--secondary" data-lx-alert="bt-alerts" data-tone="success"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.25 12.25l2.5 2.5 5-5.25"/></svg>Success</button>
+  <button class="ds-btn ds-btn--sm ds-btn--secondary" data-lx-alert="bt-alerts" data-tone="warn"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.9a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/><path d="M12 9.75v4M12 16.75v.01"/></svg>Warning</button>
+  <button class="ds-btn ds-btn--sm ds-btn--secondary" data-lx-alert="bt-alerts" data-tone="danger"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5"/></svg>Error</button>
+</div>
+<div class="ds-stack" id="bt-alerts" style="--ds-gap:10px">
+  <div class="ds-alert ds-alert--success" role="status"><strong>Deployed</strong><span>The new version is live in every region.</span><button class="ds-alert-close" data-ds-dismiss aria-label="Dismiss"></button></div>
+  <div class="ds-alert ds-alert--warn" role="status"><strong>80% of your quota used</strong><span>Upgrade your plan or trim usage before it runs out.</span><button class="ds-alert-close" data-ds-dismiss aria-label="Dismiss"></button></div>
+</div></section>
+  <section class="bt t-buttons" style="--i:6"><h2 class="bt-label">Buttons</h2><div class="ds-row">
+  <button class="ds-btn ds-btn--primary"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Save</button>
+  <button class="ds-btn ds-btn--soft"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Invite</button>
+  <button class="ds-btn ds-btn--secondary">Cancel</button>
+  <button class="ds-btn ds-btn--ghost">More<svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></svg></button>
+</div><div class="ds-row" style="--ds-gap:6px">
+  <button class="ds-btn ds-btn--sm ds-btn--secondary" data-ds-toast="Settings saved" data-ds-tone="success"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.25 12.25l2.5 2.5 5-5.25"/></svg>Toast</button>
+  <button class="ds-btn ds-btn--sm ds-btn--secondary" data-ds-toast="Link copied"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>Copy link</button>
+  <button class="ds-btn ds-btn--sm ds-btn--danger" commandfor="home-dlg" command="show-modal"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>Delete</button>
+</div></section>
+  <section class="bt t-form" style="--i:7"><h2 class="bt-label">Inputs</h2>
+    <div class="ds-field"><label class="ds-label" for="bt-q">Search</label><span class="ds-input-icon"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M15.75 15.75L20 20"/></svg><input class="ds-input" id="bt-q" placeholder="Project name"></span></div>
+    <div class="ds-stack" style="--ds-gap:10px">
+      <label class="ds-check"><input type="checkbox" checked>Weekly report</label>
+      <label class="ds-check"><input type="checkbox">Product news</label>
+      <label class="ds-check"><input type="radio" name="bt-ship" checked>Standard delivery</label>
+      <label class="ds-check"><input type="radio" name="bt-ship">Express delivery</label>
+    </div>
+  </section>
+  <section class="bt t-icons" style="--i:8"><h2 class="bt-label">24 icons</h2><div class="bt-icons"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M15.75 15.75L20 20"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5L12 4l7.5 6.5V19a1 1 0 0 1-1 1H15v-5.5H9V20H5.5a1 1 0 0 1-1-1z"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.75"/><path d="M4.75 20a7.25 7.25 0 0 1 14.5 0"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5a2.1 2.1 0 0 0 4 0"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.5"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.75 12S6.2 5.75 12 5.75 21.25 12 21.25 12 17.8 18.25 12 18.25 2.75 12 2.75 12z"/><circle cx="12" cy="12" r="2.75"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.25M12 7.75v.01"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></div></section>
+  <section class="bt t-radius" style="--i:9"><h2 class="bt-label">Corners</h2><div class="bt-nest" aria-hidden="true"><i></i><i></i><i></i></div><p class="ds-small ds-muted">Roundness follows height.</p></section>
+  <section class="bt t-badges" style="--i:10"><h2 class="bt-label">Status</h2><div class="ds-row" style="--ds-gap:6px">
+  <span class="ds-badge ds-badge--accent ds-badge--dot">Live</span>
+  <span class="ds-badge">Draft</span>
+  <span class="ds-badge ds-badge--info">In review</span>
+  <span class="ds-badge ds-badge--warn">Queued</span>
+  <span class="ds-badge ds-badge--danger">Failed</span>
+  <span class="ds-badge ds-badge--accent"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Verified</span>
+</div><div class="ds-stack" style="--ds-gap:12px">
+  <div class="ds-progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Usage"><span style="--value:.64"></span></div>
+  <div class="ds-progress ds-progress--indeterminate" role="progressbar" aria-label="Loading"><span></span></div>
+</div></section>
+</div>
+</main>
+<footer class="st-foot">
+  <p><a class="st-brand" href="/en/"><span class="st-mark"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg></span>Moss</a></p>
+  <p class="ds-small ds-muted">One CSS file, one optional JS file. A warm, lightweight design system for the web.</p>
+  <p class="ds-small ds-muted"><a href="/en/docs/">Docs</a> · <a href="/en/examples/">Examples</a> · <a href="/layouts/">Layout drafts</a> · <a href="https://github.com/wndgur2/design-system">GitHub</a></p>
+</footer>
+<dialog class="ds-dialog" id="home-dlg" closedby="any" aria-labelledby="home-dlg-t">
+  <h2 id="home-dlg-t">Delete this project?</h2>
+  <p>“Sprout Market” and its whole deploy history will be gone. This can’t be undone.</p>
+  <div class="ds-dialog-actions">
+    <button class="ds-btn ds-btn--secondary" commandfor="home-dlg" command="close">Cancel</button>
+    <button class="ds-btn ds-btn--danger" commandfor="home-dlg" command="close" data-ds-toast="Project deleted"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>Delete</button>
+  </div>
+</dialog>
+</body>
+</html>
