@@ -1,4 +1,4 @@
-// 디자인 시스템: the optional script (components/bundle.js) assigns window.ds.
+// 이끼 (Ikki) 디자인 시스템: the optional script (components/bundle.js) assigns window.ds.
 // Components themselves are CSS classes (components/bundle.css); see each component's README.
 
 export interface ToastOptions {

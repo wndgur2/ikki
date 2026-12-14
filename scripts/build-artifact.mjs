@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { icons, svg as icon } from "./icons.mjs";
 
 const OUT = "artifact/project";
-const NAME = "디자인 시스템";
+const NAME = "이끼 (Ikki) 디자인 시스템";
 const perf = JSON.parse(readFileSync("docs/perf.json", "utf8"));
 const css = readFileSync("src/tokens.css", "utf8");
 const files = {};
@@ -106,7 +106,7 @@ const kb = (n) => (n / 1024).toFixed(1);
 const minFps = Math.min(...Object.entries(perf.fps).filter(([k]) => !k.startsWith("__")).map(([, v]) => v.fps));
 put("README.md", `# ${NAME}
 
-깔끔하고, 둥글고, 빠른 웹 인터페이스를 위한 디자인 시스템입니다. 따뜻한 종이색 바탕, 형광기 없는 이끼색 강조 하나, 연속 곡선으로 둥근 모서리, 짧고 부드러운 모션이 특징입니다. 데스크톱과 휴대폰 모두에서 같은 코드로 동작합니다.
+이끼(Ikki)는 깔끔하고 빠른 웹 인터페이스를 위한 디자인 시스템입니다. 따뜻한 종이색 바탕, 형광기 없는 이끼색 강조 하나, 연속 곡선으로 둥근 모서리, 짧고 부드러운 모션이 특징입니다. 데스크톱과 휴대폰 모두에서 같은 코드로 동작합니다.
 
 이 시스템이 지키는 약속은 네 가지이고, 모두 측정해서 확인했습니다(${perf.date}).
 
@@ -333,7 +333,7 @@ ${Object.keys(icons).map((n) => `  <div style="display:grid;justify-items:center
 - 레이블은 항상 보이게 둡니다. placeholder는 예시일 뿐 레이블을 대신하지 않습니다.
 - 글자 크기는 16px 아래로 내리지 않습니다. iOS가 입력할 때 화면을 확대하기 때문입니다.
 - 오류는 HTML 검증(\`required\`, \`type="email"\`, \`pattern\`)과 \`:user-invalid\`로 표시합니다. 사용자가 입력을 마친 뒤에만 빨갛게 바뀌고, \`.ds-hint\`도 \`ds-danger-ink\`로 바뀝니다. JS가 필요 없습니다.
-- 포커스되면 테두리가 \`ds-accent\`로 바뀌고 바깥에 옅은 녹색 링이 생깁니다.
+- 포커스되면 테두리가 \`ds-accent\`로 바뀌고, 옅은 녹색 링이 6px 바깥에서 테두리로 좁혀 들어옵니다(\`outline\`만 바뀌어 레이아웃은 그대로).
 - 앞에 아이콘이 필요하면 \`<span class="ds-input-icon"><svg class="ds-icon">…</svg><input class="ds-input"></span>\`로 감쌉니다. 아이콘 색은 \`ds-ink-3\`입니다.
 ` },
   { name: "Checkbox", group: "Forms", height: 190,
@@ -664,7 +664,7 @@ put("components/Cover/preview.html", `<!-- @dsCard height=288 -->
 </div>
 <div class="words">
 <h1 class="name">${NAME}</h1>
-<p class="tag">깔끔하고, 둥글고, 빠른 인터페이스를 위한 따뜻한 디자인 시스템</p>
+<p class="tag">깔끔하고 빠른 웹을 위한 따뜻한 디자인 시스템</p>
 </div>
 </div>
 </body>
