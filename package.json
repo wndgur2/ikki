@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/icons.mjs && lightningcss --minify --bundle --targets 'chrome >= 123, safari >= 17.5, firefox >= 129' src/index.css -o dist/ds.min.css && cp src/ds.js dist/ds.js && rm -rf dist/icons && cp -R icons dist/icons",
-    "pages": "node scripts/build-site.mjs && node scripts/build-examples.mjs && node scripts/build-layouts.mjs",
+    "pages": "node scripts/build-site.mjs && node scripts/build-examples.mjs && node scripts/build-layouts.mjs && node scripts/prefetch-assets.mjs",
     "measure": "node scripts/measure.mjs",
     "measure:nav": "node scripts/measure-nav.mjs"
   },

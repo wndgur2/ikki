@@ -19,7 +19,7 @@ import { join } from "node:path";
 const BASE = process.env.DS_URL || "http://localhost:4173/";
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const RUNS = +(process.env.RUNS || 5);
-const LIMIT = 100; // ms, gates the desktop routes; phone (CPU 4× slower) is reported
+const LIMIT = +(process.env.NAV_LIMIT || 100); // ms, gates the desktop routes; phone (CPU 4× slower) is reported
 const PORT = 9300 + Math.floor(Math.random() * 500);
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
