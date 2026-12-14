@@ -13,7 +13,7 @@ const perf = JSON.parse(readFileSync("docs/perf.json", "utf8"));
 const kb = (f) => (perf.size[f].gzip / 1024).toFixed(1);
 const CSS_KB = kb("dist/ds.min.css"), JS_KB = kb("dist/ds.js");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const GH = "https://github.com/wndgur2/design-system";
+const GH = "https://github.com/wndgur2/ikki";
 const write = (loc, path, html) => { const f = outFile(loc, path); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); return f; };
 
 // ── shared bits (localized) ──────────────────────────────
@@ -87,13 +87,13 @@ const ICON_SET = ["check", "plus", "search", "home", "user", "bell", "settings",
 
 const home = (loc) => {
   const p = parts(loc), t = p.t, path = "/";
-  return `${head({ loc, path, title: t("이끼 · 깔끔하고 빠른 웹 디자인 시스템", "Moss · A clean, fast design system for the web"), desc: t("CSS 한 파일로 시작하는 따뜻하고 가벼운 디자인 시스템.", "A warm, lightweight design system that starts with one CSS file."), css: ["/layouts/layouts.css", "/layouts/bento.css"], js: ["/layouts/js/common.js", "/layouts/js/bento.js"] })}
+  return `${head({ loc, path, title: t("이끼 · 깔끔하고 빠른 웹 디자인 시스템", "Ikki · A clean, fast design system for the web"), desc: t("CSS 한 파일로 시작하는 따뜻하고 가벼운 디자인 시스템.", "A warm, lightweight design system that starts with one CSS file."), css: ["/layouts/layouts.css", "/layouts/bento.css"], js: ["/layouts/js/common.js", "/layouts/js/bento.js"] })}
 <body class="lx-bento">
 ${siteHeader(loc, path, "home")}
 <main data-spot>
 <div class="bt-grid g1">
   <section class="bt t-hero" style="--i:0">
-    <p class="lx-eyebrow">${t("이끼 디자인 시스템", "Moss design system")}</p>
+    <p class="lx-eyebrow">${t("이끼 디자인 시스템", "Ikki design system")}</p>
     <h1>${t("깔끔하고,<br><em>빠르게.</em>", "Clean.<br><em>Fast.</em>")}</h1>
     <p class="ds-lead">${t("따뜻한 종이색 바탕에 이끼색 하나. 컴포넌트는 CSS만으로 움직이고, 강조색만 바꾸면 다른 브랜드가 돼요.", "Warm paper and a single moss green. Components run on CSS alone, and changing one accent gives you a different brand.")}</p>
     <div class="ds-row"><a class="ds-btn ds-btn--primary ds-btn--lg" href="${href(loc, "/docs/")}">${t("시작하기", "Get started")}${I("arrow-right")}</a><a class="ds-btn ds-btn--secondary ds-btn--lg" href="#made">${t("예시 사이트 보기", "See it in use")}</a></div>
@@ -105,7 +105,7 @@ ${siteHeader(loc, path, "home")}
     <div class="bt-brands">${[["moss", t("새싹 마켓", "Sprout Market"), "#386F3B"], ["dusk", t("노을 스테이", "Dusk Stay"), "#A8452B"], ["wave", t("물결 노트", "Ripple Notes"), "#2C6386"], ["plum", t("자두 플레이어", "Jadu Player"), "#80406F"]].map(([k, n, h]) => `<span class="br-${k}"><i></i><b>${n}</b><code>${h}</code></span>`).join("")}</div>
   </section>
 </div>
-<h2 class="bt-sec" id="made"><span>01</span>${t("만들어 본 서비스", "Built with Moss")}</h2>
+<h2 class="bt-sec" id="made"><span>01</span>${t("만들어 본 서비스", "Built with Ikki")}</h2>
 <div class="bt-grid g2">
   ${showcase(loc)}
 </div>
@@ -180,7 +180,7 @@ const docs = (loc) => {
     [t("참고", "Reference"), [["js", "JavaScript API"], ["perf", t("성능과 접근성", "Performance")]]],
   ];
 
-  return `${head({ loc, path, title: t("문서 · 이끼 디자인 시스템", "Docs · Moss design system"), desc: t("설치, 토큰, 컴포넌트, 성능 측정 결과.", "Install, tokens, components and measured performance."), css: ["/site/docs.css"], js: ["/site/docs.js"] })}
+  return `${head({ loc, path, title: t("문서 · 이끼 디자인 시스템", "Docs · Ikki design system"), desc: t("설치, 토큰, 컴포넌트, 성능 측정 결과.", "Install, tokens, components and measured performance."), css: ["/site/docs.css"], js: ["/site/docs.js"] })}
 <body>
 ${siteHeader(loc, path, "docs")}
 <div class="dc">
@@ -194,7 +194,7 @@ ${siteHeader(loc, path, "docs")}
   <h1>${t("시작하기", "Getting started")}</h1>
   <p class="dc-intro">${t(
     "이끼는 CSS 한 파일과 선택 JS 한 파일로 된 디자인 시스템이에요. 빌드 도구도 프레임워크도 필요 없어요. 페이지에 넣으면 버튼, 입력창, 탭, 대화상자가 바로 동작해요.",
-    "Moss is one CSS file plus an optional JS file. No build step, no framework. Drop it into a page and buttons, inputs, tabs and dialogs just work.")}</p>
+    "Ikki is one CSS file plus an optional JS file. No build step, no framework. Drop it into a page and buttons, inputs, tabs and dialogs just work.")}</p>
   <ol class="dc-steps">
     <li><b>${t("파일 두 개를 넣어요", "Add two files")}</b>${code(`<link rel="stylesheet" href="https://design-system-lime-zeta.vercel.app/dist/ds.min.css">
 <script src="https://design-system-lime-zeta.vercel.app/dist/ds.js" defer></script>`)}</li>
@@ -219,7 +219,7 @@ ${siteHeader(loc, path, "docs")}
     "강조색 토큰 여섯 개만 덮어쓰면 모든 컴포넌트가 따라 바뀌어요. <code>light-dark()</code>로 라이트와 다크 값을 함께 적어요. 아래 넷은 예시 사이트에 쓴 값이고, 모두 WCAG AA 대비를 확인했어요.",
     "Override six accent tokens and every component follows. Write the light and dark values together with <code>light-dark()</code>. The four below are the ones the example sites use, all checked for WCAG AA contrast.")}</p>
   <div class="dc-brands" style="margin-block:20px">
-    ${[["moss", t("이끼 (기본)", "Moss (default)")], ["dusk", t("노을", "Dusk")], ["wave", t("물결", "Ripple")], ["plum", t("자두", "Plum")]].map(([k, n]) => `<div class="dc-brand br-${k}"><b><i></i>${n}</b><div class="ds-row" style="--ds-gap:6px"><button class="ds-btn ds-btn--primary ds-btn--sm">${t("예약", "Book")}</button><button class="ds-btn ds-btn--soft ds-btn--sm">${t("찜", "Save")}</button><span class="ds-badge ds-badge--accent ds-badge--dot">${t("새 소식", "New")}</span></div><input class="ds-switch" type="checkbox" role="switch" checked aria-label="${n}"></div>`).join("")}
+    ${[["moss", t("이끼 (기본)", "Ikki (default)")], ["dusk", t("노을", "Dusk")], ["wave", t("물결", "Ripple")], ["plum", t("자두", "Plum")]].map(([k, n]) => `<div class="dc-brand br-${k}"><b><i></i>${n}</b><div class="ds-row" style="--ds-gap:6px"><button class="ds-btn ds-btn--primary ds-btn--sm">${t("예약", "Book")}</button><button class="ds-btn ds-btn--soft ds-btn--sm">${t("찜", "Save")}</button><span class="ds-badge ds-badge--accent ds-badge--dot">${t("새 소식", "New")}</span></div><input class="ds-switch" type="checkbox" role="switch" checked aria-label="${n}"></div>`).join("")}
   </div>
   ${code(`.brand-dusk {
   --ds-accent:       light-dark(#a8452b, #ee9c7f);
@@ -257,7 +257,7 @@ ${siteHeader(loc, path, "docs")}
   <h2>${t("글자", "Type")}</h2>
   <p>${t(
     "기기에 있는 글꼴을 써요. Pretendard가 깔려 있으면 Pretendard, 아니면 SF·Segoe UI·Roboto예요. 한글과 영문을 한 줄에 섞어도 높이가 맞고, 큰 제목은 화면 폭에 따라 부드럽게 커져요.",
-    "Moss uses the fonts already on the device: Pretendard if installed, otherwise SF, Segoe UI or Roboto. Korean and Latin sit on one baseline, and large headings scale smoothly with the viewport.")}</p>
+    "Ikki uses the fonts already on the device: Pretendard if installed, otherwise SF, Segoe UI or Roboto. Korean and Latin sit on one baseline, and large headings scale smoothly with the viewport.")}</p>
   <div style="margin-top:12px">
     <div class="type-row"><code>display · 36–60px</code><p style="font-size:var(--ds-text-4xl)">${t("차분하게 반응하는 화면", "Calm by design")}</p></div>
     <div class="type-row"><code>h1 · 30–44px</code><p style="font-size:var(--ds-text-3xl)">${t("더 빠르게 만들기", "Build faster")}</p></div>

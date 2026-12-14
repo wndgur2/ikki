@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Docs · Moss design system</title>
+<title>Docs · Ikki design system</title>
 <meta name="description" content="Install, tokens, components and measured performance.">
 <link rel="alternate" hreflang="ko" href="/docs/">
 <link rel="alternate" hreflang="en" href="/en/docs/">
 <link rel="icon" href="/icons/leaf.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/dist/ds.min.css?v=296eb2b5">
-<link rel="stylesheet" href="/site/site.css?v=7d7539c4">
+<link rel="stylesheet" href="/dist/ds.min.css?v=495f216c">
+<link rel="stylesheet" href="/site/site.css?v=9eb0226e">
 <link rel="stylesheet" href="/site/docs.css?v=cf03dfea">
 <script>window.__lang={"ko":"/docs/","en":"/en/docs/"}</script>
-<script src="/site/site.js?v=8861c2ad"></script>
+<script src="/site/site.js?v=5bacfc66"></script>
 <script src="/dist/ds.js?v=f20906e2" defer></script>
-<script src="/site/docs.js?v=fea8a9d3" defer></script>
+<script src="/site/docs.js?v=fefd5211" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"immediate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <!-- prefetch -->
 <link rel="prefetch" href="/examples/examples.css?v=8eea8108">
-<link rel="prefetch" href="/examples/js/ex.js?v=6d107eae">
+<link rel="prefetch" href="/examples/js/ex.js?v=664b487d">
 <link rel="prefetch" href="/layouts/bento.css?v=6c266811">
-<link rel="prefetch" href="/layouts/js/bento.js?v=fa194fb4">
-<link rel="prefetch" href="/layouts/js/common.js?v=cc834ed8">
+<link rel="prefetch" href="/layouts/js/bento.js?v=df1ead31">
+<link rel="prefetch" href="/layouts/js/common.js?v=65db0e8c">
 <link rel="prefetch" href="/layouts/layouts.css?v=7c93130b">
 </head>
 <body>
 <header class="st-head">
-  <a class="st-brand" href="/en/"><span class="st-mark"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg></span>Moss</a>
-  <nav class="st-nav" aria-label="Main"><a href="/en/">Home</a><a href="/en/docs/" aria-current="page">Docs</a><a href="/en/examples/">Examples</a><a href="https://github.com/wndgur2/design-system">GitHub</a></nav>
-  <div class="st-tools"><nav class="st-lang" aria-label="Language"><a href="/docs/" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="/en/docs/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></nav><div class="ds-seg st-theme" role="radiogroup" aria-label="Theme">
+  <a class="st-brand" href="/en/"><span class="st-mark"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg></span>Ikki</a>
+  <nav class="st-nav" aria-label="Main"><a href="/en/">Home</a><a href="/en/docs/" aria-current="page">Docs</a><a href="/en/examples/">Examples</a><a href="https://github.com/wndgur2/ikki">GitHub</a></nav>
+  <div class="st-tools"><nav class="st-lang" aria-label="Language"><a href="/docs/" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="/en/docs/" hreflang="en" lang="en" data-lang="en" aria-current="true"><span class="st-lang-pill" aria-hidden="true"></span>English</a></nav><div class="ds-seg st-theme" role="radiogroup" aria-label="Theme">
   <label><input type="radio" name="theme" value="system" checked><span>Auto</span></label>
   <label><input type="radio" name="theme" value="light"><span>Light</span></label>
   <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
@@ -46,7 +46,7 @@
 <section id="start">
   <p class="dc-eyebrow">Docs</p>
   <h1>Getting started</h1>
-  <p class="dc-intro">Moss is one CSS file plus an optional JS file. No build step, no framework. Drop it into a page and buttons, inputs, tabs and dialogs just work.</p>
+  <p class="dc-intro">Ikki is one CSS file plus an optional JS file. No build step, no framework. Drop it into a page and buttons, inputs, tabs and dialogs just work.</p>
   <ol class="dc-steps">
     <li><b>Add two files</b><pre><code>&lt;link rel="stylesheet" href="https://design-system-lime-zeta.vercel.app/dist/ds.min.css"&gt;
 &lt;script src="https://design-system-lime-zeta.vercel.app/dist/ds.js" defer&gt;&lt;/script&gt;</code></pre></li>
@@ -67,7 +67,7 @@
   <h2>Your brand color</h2>
   <p>Override six accent tokens and every component follows. Write the light and dark values together with <code>light-dark()</code>. The four below are the ones the example sites use, all checked for WCAG AA contrast.</p>
   <div class="dc-brands" style="margin-block:20px">
-    <div class="dc-brand br-moss"><b><i></i>Moss (default)</b><div class="ds-row" style="--ds-gap:6px"><button class="ds-btn ds-btn--primary ds-btn--sm">Book</button><button class="ds-btn ds-btn--soft ds-btn--sm">Save</button><span class="ds-badge ds-badge--accent ds-badge--dot">New</span></div><input class="ds-switch" type="checkbox" role="switch" checked aria-label="Moss (default)"></div><div class="dc-brand br-dusk"><b><i></i>Dusk</b><div class="ds-row" style="--ds-gap:6px"><button class="ds-btn ds-btn--primary ds-btn--sm">Book</button><button class="ds-btn ds-btn--soft ds-btn--sm">Save</button><span class="ds-badge ds-badge--accent ds-badge--dot">New</span></div><input class="ds-switch" type="checkbox" role="switch" checked aria-label="Dusk"></div><div class="dc-brand br-wave"><b><i></i>Ripple</b><div class="ds-row" style="--ds-gap:6px"><button class="ds-btn ds-btn--primary ds-btn--sm">Book</button><button class="ds-btn ds-btn--soft ds-btn--sm">Save</button><span class="ds-badge ds-badge--accent ds-badge--dot">New</span></div><input class="ds-switch" type="checkbox" role="switch" checked aria-label="Ripple"></div><div class="dc-brand br-plum"><b><i></i>Plum</b><div class="ds-row" style="--ds-gap:6px"><button class="ds-btn ds-btn--primary ds-btn--sm">Book</button><button class="ds-btn ds-btn--soft ds-btn--sm">Save</button><span class="ds-badge ds-badge--accent ds-badge--dot">New</span></div><input class="ds-switch" type="checkbox" role="switch" checked aria-label="Plum"></div>
+    <div class="dc-brand br-moss"><b><i></i>Ikki (default)</b><div class="ds-row" style="--ds-gap:6px"><button class="ds-btn ds-btn--primary ds-btn--sm">Book</button><button class="ds-btn ds-btn--soft ds-btn--sm">Save</button><span class="ds-badge ds-badge--accent ds-badge--dot">New</span></div><input class="ds-switch" type="checkbox" role="switch" checked aria-label="Ikki (default)"></div><div class="dc-brand br-dusk"><b><i></i>Dusk</b><div class="ds-row" style="--ds-gap:6px"><button class="ds-btn ds-btn--primary ds-btn--sm">Book</button><button class="ds-btn ds-btn--soft ds-btn--sm">Save</button><span class="ds-badge ds-badge--accent ds-badge--dot">New</span></div><input class="ds-switch" type="checkbox" role="switch" checked aria-label="Dusk"></div><div class="dc-brand br-wave"><b><i></i>Ripple</b><div class="ds-row" style="--ds-gap:6px"><button class="ds-btn ds-btn--primary ds-btn--sm">Book</button><button class="ds-btn ds-btn--soft ds-btn--sm">Save</button><span class="ds-badge ds-badge--accent ds-badge--dot">New</span></div><input class="ds-switch" type="checkbox" role="switch" checked aria-label="Ripple"></div><div class="dc-brand br-plum"><b><i></i>Plum</b><div class="ds-row" style="--ds-gap:6px"><button class="ds-btn ds-btn--primary ds-btn--sm">Book</button><button class="ds-btn ds-btn--soft ds-btn--sm">Save</button><span class="ds-badge ds-badge--accent ds-badge--dot">New</span></div><input class="ds-switch" type="checkbox" role="switch" checked aria-label="Plum"></div>
   </div>
   <pre><code>.brand-dusk {
   --ds-accent:       light-dark(#a8452b, #ee9c7f);
@@ -145,7 +145,7 @@
 
 <section id="type">
   <h2>Type</h2>
-  <p>Moss uses the fonts already on the device: Pretendard if installed, otherwise SF, Segoe UI or Roboto. Korean and Latin sit on one baseline, and large headings scale smoothly with the viewport.</p>
+  <p>Ikki uses the fonts already on the device: Pretendard if installed, otherwise SF, Segoe UI or Roboto. Korean and Latin sit on one baseline, and large headings scale smoothly with the viewport.</p>
   <div style="margin-top:12px">
     <div class="type-row"><code>display · 36–60px</code><p style="font-size:var(--ds-text-4xl)">Calm by design</p></div>
     <div class="type-row"><code>h1 · 30–44px</code><p style="font-size:var(--ds-text-3xl)">Build faster</p></div>
@@ -437,9 +437,9 @@ ds.setTheme("dark");                      // "light" | "dark" | null (follow dev
 </main>
 </div>
 <footer class="st-foot">
-  <p><a class="st-brand" href="/en/"><span class="st-mark"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg></span>Moss</a></p>
+  <p><a class="st-brand" href="/en/"><span class="st-mark"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/></svg></span>Ikki</a></p>
   <p class="ds-small ds-muted">One CSS file, one optional JS file. A warm, lightweight design system for the web.</p>
-  <p class="ds-small ds-muted"><a href="/en/docs/">Docs</a> · <a href="/en/examples/">Examples</a> · <a href="/layouts/">Layout drafts</a> · <a href="https://github.com/wndgur2/design-system">GitHub</a></p>
+  <p class="ds-small ds-muted"><a href="/en/docs/">Docs</a> · <a href="/en/examples/">Examples</a> · <a href="/layouts/">Layout drafts</a> · <a href="https://github.com/wndgur2/ikki">GitHub</a></p>
 </footer>
 <dialog class="ds-dialog" id="dlg-delete" closedby="any" aria-labelledby="dlg-delete-t">
   <h2 id="dlg-delete-t">Delete this project?</h2>

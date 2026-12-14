@@ -206,7 +206,7 @@ export const showcase = (loc = "ko") => {
 
   const chat = `<section class="bt t-chat" style="--i:8">
   <div class="sc-wtop"><h2 class="bt-label">${t("위젯 · 팀 채팅", "Widget · Team chat")}</h2><span class="ds-badge ds-badge--accent ds-badge--dot">${t("3명 접속 중", "3 online")}</span></div>
-  <p class="cx-ch"># ${t("디자인-시스템", "design-system")}</p>
+  <p class="cx-ch"># ${t("이끼", "ikki")}</p>
   <div class="cx-list" data-chat aria-live="polite">
     <div class="cx-msg"><span class="ds-avatar">${t("서", "S")}</span><p><b>${t("서연", "Seoyeon")}</b>${t("탭 넘어가는 거 진짜 부드럽네요 👀", "The tab transition feels so smooth 👀")}</p></div>
     <div class="cx-msg"><span class="ds-avatar">${t("도", "D")}</span><p><b>${t("도윤", "Doyun")}</b>${t("폰에서도 60fps 나와요", "Holding 60fps on my phone too")}</p></div>

@@ -31,7 +31,7 @@ ${js.map((s) => `<script src="${asset(s)}" defer></script>`).join("\n")}
 ${speculation}
 </head>`;
 
-export const langSwitch = (loc, path) => `<nav class="st-lang" aria-label="${loc === "en" ? "Language" : "언어"}">${LOCALES.map((l) => `<a href="${href(l, path)}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === loc ? ' aria-current="true"' : ""}>${NAME[l]}</a>`).join("")}</nav>`;
+export const langSwitch = (loc, path) => `<nav class="st-lang" aria-label="${loc === "en" ? "Language" : "언어"}">${LOCALES.map((l) => `<a href="${href(l, path)}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === loc ? ' aria-current="true"><span class="st-lang-pill" aria-hidden="true"></span' : ""}>${NAME[l]}</a>`).join("")}</nav>`;
 
 export const themeSwitch = (loc) => {
   const t = makeT(loc);
@@ -42,7 +42,7 @@ export const themeSwitch = (loc) => {
 </div>`;
 };
 
-export const brand = (loc) => `<a class="st-brand" href="${href(loc, "/")}"><span class="st-mark">${I("leaf")}</span>${makeT(loc)("이끼", "Moss")}</a>`;
+export const brand = (loc) => `<a class="st-brand" href="${href(loc, "/")}"><span class="st-mark">${I("leaf")}</span>${makeT(loc)("이끼", "Ikki")}</a>`;
 
 // Header for the system's own pages (home, docs, examples hub).
 export const siteHeader = (loc, path, active) => {
@@ -50,7 +50,7 @@ export const siteHeader = (loc, path, active) => {
   const nav = [["/", t("홈", "Home"), "home"], ["/docs/", t("문서", "Docs"), "docs"], ["/examples/", t("예시 사이트", "Examples"), "examples"]];
   return `<header class="st-head">
   ${brand(loc)}
-  <nav class="st-nav" aria-label="${t("주요 메뉴", "Main")}">${nav.map(([p, n, k]) => `<a href="${href(loc, p)}"${k === active ? ' aria-current="page"' : ""}>${n}</a>`).join("")}<a href="https://github.com/wndgur2/design-system">GitHub</a></nav>
+  <nav class="st-nav" aria-label="${t("주요 메뉴", "Main")}">${nav.map(([p, n, k]) => `<a href="${href(loc, p)}"${k === active ? ' aria-current="page"' : ""}>${n}</a>`).join("")}<a href="https://github.com/wndgur2/ikki">GitHub</a></nav>
   <div class="st-tools">${langSwitch(loc, path)}${themeSwitch(loc)}</div>
 </header>`;
 };
@@ -60,7 +60,7 @@ export const siteFooter = (loc) => {
   return `<footer class="st-foot">
   <p>${brand(loc)}</p>
   <p class="ds-small ds-muted">${t("CSS 한 파일, 선택 JS 한 파일. 따뜻하고 가벼운 웹 디자인 시스템.", "One CSS file, one optional JS file. A warm, lightweight design system for the web.")}</p>
-  <p class="ds-small ds-muted"><a href="${href(loc, "/docs/")}">${t("문서", "Docs")}</a> · <a href="${href(loc, "/examples/")}">${t("예시 사이트", "Examples")}</a> · <a href="/layouts/">${t("레이아웃 시안", "Layout drafts")}</a> · <a href="https://github.com/wndgur2/design-system">GitHub</a></p>
+  <p class="ds-small ds-muted"><a href="${href(loc, "/docs/")}">${t("문서", "Docs")}</a> · <a href="${href(loc, "/examples/")}">${t("예시 사이트", "Examples")}</a> · <a href="/layouts/">${t("레이아웃 시안", "Layout drafts")}</a> · <a href="https://github.com/wndgur2/ikki">GitHub</a></p>
 </footer>`;
 };
 
@@ -69,7 +69,7 @@ export const ribbon = (loc, path) => {
   const t = makeT(loc);
   return `<div class="st-ribbon">
   <a href="${href(loc, "/examples/")}">${I("chevron-right", 'style="transform:scaleX(-1)"')}${t("예시 사이트 목록", "All examples")}</a>
-  <span>${t("이끼 디자인 시스템으로 만든 예시예요. 실제로 주문·예약되지 않아요.", "A demo built with the Moss design system. Nothing is actually ordered or booked.")}</span>
+  <span>${t("이끼 디자인 시스템으로 만든 예시예요. 실제로 주문·예약되지 않아요.", "A demo built with the Ikki design system. Nothing is actually ordered or booked.")}</span>
   ${langSwitch(loc, path)}
 </div>`;
 };

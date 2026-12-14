@@ -145,7 +145,7 @@ const bento = () => `${head("Bento", `<link rel="stylesheet" href="${asset("/sit
 <body class="lx-bento">
 <header class="bt-top">
   <a class="lx-brand" href="/"><span class="lx-mark">${I("leaf")}</span>디자인 시스템</a>
-  <nav class="bt-nav" aria-label="섹션"><a href="#bt-made">예시</a><a href="#bt-base">기초</a><a href="https://github.com/wndgur2/design-system">GitHub</a></nav>
+  <nav class="bt-nav" aria-label="섹션"><a href="#bt-made">예시</a><a href="#bt-base">기초</a><a href="https://github.com/wndgur2/ikki">GitHub</a></nav>
   ${themeSeg()}
 </header>
 <main data-spot>
@@ -307,7 +307,7 @@ const editorial = () => `${head("Editorial")}
     <h1 class="ed-mast"><span style="--d:0">깔끔하고,</span><span style="--d:1">둥글고,</span><span style="--d:2"><em>빠르게</em>.</span></h1>
     <div class="ed-deck"><p class="ds-lead">따뜻한 종이색 바탕, 형광기 없는 이끼색 하나, 그리고 transform과 opacity만으로 움직이는 화면. 이 호에서는 그 규칙을 한 장씩 넘겨 봅니다.</p><p class="ed-byline">글·디자인 — 디자인 시스템 팀<br>측정 — Chrome, CPU 4배 감속</p></div>
   </section>
-  ${marquee(["Moss #386F3B", "Paper #FCFAF6", "Superellipse", "440ms ease-out", "WCAG AA 32/32", `${CSS_KB}KB gzip`, "No webfont"])}
+  ${marquee(["Ikki #386F3B", "Paper #FCFAF6", "Superellipse", "440ms ease-out", "WCAG AA 32/32", `${CSS_KB}KB gzip`, "No webfont"])}
   <section class="ed-ch">
     <aside class="ed-side"><p class="ed-n">01</p><p class="ed-k">색</p></aside>
     <div class="ed-body">

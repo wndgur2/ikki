@@ -1,5 +1,5 @@
 // Sprout Market: cutoff countdown, cart (localStorage only), filters, product options, cart page, weekly box.
-window.ex.ready(() => {
+window.ex.ready((signal) => {
   const d = document, { won, store, t, toast, eul } = window.ex;
   const KEY = "sprout-cart";
   const cat = JSON.parse(d.getElementById("catalog")?.textContent || "{}");
@@ -17,7 +17,7 @@ window.ex.ready(() => {
     if (bump && n) { badge.classList.remove("is-bump"); void badge.offsetWidth; badge.classList.add("is-bump"); }
   };
   paintCount(false);
-  addEventListener("pageshow", (e) => e.persisted && paintCount(false));
+  addEventListener("pageshow", (e) => e.persisted && paintCount(false), { signal });
 
   const add = (id, size = 0, qty = 1) => {
     const c = cart();
@@ -38,7 +38,9 @@ window.ex.ready(() => {
       const s = Math.floor((end - now) / 1000), p = (n) => String(n).padStart(2, "0");
       cd.textContent = `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
     };
-    tick(); setInterval(tick, 1000);
+    tick();
+    const id = setInterval(tick, 1000);
+    signal.addEventListener("abort", () => clearInterval(id));
   }
 
   d.addEventListener("click", (e) => {
@@ -51,7 +53,7 @@ window.ex.ready(() => {
       const qty = +(d.getElementById("qty")?.value || 1);
       add(id, size, qty);
     }
-  });
+  }, { signal });
 
   // home: search + category, with a "nothing found" line
   const search = d.querySelector("[data-search]");
@@ -145,9 +147,9 @@ window.ex.ready(() => {
       done.querySelector(".ex-done").style.animation = "none"; void done.offsetWidth; done.querySelector(".ex-done").style.animation = "";
       scrollTo({ top: 0, behavior: "smooth" });
     });
-    addEventListener("storage", (e) => { if (e.key === KEY) location.reload(); });
+    addEventListener("storage", (e) => { if (e.key === KEY) location.reload(); }, { signal });
     let seen = "";
-    addEventListener("pagehide", () => { seen = JSON.stringify(cart()); });
-    addEventListener("pageshow", (e) => { if (e.persisted && JSON.stringify(cart()) !== seen) location.reload(); });
+    addEventListener("pagehide", () => { seen = JSON.stringify(cart()); }, { signal });
+    addEventListener("pageshow", (e) => { if (e.persisted && JSON.stringify(cart()) !== seen) location.reload(); }, { signal });
   }
 });

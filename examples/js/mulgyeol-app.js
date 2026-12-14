@@ -1,5 +1,5 @@
 // Ripple Notes app: notes live in localStorage only. List, search, pin, autosave, delete, keyboard shortcuts.
-window.ex.ready(() => {
+window.ex.ready((signal) => {
   const d = document, { store, t, toast } = window.ex;
   const KEY = "ripple-notes";
   const app = d.querySelector("[data-app]");
@@ -139,7 +139,9 @@ window.ex.ready(() => {
     if (e.key === "/" && !typing) { e.preventDefault(); $("[data-q]").focus(); }
     else if ((e.key === "n" || e.key === "N") && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); newNote(); }
     else if (e.key === "Escape" && e.target === $("[data-q]") && q) { e.target.value = ""; q = ""; renderList(); }
-  });
-  setInterval(() => { counts(); list.querySelectorAll(".mg-note time").forEach((tm) => { const n = find(tm.parentElement.dataset.id); if (n) tm.textContent = ago(n.updated); }); }, 60e3);
-  addEventListener("storage", (e) => { if (e.key === KEY) { notes = store.get(KEY, []); renderList(); open(find(cur) ? cur : notes[0]?.id); } });
+  }, { signal });
+  const tick = setInterval(() => { counts(); list.querySelectorAll(".mg-note time").forEach((tm) => { const n = find(tm.parentElement.dataset.id); if (n) tm.textContent = ago(n.updated); }); }, 60e3);
+  addEventListener("storage", (e) => { if (e.key === KEY) { notes = store.get(KEY, []); renderList(); open(find(cur) ? cur : notes[0]?.id); } }, { signal });
+  // the language changed in place: save a pending edit now, the page starts again from what is saved
+  signal.addEventListener("abort", () => { clearInterval(tick); if (saveTimer) { clearTimeout(saveTimer); persist(); } });
 });

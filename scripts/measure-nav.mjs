@@ -32,14 +32,19 @@ const ROUTES = process.env.ROUTE ? [JSON.parse(process.env.ROUTE)] : [
   ["새싹 마켓 → 상품", "examples/sprout/", 'a[href="/examples/sprout/p/tomato.html"]'],
   ["상품 → 장바구니", "examples/sprout/p/tomato.html", 'a[href="/examples/sprout/cart.html"]'],
   ["노을 스테이 → 숙소", "examples/noeul/", 'a[href="/examples/noeul/s/hanok.html"]'],
-  ["문서 → English", "docs/", '.st-lang a[data-lang="en"]'],
+  ["문서 → English (같은 문서)", "docs/", '.st-lang a[data-lang="en"]'],
+  ["상품 → English (같은 문서)", "examples/sprout/p/tomato.html", '.st-lang a[data-lang="en"]'],
 ];
 const DEVICES = {
   desktop: { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false },
   phone: { width: 390, height: 844, deviceScaleFactor: 3, mobile: true },
 };
-const STAMP = `(() => { const mark = () => { if (!window.__shownAt) window.__shownAt = performance.timeOrigin + performance.now(); };
-  if ("onpagereveal" in window) addEventListener("pagereveal", mark, { once: true }); else requestAnimationFrame(mark); })();`;
+// A language switch stays on the same document (site.js swaps <body>): there "shown" is the first frame after <html lang> changes.
+const STAMP = `(() => { const now = () => performance.timeOrigin + performance.now();
+  const mark = () => { if (!window.__shownAt) window.__shownAt = now(); };
+  if ("onpagereveal" in window) addEventListener("pagereveal", mark, { once: true }); else requestAnimationFrame(mark);
+  new MutationObserver(() => requestAnimationFrame(() => { window.__swappedAt = now(); }))
+    .observe(document, { subtree: true, attributes: true, attributeFilter: ["lang"] }); })();`;
 
 // ── minimal CDP client ───────────────────────────────────
 const profile = mkdtempSync(join(tmpdir(), "ds-nav-"));
@@ -97,7 +102,7 @@ for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY
       let shown;
       for (let i = 0; i < 100 && !shown; i++) {
         await sleep(30);
-        shown = await js(`location.href !== ${JSON.stringify(start)} && window.__shownAt`).catch(() => null);
+        shown = await js(`location.href !== ${JSON.stringify(start)} && [window.__swappedAt, window.__shownAt].find((v) => v > ${t0})`).catch(() => null);
       }
       if (!shown) throw new Error(`${dev} ${label}: next page never showed (at ${await js("location.href")}, hit ${JSON.stringify(box)})`);
       runs.push(shown - t0);

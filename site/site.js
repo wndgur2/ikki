@@ -1,7 +1,8 @@
 // Runs in <head>: honour a language the visitor picked before, wire theme radios and language links,
 // make page changes instant and animate them.
 (() => {
-  const KEY = "ds-lang", d = document, root = d.documentElement, alt = window.__lang || {};
+  const KEY = "ds-lang", d = document, root = d.documentElement;
+  let alt = window.__lang || {};
   try {
     const th = localStorage.getItem("ds-theme"); // set before first paint so a saved dark theme never flashes light
     if (th === "light" || th === "dark") root.dataset.theme = th;
@@ -14,16 +15,100 @@
     const done = () => root.classList.remove("st-cv");
     window.requestIdleCallback ? requestIdleCallback(done, { timeout: 1500 }) : setTimeout(done, 300);
   }, { once: true });
-  d.addEventListener("click", (e) => {
-    const a = e.target.closest("[data-lang]");
-    if (a) try { localStorage.setItem(KEY, a.dataset.lang); } catch {}
-  });
-  d.addEventListener("DOMContentLoaded", () => {
+
+  // Page scripts start through site.mount(fn). fn gets an AbortSignal: listeners on document or window and timers
+  // hang off it, so the script can start again on the same document after the language changes in place.
+  const mounts = [];
+  let life = new AbortController();
+  const start = (fn) => { try { fn(life.signal); } catch (err) { console.error(err); } };
+  const mount = (fn) => { mounts.push(fn); d.readyState === "loading" ? d.addEventListener("DOMContentLoaded", () => start(fn), { once: true }) : start(fn); };
+  window.site = { mount };
+
+  mount((signal) => {
     const cur = root.dataset.theme || "system";
     for (const r of d.querySelectorAll('input[name="theme"]')) {
       r.checked = r.value === cur;
-      r.addEventListener("change", () => r.checked && window.ds?.setTheme(r.value === "system" ? null : r.value));
+      r.addEventListener("change", () => r.checked && window.ds?.setTheme(r.value === "system" ? null : r.value), { signal });
     }
+  });
+
+  // Language switch without a page load. Both languages of a page share one template, so the other language's HTML
+  // replaces <body> as is; scroll position, form values and the page's state carry over, and the pill slides across.
+  const pages = new Map();
+  const load = (url) => {
+    if (!pages.has(url)) pages.set(url, fetch(url, { credentials: "same-origin" }).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).catch((err) => { pages.delete(url); throw err; }));
+    return pages.get(url);
+  };
+  const other = () => Object.keys(alt).find((l) => l !== root.lang);
+  const warmOther = () => { const l = other(); if (l) load(alt[l]).catch(() => {}); };
+  addEventListener("load", () => (window.requestIdleCallback ? requestIdleCallback(warmOther, { timeout: 2000 }) : setTimeout(warmOther, 500)), { once: true });
+  d.addEventListener("pointerover", (e) => e.target.closest?.("[data-lang]") && warmOther(), { passive: true });
+
+  const fields = (b) => b.querySelectorAll("input, select, textarea, details");
+  const pathTo = (el) => { const p = []; for (; el && el !== d.body; el = el.parentElement) p.unshift([...el.parentElement.children].indexOf(el)); return el ? p : null; };
+  const at = (body, p) => p.reduce((el, i) => el?.children[i], body);
+  const langOf = (path) => Object.keys(alt).find((l) => alt[l] === path);
+
+  const switchTo = async (lang, push) => {
+    const url = alt[lang];
+    let doc;
+    try { doc = new DOMParser().parseFromString(await load(url), "text/html"); } catch { location.assign(url + location.hash); return; }
+    const scripts = (x) => [...x.querySelectorAll("script[src]")].map((s) => s.getAttribute("src")).join();
+    if (scripts(doc) !== scripts(d)) { location.assign(url + location.hash); return; }
+    // what is under the reading line now, so the same element stays there after the text changes
+    // (read before the view transition starts: hit testing finds nothing while it captures)
+    const y = Math.min(innerHeight * .3, 240), hit = scrollY > 0 && d.elementFromPoint(innerWidth / 2, y);
+    const spot = hit && pathTo(hit), top = spot && hit.getBoundingClientRect().top, y0 = scrollY;
+    const update = () => {
+      const was = [...fields(d.body)], toasts = d.querySelector(".ds-toasts");
+      life.abort(); life = new AbortController();
+      const body = d.adoptNode(doc.body);
+      // pair fields in order; ones that scripts added (cart rows, chat messages) have no partner and are skipped
+      let k = 0;
+      const same = (o, el) => o.tagName === el.tagName && o.type === el.type && o.name === el.name && o.id === el.id;
+      for (const el of fields(body)) {
+        let j = k;
+        while (j < was.length && !same(was[j], el)) j++;
+        if (j === was.length) continue;
+        const o = was[j]; k = j + 1;
+        if (el.tagName === "DETAILS") el.open = o.open;
+        else if (o.type === "checkbox" || o.type === "radio") el.checked = o.checked;
+        else if (o.type !== "file") el.value = o.value;
+      }
+      if (toasts) body.append(toasts);
+      d.body.replaceWith(body);
+      root.lang = doc.documentElement.lang;
+      d.title = doc.title;
+      const desc = doc.querySelector('meta[name="description"]');
+      d.querySelector('meta[name="description"]')?.setAttribute("content", desc?.content || "");
+      alt = Object.fromEntries([...doc.querySelectorAll('link[rel="alternate"][hreflang]')].map((l) => [l.hreflang, l.getAttribute("href")]));
+      if (push) history.pushState(null, "", url + location.hash);
+      // the old body left for a moment and the scroll position fell to 0: put it back, then line the element up
+      if (spot) {
+        scrollTo({ top: y0, behavior: "instant" });
+        const el = at(body, spot);
+        if (el) scrollBy({ top: el.getBoundingClientRect().top - top, behavior: "instant" });
+      }
+      mounts.forEach(start);
+    };
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!d.startViewTransition || still) return update();
+    root.classList.add("st-lang-vt");
+    const vt = d.startViewTransition(update);
+    vt.finished.finally(() => root.classList.remove("st-lang-vt"));
+  };
+  d.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-lang]");
+    if (!a) return;
+    try { localStorage.setItem(KEY, a.dataset.lang); } catch {}
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.dataset.lang === root.lang || !alt[a.dataset.lang]) return;
+    e.preventDefault();
+    switchTo(a.dataset.lang, true);
+  });
+  // Back and forward between the two languages of a page stay in this document too.
+  addEventListener("popstate", () => {
+    const lang = langOf(location.pathname);
+    if (lang && lang !== root.lang) switchTo(lang, false);
   });
 
   // Prefetch for browsers without speculation rules (Safari, Firefox): fetch a page's HTML when the pointer

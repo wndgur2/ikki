@@ -104,9 +104,15 @@
     color: var(--ds-ink);
     font-size: max(16px, 1rem); /* 16px+ keeps iOS from zooming on focus */
 
+    /* Focus ring closes in on the field: a transparent outline waits 6px out and slides to the edge as it tints.
+       Outlines never affect layout, so this repaints the field only (no reflow). */
+    outline: 3px solid transparent;
+    outline-offset: 6px;
+    transition: outline-color var(--ds-dur-2) var(--ds-ease), outline-offset var(--ds-dur-3) var(--ds-ease-out), border-color var(--ds-dur-2) var(--ds-ease);
+
     &::placeholder { color: var(--ds-ink-3); }
     @media (hover: hover) { &:hover { border-color: var(--ds-ink-2); } }
-    &:focus { outline: 3px solid color-mix(in srgb, var(--ds-accent) 30%, transparent); outline-offset: 0; border-color: var(--ds-accent); }
+    &:focus { outline-color: color-mix(in srgb, var(--ds-accent) 30%, transparent); outline-offset: 0; border-color: var(--ds-accent); }
     &:user-invalid { border-color: var(--ds-danger); }
     &:user-invalid:focus { outline-color: color-mix(in srgb, var(--ds-danger) 30%, transparent); }
     &:disabled { opacity: .55; cursor: not-allowed; }

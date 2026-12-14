@@ -68,7 +68,7 @@ const spFoot = (loc) => {
     <div><b>${t("쇼핑", "Shop")}</b><a href="${sp(loc, "#today")}">${t("오늘 들어온 것", "Fresh today")}</a><a href="${sp(loc, "#box")}">${t("정기 배송", "Weekly box")}</a><a href="${sp(loc, "cart.html")}">${t("장바구니", "Cart")}</a></div>
     <div><b>${t("도움말", "Help")}</b><a href="${sp(loc, "#faq")}">${t("자주 묻는 질문", "FAQ")}</a><a href="${sp(loc, "#farms")}">${t("농가 이야기", "Farm stories")}</a></div>
   </div>
-  <p class="ex-wrap ds-small ds-muted ex-legal">${t("새싹 마켓은 이끼 디자인 시스템의 예시 사이트예요. 상품과 농가, 후기는 지어낸 것이고 실제로 주문되지 않아요.", "Sprout Market is a demo for the Moss design system. Products, farms and reviews are made up, and nothing is actually ordered.")}</p>
+  <p class="ex-wrap ds-small ds-muted ex-legal">${t("새싹 마켓은 이끼 디자인 시스템의 예시 사이트예요. 상품과 농가, 후기는 지어낸 것이고 실제로 주문되지 않아요.", "Sprout Market is a demo for the Ikki design system. Products, farms and reviews are made up, and nothing is actually ordered.")}</p>
 </footer>`;
 };
 const productCard = (loc, p, i = 0) => {
@@ -338,7 +338,7 @@ const noFoot = (loc) => {
     <div><b>${t("둘러보기", "Explore")}</b><a href="${no(loc, "#stays")}">${t("숙소", "Stays")}</a><a href="${no(loc, "#spots")}">${t("노을 명소", "Sunset spots")}</a><a href="${no(loc, "wishlist.html")}">${t("찜한 숙소", "Saved stays")}</a></div>
     <div><b>${t("호스트", "Hosting")}</b><a href="${no(loc, "#host")}">${t("호스트 되기", "Become a host")}</a></div>
   </div>
-  <p class="ex-wrap ds-small ds-muted ex-legal">${t("노을 스테이는 이끼 디자인 시스템의 예시 사이트예요. 숙소와 호스트, 후기는 지어낸 것이고 실제로 예약되지 않아요.", "Dusk Stay is a demo for the Moss design system. Stays, hosts and reviews are made up, and nothing is actually booked.")}</p>
+  <p class="ex-wrap ds-small ds-muted ex-legal">${t("노을 스테이는 이끼 디자인 시스템의 예시 사이트예요. 숙소와 호스트, 후기는 지어낸 것이고 실제로 예약되지 않아요.", "Dusk Stay is a demo for the Ikki design system. Stays, hosts and reviews are made up, and nothing is actually booked.")}</p>
 </footer>`;
 };
 const stayCard = (loc, s, i = 0, { hidden = false } = {}) => {
@@ -537,7 +537,7 @@ const mulgyeolHome = (loc) => {
 
 <section class="ex-wrap mg-final"><h2 class="ex-h2">${t("다음 회의 메모는<br>물결 노트에 적어 보세요.", "Take your next meeting's<br>notes in Ripple.")}</h2><a class="ds-btn ds-btn--primary ds-btn--lg" href="${mg(loc, "app.html")}">${t("앱 열기", "Open the app")}${I("arrow-right")}</a></section>
 </main>
-<footer class="ex-foot"><div class="ex-wrap ex-foot-in"><div>${mgLogo(loc)}<p class="ds-small ds-muted">${t("생각이 흐르는 대로 적는 노트.", "Notes that keep up with you.")}</p></div><div><b>${t("제품", "Product")}</b><a href="#features">${t("기능", "Features")}</a><a href="#pricing">${t("요금", "Pricing")}</a><a href="${mg(loc, "app.html")}">${t("앱", "App")}</a></div></div><p class="ex-wrap ds-small ds-muted ex-legal">${t("물결 노트는 이끼 디자인 시스템의 예시 사이트예요. 고객사와 후기, 수치는 지어낸 것이에요. 앱에 쓴 노트는 이 브라우저에만 저장돼요.", "Ripple Notes is a demo for the Moss design system. Customers, quotes and numbers are made up. Notes you write in the app stay in this browser.")}</p></footer>` });
+<footer class="ex-foot"><div class="ex-wrap ex-foot-in"><div>${mgLogo(loc)}<p class="ds-small ds-muted">${t("생각이 흐르는 대로 적는 노트.", "Notes that keep up with you.")}</p></div><div><b>${t("제품", "Product")}</b><a href="#features">${t("기능", "Features")}</a><a href="#pricing">${t("요금", "Pricing")}</a><a href="${mg(loc, "app.html")}">${t("앱", "App")}</a></div></div><p class="ex-wrap ds-small ds-muted ex-legal">${t("물결 노트는 이끼 디자인 시스템의 예시 사이트예요. 고객사와 후기, 수치는 지어낸 것이에요. 앱에 쓴 노트는 이 브라우저에만 저장돼요.", "Ripple Notes is a demo for the Ikki design system. Customers, quotes and numbers are made up. Notes you write in the app stay in this browser.")}</p></footer>` });
 };
 
 const mulgyeolApp = (loc) => {
@@ -589,11 +589,11 @@ const hub = (loc) => {
     ["br-dusk", "noeul/", t("노을 스테이", "Dusk Stay"), "dusk.stay", t("숙소 예약", "Stays & bookings"), t("노을이 보이는 숙소만 모았어요. 지역 필터, 찜, 날짜와 인원에 따라 바뀌는 요금까지.", "Stays picked for their sunsets. Area filters, a wishlist, and prices that follow your dates and guests."), stayScene(`hub-dusk-${loc}`, STAYS[0].pal, 2), t("홈 · 숙소 9 · 찜", "Home · 9 stays · Saved")],
     ["br-wave", "mulgyeol/", t("물결 노트", "Ripple Notes"), "ripple.notes", t("협업 노트 앱", "Team notes app"), t("소개 페이지와 실제로 쓸 수 있는 노트 앱. 적은 내용은 이 브라우저에 저장돼요.", "A landing page plus a notes app you can actually use. What you write stays in this browser."), `<span class="hub-art-mg"><i></i><i></i><i></i><i></i><b></b></span>`, t("소개 · 노트 앱", "Landing · Notes app")],
   ];
-  pages.push([outFile(loc, path), `${head({ loc, path, title: t("예시 사이트 · 이끼", "Examples · Moss"), desc: t("이끼 디자인 시스템으로 만든 예시 사이트 세 곳.", "Three sites built with the Moss design system."), css: ["/examples/examples.css"], js: ["/examples/js/ex.js"] })}
+  pages.push([outFile(loc, path), `${head({ loc, path, title: t("예시 사이트 · 이끼", "Examples · Ikki"), desc: t("이끼 디자인 시스템으로 만든 예시 사이트 세 곳.", "Three sites built with the Ikki design system."), css: ["/examples/examples.css"], js: ["/examples/js/ex.js"] })}
 <body class="ex hub">
 ${siteHeader(loc, path, "examples")}
 <main class="ex-wrap">
-  <section class="hub-hero"><p class="ex-eyebrow">${t("예시 사이트", "Examples")}</p><h1 class="hub-h1">${t("컴포넌트는 그대로,<br>브랜드만 바꿨어요.", "Same components.<br>Three different brands.")}</h1><p class="ds-lead">${t("세 사이트 모두 이끼의 CSS와 JS만으로 만들었어요. 다른 건 강조색 토큰 몇 줄뿐이에요.", "All three run on Moss's CSS and JS alone. The only difference is a few lines of accent tokens.")}</p></section>
+  <section class="hub-hero"><p class="ex-eyebrow">${t("예시 사이트", "Examples")}</p><h1 class="hub-h1">${t("컴포넌트는 그대로,<br>브랜드만 바꿨어요.", "Same components.<br>Three different brands.")}</h1><p class="ds-lead">${t("세 사이트 모두 이끼의 CSS와 JS만으로 만들었어요. 다른 건 강조색 토큰 몇 줄뿐이에요.", "All three run on Ikki's CSS and JS alone. The only difference is a few lines of accent tokens.")}</p></section>
   <div class="hub-list">${sites.map(([br, p, n, dom, kind, pitch, art, pages], i) => `<a class="hub-card ${br} ex-reveal" href="${href(loc, `/examples/${p}`)}" style="--i:${i}">
     <span class="hub-art">${art}</span>
     <span class="hub-txt"><span class="hub-kind">${kind} · <code>${dom}</code></span><b class="hub-name">${n}</b><span class="ds-muted">${pitch}</span><span class="ds-small ds-muted">${pages}</span><span class="ds-btn ds-btn--primary hub-go">${t("사이트 열기", "Open site")}${I("arrow-right")}</span></span>

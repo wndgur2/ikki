@@ -1,5 +1,5 @@
 // Dusk Stay: wishlist (localStorage only), search, booking calculator, wishlist page.
-window.ex.ready(() => {
+window.ex.ready((signal) => {
   const d = document, { won, store, t, toast } = window.ex;
   const KEY = "dusk-wish";
   const wish = () => store.get(KEY, []);
@@ -10,7 +10,7 @@ window.ex.ready(() => {
     if (badge) { badge.textContent = w.length; badge.hidden = !w.length; }
   };
   paint();
-  addEventListener("pageshow", paint);
+  addEventListener("pageshow", paint, { signal });
 
   const page = d.querySelector("[data-wish-page]");
   const paintPage = (animate) => {
@@ -34,7 +34,7 @@ window.ex.ready(() => {
     store.set(KEY, w);
     paint(); paintPage(true);
     toast(c.checked ? t("찜했어요", "Saved") : t("찜을 풀었어요", "Removed from saved"), { tone: c.checked ? "success" : "neutral", timeout: 1800 });
-  });
+  }, { signal });
 
   // home search: destination text + guest count
   const form = d.querySelector("[data-search-form]");

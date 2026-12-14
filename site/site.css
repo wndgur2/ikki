@@ -15,8 +15,10 @@
 .st-nav a[aria-current="page"] { color: var(--ds-ink); background: var(--ds-surface-2); }
 .st-tools { display: flex; align-items: center; gap: 10px; }
 .st-lang { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--ds-surface-2); }
-.st-lang a { padding: 5px 10px; border-radius: 999px; color: var(--ds-ink-2); font-size: var(--ds-text-xs); font-weight: 700; text-decoration: none; }
-.st-lang a[aria-current="true"] { background: var(--ds-raised); color: var(--ds-ink); box-shadow: var(--ds-shadow-sm); }
+.st-lang a { position: relative; isolation: isolate; padding: 5px 10px; border-radius: 999px; color: var(--ds-ink-2); font-size: var(--ds-text-xs); font-weight: 700; text-decoration: none; }
+.st-lang a[aria-current="true"] { color: var(--ds-ink); }
+/* The selected language's background is its own element, so the language switch can slide it across (site.js) */
+.st-lang-pill { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--ds-raised); box-shadow: var(--ds-shadow-sm); view-transition-name: st-lang-pill; }
 .st-foot { display: grid; gap: 8px; width: min(100% - 2rem, 1320px); margin: 96px auto 0; padding: 32px 0 48px; border-top: 1px solid var(--ds-border); }
 .st-foot a { color: inherit; }
 
@@ -28,7 +30,8 @@
 .st-ribbon > span { flex: 1; opacity: .8; }
 .st-ribbon .st-lang { background: color-mix(in srgb, var(--ds-on-inverse) 14%, transparent); }
 .st-ribbon .st-lang a { color: inherit; opacity: .75; padding: 3px 9px; }
-.st-ribbon .st-lang a[aria-current="true"] { background: var(--ds-on-inverse); color: var(--ds-inverse); opacity: 1; box-shadow: none; }
+.st-ribbon .st-lang a[aria-current="true"] { color: var(--ds-inverse); opacity: 1; }
+.st-ribbon .st-lang-pill { background: var(--ds-on-inverse); box-shadow: none; }
 
 /* Example brands: the system re-themed by overriding accent tokens only.
    Contrast checked: accent on raised ≥ 5.9:1, on-accent on accent ≥ 5.9:1, accent-ink on accent-soft ≥ 6.8:1. */
@@ -83,6 +86,12 @@
 ::view-transition-old(st-head), ::view-transition-new(st-head),
 ::view-transition-old(st-ribbon), ::view-transition-new(st-ribbon),
 ::view-transition-old(ex-head), ::view-transition-new(ex-head) { animation-duration: var(--ds-dur-2); }
+/* Language switch (same page, site.js): the text cross-fades in place while the pill slides to the new language */
+.st-lang-vt::view-transition-old(root) { animation: var(--ds-dur-2) var(--ds-ease) both st-fade-out; }
+.st-lang-vt::view-transition-new(root) { animation: var(--ds-dur-2) var(--ds-ease) both st-fade-in; }
+::view-transition-group(st-lang-pill) { animation-duration: var(--ds-dur-3); animation-timing-function: var(--ds-ease-spring); }
+@keyframes st-fade-out { to { opacity: 0; } }
+@keyframes st-fade-in { from { opacity: 0; } }
 ::view-transition-group(ex-hero) { animation-duration: var(--ds-dur-4); z-index: 1; }
 ::view-transition-old(ex-hero), ::view-transition-new(ex-hero) { height: 100%; object-fit: cover; animation-duration: var(--ds-dur-3); }
 
