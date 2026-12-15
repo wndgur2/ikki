@@ -20,6 +20,7 @@ const BASE = process.env.DS_URL || "http://localhost:4173/";
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const RUNS = +(process.env.RUNS || 5);
 const LIMIT = +(process.env.NAV_LIMIT || 100); // ms, gates the desktop routes; phone (CPU 4× slower) is reported
+if (!Number.isInteger(RUNS) || RUNS < 1 || !Number.isFinite(LIMIT) || LIMIT <= 0) throw new Error("Invalid measurement settings");
 const PORT = 9300 + Math.floor(Math.random() * 500);
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -109,8 +110,8 @@ for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY
       await send("Target.disposeBrowserContext", { browserContextId });
     }
     const k = `${dev} · ${label}`;
-    out[k] = { median: Math.round(median(runs)), max: Math.round(Math.max(...runs)) };
-    console.log(dev.padEnd(8), label.padEnd(16), `median ${out[k].median}ms  max ${out[k].max}ms`);
+    out[k] = { median: median(runs), max: Math.round(Math.max(...runs)) };
+    console.log(dev.padEnd(8), label.padEnd(16), `median ${out[k].median.toFixed(2)}ms  max ${out[k].max}ms`);
   }
 }
 ws.close();
@@ -119,6 +120,7 @@ await sleep(300);
 rmSync(profile, { recursive: true, force: true });
 
 if (process.env.NAV_OUT) writeFileSync(process.env.NAV_OUT, JSON.stringify({ base: BASE, runs: RUNS, out }, null, 2) + "\n");
-const slow = Object.entries(out).filter(([k, v]) => k.startsWith("desktop") && v.median > LIMIT);
-if (slow.length) { console.error(`\nOver ${LIMIT}ms:\n- ` + slow.map(([k, v]) => `${k}: ${v.median}ms`).join("\n- ")); process.exit(1); }
-console.log(`\nDesktop routes under ${LIMIT}ms (median of ${RUNS}).`);
+if (!Object.keys(out).length) throw new Error("No routes measured");
+const slow = Object.entries(out).filter(([k, v]) => k.startsWith("desktop") && !(v.median < LIMIT));
+if (slow.length) { console.error(`\nExpected < ${LIMIT}ms:\n- ` + slow.map(([k, v]) => `${k}: ${v.median}ms`).join("\n- ")); process.exit(1); }
+if (process.env.ONLY !== "phone") console.log(`\nDesktop routes under ${LIMIT}ms (median of ${RUNS}).`);

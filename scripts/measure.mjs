@@ -10,6 +10,8 @@ const URL = new globalThis.URL("docs/", BASE).href;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const CPU_SLOWDOWN = 4; // Lighthouse's "mid-tier mobile" CPU throttle
 const RUNS = 5;
+const MIN_FPS = 58;
+const MAX_P95_MS = 17;
 
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const kb = (n) => (n / 1024).toFixed(2);
@@ -224,6 +226,7 @@ await browser.close();
 const cssGz = size["dist/ds.min.css"].gzip;
 const fpsRows = Object.entries(fps).filter(([k]) => !k.startsWith("__"));
 const minFps = Math.min(...fpsRows.map(([, v]) => v.fps));
+const frameFailures = fpsRows.filter(([, v]) => !(v.fps >= MIN_FPS && v.p95 <= MAX_P95_MS));
 const allNoJs = Object.values(noJs).every(Boolean);
 const result = { date: new Date().toLocaleDateString("sv-SE"), chrome: chromeVersion, cpuSlowdown: CPU_SLOWDOWN, runs: RUNS, size, net, cls, fps, noJs, contrast };
 writeFileSync("docs/perf.json", JSON.stringify(result, null, 2) + "\n");
@@ -238,7 +241,7 @@ const md = [
   "",
   "| 기준 | 목표 | 측정 | 결과 |",
   "|---|---|---|---|",
-  `| 1. 애니메이션 프레임 | 60fps | 최저 시나리오 ${minFps.toFixed(1)}fps | ${minFps >= 58 ? "통과" : "미달"} |`,
+  `| 1. 애니메이션 프레임 | 60fps (최소 ${MIN_FPS}fps, p95 ≤ ${MAX_P95_MS}ms) | 최저 시나리오 ${minFps.toFixed(1)}fps | ${frameFailures.length ? "미달" : "통과"} |`,
   `| 2. CSS 크기 | gzip 15KB 이하 | gzip ${kb(cssGz)}KB (brotli ${kb(size["dist/ds.min.css"].brotli)}KB, 원본 ${kb(size["dist/ds.min.css"].raw)}KB) | ${cssGz <= 15 * 1024 ? "통과" : "미달"} |`,
   `| 3. JS 없이 동작 | 기본 컴포넌트 전부 | ${Object.values(noJs).filter(Boolean).length}/${Object.keys(noJs).length} 통과 | ${allNoJs ? "통과" : "아래 표 참고"} |`,
   "",
@@ -275,12 +278,10 @@ writeFileSync("docs/perf.md", md);
 console.log(md);
 
 // ── Gate (CI) ────────────────────────────────────────────
-// Size, contrast and no-JS are deterministic and always gate. Frame rate depends on the machine,
-// so it gates only when MEASURE_GATE_FPS=1 (shared CI runners are noisier than a real mid-range phone).
 const failures = [];
 if (result.size["dist/ds.min.css"].gzip > 15 * 1024) failures.push(`CSS gzip ${result.size["dist/ds.min.css"].gzip}B > 15KB`);
 for (const c of contrast) if (!c.pass) failures.push(`contrast ${c.fg}/${c.bg} ${c.light}/${c.dark} < ${c.min}`);
 for (const [k, v] of Object.entries(noJs)) if (!v) failures.push(`no-JS: ${k}`);
-if (process.env.MEASURE_GATE_FPS === "1") for (const [k, v] of Object.entries(fps)) if (v.fps < 58) failures.push(`fps ${k}: ${v.fps}`);
+for (const [k, v] of frameFailures) failures.push(`${k}: ${v.fps}fps, p95 ${v.p95}ms`);
 if (failures.length) { console.error("\nFAILED:\n- " + failures.join("\n- ")); process.exit(1); }
 console.log("\nAll gates passed.");

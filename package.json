@@ -4,10 +4,16 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "build": "node scripts/icons.mjs && lightningcss --minify --bundle --targets 'chrome >= 123, safari >= 17.5, firefox >= 129' src/index.css -o dist/ds.min.css && cp src/ds.js dist/ds.js && rm -rf dist/icons && cp -R icons dist/icons",
+    "build": "node scripts/icons.mjs && lightningcss --minify --bundle --targets 'chrome >= 123, safari >= 17.5, firefox >= 129' src/index.css -o dist/ds.min.css && npm run build:dates && cp src/ds.js dist/ds.js && rm -rf dist/icons && cp -R icons dist/icons",
+    "build:dates": "lightningcss --minify --targets 'chrome >= 123, safari >= 17.5, firefox >= 129' src/date-range.css -o dist/ds-date-range.min.css",
     "pages": "node scripts/build-site.mjs && node scripts/build-examples.mjs && node scripts/build-layouts.mjs && node scripts/prefetch-assets.mjs",
     "measure": "node scripts/measure.mjs",
-    "measure:nav": "node scripts/measure-nav.mjs"
+    "measure:nav": "node scripts/measure-nav.mjs",
+    "check:structure": "node scripts/check-structure.mjs",
+    "check:code": "node scripts/check-code.mjs && node scripts/check-pages.mjs runtime",
+    "check:design": "node scripts/check-pages.mjs design && node scripts/check-date-range.mjs && node scripts/check-hover.mjs",
+    "check:frames": "npm run measure",
+    "check:routing": "npm run measure:nav"
   },
   "devDependencies": {
     "lightningcss-cli": "1.30.2",
