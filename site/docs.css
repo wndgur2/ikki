@@ -109,4 +109,6 @@ td b { color: var(--ds-accent-ink); }
 @media (scripting: enabled) {
   .dc-main > section + section { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
   .dc-demo { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+  /* Estimated heights above an anchor would move it after the jump. */
+  :is(body:has(:target), .st-restore) .dc-main :is(section, .dc-demo) { content-visibility: visible; }
 }

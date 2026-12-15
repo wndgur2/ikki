@@ -42,8 +42,18 @@ try {
       // oversized grid tracks without changing the document's scroll width.
       if (path === "docs/index.html" || path === "en/docs/index.html") {
         const demo = page.locator("#c-dialog");
-        await demo.scrollIntoViewIfNeeded();
+        await page.locator('.dc-side a[href="#c-dialog"]').click();
         await demo.waitFor({ state: "visible" });
+        const before = await demo.boundingBox();
+        const target = path.startsWith("en/") ? "ko" : "en";
+        const link = await page.locator(`.st-lang a[data-lang="${target}"]`).first().boundingBox();
+        // Clicking the sticky control by coordinates avoids scrolling it into view.
+        await page.mouse.click(link.x + link.width / 2, link.y + link.height / 2);
+        await page.waitForSelector(`html[lang="${target}"] #c-dialog`);
+        const after = await demo.boundingBox();
+        if (after.y < 0 || after.y > 450 || Math.abs(before.y - after.y) > 100)
+          fail(`lost reading position on language switch: ${before.y} → ${after.y}`);
+        await page.evaluate(() => localStorage.removeItem("ds-lang"));
       }
       const errors = await page.evaluate(() => {
         const issues = [];
