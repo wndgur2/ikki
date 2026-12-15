@@ -68,7 +68,7 @@
 /* ── Page transitions ─────────────────────────────────────
    Shared photos use cross-document snapshots. On ordinary links site.js skips
    the capture and animates the incoming main content directly. */
-@media (prefers-reduced-motion: no-preference) {
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }
 .st-head { view-transition-name: st-head; }

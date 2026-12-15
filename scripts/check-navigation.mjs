@@ -43,6 +43,23 @@ try {
     console.log(from, "→", to, frame);
     await page.close();
   }
+  // With scripts disabled there is no pageswap handler to cancel a snapshot.
+  // The language link must already receive taps when the new page loads.
+  const phone = await browser.newPage({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+    javaScriptEnabled: false, colorScheme: "dark",
+  });
+  await phone.goto(base);
+  await phone.locator('.st-nav a[href="/docs/"]').tap();
+  await phone.waitForURL(url => url.pathname === "/docs/");
+  const english = phone.locator('.st-lang a[data-lang="en"]');
+  assert.ok(await english.evaluate(link => {
+    const r = link.getBoundingClientRect();
+    return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest("a") === link;
+  }), "language link blocked after navigation without JS");
+  await english.tap();
+  await phone.waitForURL(url => url.pathname === "/en/docs/");
+  await phone.close();
 } finally {
   await browser.close();
 }
