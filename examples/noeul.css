@@ -212,6 +212,7 @@
   .no-cal-foot .ds-btn { margin-left: 0; }
   .no-head .no-wish-link { display: none; }
   .no-trip, .no-skel-row { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+  .no-trip-top, .no-trip-end { display: flex; flex-wrap: wrap; }
   .no-trip-end { grid-column: 1 / -1; grid-auto-flow: column; justify-content: space-between; align-items: center; }
   .no-tools { flex-wrap: wrap; }
   .no-trip-tabs .ds-seg { display: flex; } .no-trip-tabs .ds-seg label { flex: 1; } .no-trip-tabs .ds-seg span { padding-inline: 6px; }

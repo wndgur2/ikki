@@ -12,7 +12,7 @@
 // ONLY=desktop|phone and ROUTE='["label","start","selector"]' narrow a run.
 // Each run uses a fresh browser context (empty cache), loads the start page, waits 800ms, then clicks.
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -21,7 +21,6 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
 const RUNS = +(process.env.RUNS || 5);
 const LIMIT = +(process.env.NAV_LIMIT || 100); // ms, gates the desktop routes; phone (CPU 4× slower) is reported
 if (!Number.isInteger(RUNS) || RUNS < 1 || !Number.isFinite(LIMIT) || LIMIT <= 0) throw new Error("Invalid measurement settings");
-const PORT = 9300 + Math.floor(Math.random() * 500);
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -49,11 +48,24 @@ const STAMP = `(() => { const now = () => performance.timeOrigin + performance.n
 
 // ── minimal CDP client ───────────────────────────────────
 const profile = mkdtempSync(join(tmpdir(), "ds-nav-"));
-const chrome = spawn(CHROME, [`--user-data-dir=${profile}`, `--remote-debugging-port=${PORT}`, "--headless", "--no-first-run", "--no-default-browser-check", "--window-size=1440,900", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: "ignore" });
-let ver;
-for (let i = 0; i < 100 && !ver; i++) { try { ver = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); } catch { await sleep(100); } }
-const ws = new WebSocket(ver.webSocketDebuggerUrl);
-await new Promise((r) => ws.addEventListener("open", r));
+const chrome = spawn(CHROME, [`--user-data-dir=${profile}`, "--remote-debugging-port=0", "--headless", "--no-first-run", "--no-default-browser-check", "--window-size=1440,900", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+let diagnostics = "";
+chrome.stderr.on("data", chunk => { diagnostics = (diagnostics + chunk).slice(-2000); });
+process.on("exit", () => { if (!chrome.killed) chrome.kill(); });
+let endpoint;
+for (let i = 0; i < 300 && chrome.exitCode === null; i++) {
+  try {
+    const [port, path] = readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n");
+    if (port && path) { endpoint = `ws://127.0.0.1:${port}${path}`; break; }
+  } catch (err) { if (err.code !== "ENOENT") throw err; }
+  await sleep(100);
+}
+if (!endpoint) throw new Error(`Chrome failed to start: ${diagnostics}`);
+const ws = new WebSocket(endpoint);
+await new Promise((resolve, reject) => {
+  ws.addEventListener("open", resolve, { once: true });
+  ws.addEventListener("error", reject, { once: true });
+});
 let seq = 0;
 const pending = new Map();
 ws.addEventListener("message", (m) => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } });

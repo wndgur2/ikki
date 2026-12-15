@@ -259,10 +259,12 @@
 .sp-ol-end { display: grid; justify-items: end; gap: 6px; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 959px) {
-  .sp-hero { grid-template-columns: 1fr; }
+  .sp-hero { grid-template-columns: minmax(0, 1fr); }
+  .sp-hero .ds-btn { max-width: 100%; white-space: normal; height: auto; min-height: 3.25rem; text-align: center; }
   .sp-hero-art { max-width: 420px; justify-self: center; }
   .sp-box-in, .sp-faq, .sp-pd-grid, .sp-cart-grid { grid-template-columns: 1fr; }
-  .sp-pd-art, .sp-summary { position: static; }
+  .sp-pd-art { position: relative; top: auto; }
+  .sp-summary { position: static; }
   .sp-farms { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(82%, 320px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .sp-farm { scroll-snap-align: start; }
   .sp-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
