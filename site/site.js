@@ -101,6 +101,7 @@
     if (!d.startViewTransition || still) return update();
     root.classList.add("st-lang-vt");
     const vt = d.startViewTransition(update);
+    vt.ready.catch(() => {}); // skipped (a page-change transition is still running): update() runs anyway
     vt.finished.finally(() => root.classList.remove("st-lang-vt"));
   };
   d.addEventListener("click", (e) => {

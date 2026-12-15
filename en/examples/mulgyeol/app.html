@@ -9,13 +9,14 @@
 <link rel="icon" href="/icons/leaf.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/dist/ds.min.css?v=0eb041fb">
 <link rel="stylesheet" href="/site/site.css?v=2580c5a7">
-<link rel="stylesheet" href="/examples/examples.css?v=8eea8108">
-<link rel="stylesheet" href="/examples/mulgyeol.css?v=927990b5">
+<link rel="stylesheet" href="/examples/examples.css?v=93a0d6ec">
+<link rel="stylesheet" href="/examples/mulgyeol.css?v=3174e073">
 <script>window.__lang={"ko":"/examples/mulgyeol/app.html","en":"/en/examples/mulgyeol/app.html"}</script>
-<script src="/site/site.js?v=4f0bb4d4"></script>
+<script src="/site/site.js?v=c5427325"></script>
 <script src="/dist/ds.js?v=f20906e2" defer></script>
-<script src="/examples/js/ex.js?v=664b487d" defer></script>
-<script src="/examples/js/mulgyeol-app.js?v=21e8b02a" defer></script>
+<script src="/examples/js/ex.js?v=e88bc577" defer></script>
+<script src="/examples/js/mg-md.js?v=594c39f4" defer></script>
+<script src="/examples/js/mulgyeol-app.js?v=3380c6c8" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"immediate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <!-- prefetch -->
 <link rel="prefetch" href="/examples/js/mulgyeol.js?v=19c6daea">
@@ -26,38 +27,60 @@
   <span>A demo built with the Ikki design system. Nothing is actually ordered or booked.</span>
   <nav class="st-lang" aria-label="Language"><a href="/examples/mulgyeol/app.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="/en/examples/mulgyeol/app.html" hreflang="en" lang="en" data-lang="en" aria-current="true"><span class="st-lang-pill" aria-hidden="true"></span>English</a></nav>
 </div>
+<div class="mg-offline" role="status" data-offline hidden><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.25M12 7.75v.01"/></svg>You're offline. Everything you write is still saved on this device.</div>
 <div class="mg-app" data-app data-view="list">
   <aside class="mg-side">
     <a class="ex-logo" href="/en/examples/mulgyeol/"><span class="ex-logo-mark"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></span>Ripple Notes</a>
     <button class="ds-btn ds-btn--primary ds-btn--block" type="button" data-new><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New note<kbd>N</kbd></button>
     <label class="ds-input-icon"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M15.75 15.75L20 20"/></svg><input class="ds-input" type="search" placeholder="Search notes" aria-label="Search notes" data-q><kbd class="mg-kbd">/</kbd></label>
-    <div class="ds-seg mg-filter" role="radiogroup" aria-label="Show"><label><input type="radio" name="flt" value="all" checked><span>All notes</span></label><label><input type="radio" name="flt" value="pinned"><span>Pinned</span></label></div>
+    <div class="ds-seg mg-filter" role="radiogroup" aria-label="Show">
+      <label><input type="radio" name="flt" value="all" checked><span><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l4 4v13H6zM15 3.5v4h4M9 12h7M9 15.5h7M9 9h3"/></svg><i>All notes</i></span></label>
+      <label><input type="radio" name="flt" value="pinned"><span><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3.5l5.5 5.5-2.5 1-3 3 .5 4-1.5 1.5-3.5-3.5L6 19.5l-1.5-1.5L9 13.5 5.5 10 7 8.5l4 .5 3-3z"/></svg><i>Pinned</i></span></label>
+      <label><input type="radio" name="flt" value="trash"><span><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg><i>Trash</i><b data-trash-count></b></span></label>
+    </div>
+    <div class="mg-tags-wrap"><p class="mg-side-h">Tags</p><div class="mg-tags" data-tags></div></div>
     <p class="ds-small ds-muted mg-side-note">Notes are saved in this browser only.</p>
   </aside>
   <section class="mg-list" aria-label="Notes">
-    <header class="mg-list-head"><b data-list-title>All notes</b><span class="ds-small ds-muted" data-count></span><button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm mg-only-phone" type="button" data-new aria-label="New note"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></header>
-    <ul class="mg-notes" data-list role="listbox" aria-label="Notes"></ul>
-    <p class="mg-list-empty ds-muted" data-list-empty hidden>No notes match.</p>
+    <header class="mg-list-head"><b data-list-title>All notes</b><span class="ds-small ds-muted" data-count></span>
+      <button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-empty-trash hidden>Empty</button>
+    </header>
+    <p class="mg-tagbar ds-small" data-tagbar hidden><span data-tagbar-label></span><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-tag-clear>Clear tag</button></p>
+    <ul class="mg-notes" data-list role="listbox" aria-label="Notes"><li class="mg-note-skel" aria-hidden="true"><span class="ds-skeleton"></span><span class="ds-skeleton"></span><span class="ds-skeleton"></span></li><li class="mg-note-skel" aria-hidden="true"><span class="ds-skeleton"></span><span class="ds-skeleton"></span><span class="ds-skeleton"></span></li><li class="mg-note-skel" aria-hidden="true"><span class="ds-skeleton"></span><span class="ds-skeleton"></span><span class="ds-skeleton"></span></li><li class="mg-note-skel" aria-hidden="true"><span class="ds-skeleton"></span><span class="ds-skeleton"></span><span class="ds-skeleton"></span></li></ul>
+    <div class="mg-list-empty" data-list-empty hidden><span class="ex-empty-ic" data-empty-ic><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M15.75 15.75L20 20"/></svg></span><p data-empty-msg></p></div>
   </section>
   <section class="mg-editor" aria-label="Editor">
     <header class="mg-ed-head">
       <button class="ds-btn ds-btn--ghost ds-btn--sm mg-only-phone" type="button" data-back><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Notes</button>
       <span class="ds-small ds-muted mg-saved" data-saved aria-live="polite"></span>
-      <span class="mg-ed-tools">
+      <div class="ds-seg mg-mode" role="radiogroup" aria-label="Mode"><label><input type="radio" name="mode" value="write" checked><span>Write</span></label><label><input type="radio" name="mode" value="view"><span>Preview</span></label></div>
+      <span class="mg-ed-tools" data-tools>
         <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" data-pin aria-pressed="false" aria-label="Pin" data-ds-tip="Pin"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3.5l5.5 5.5-2.5 1-3 3 .5 4-1.5 1.5-3.5-3.5L6 19.5l-1.5-1.5L9 13.5 5.5 10 7 8.5l4 .5 3-3z"/></svg></button>
-        <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" commandfor="del-dlg" command="show-modal" aria-label="Delete" data-ds-tip="Delete"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg></button>
+        <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" commandfor="share-dlg" command="show-modal" data-share-open aria-label="Share" data-ds-tip="Share"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.5"/></svg></button>
+        <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" data-export aria-label="Export as Markdown" data-ds-tip="Export"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg></button>
+        <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" data-trash aria-label="Move to trash" data-ds-tip="Move to trash"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg></button>
       </span>
     </header>
+    <div class="mg-trashbar" data-trashbar hidden><span><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg><span data-trashbar-msg>This note is in the trash. Restore it to edit.</span></span><span class="ds-row"><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-restore>Restore</button><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" commandfor="del-dlg" command="show-modal" data-forever>Delete forever</button></span></div>
     <input class="mg-title" data-title placeholder="Title" aria-label="Title">
-    <textarea class="mg-body" data-body placeholder="Start writing…" aria-label="Body"></textarea>
-    <footer class="mg-ed-foot ds-small ds-muted"><span data-words></span><span data-edited></span></footer>
+    <textarea class="mg-body" data-body placeholder="Start writing… Use #tags, - [ ] to-dos and ## headings." aria-label="Body"></textarea>
+    <article class="mg-doc mg-read" data-preview hidden></article>
+    <footer class="mg-ed-foot ds-small ds-muted"><span data-words></span><span data-tasks></span><span data-edited></span></footer>
     <div class="mg-ed-empty" data-ed-empty hidden><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l4 4v13H6zM15 3.5v4h4M9 12h7M9 15.5h7M9 9h3"/></svg><p>Pick a note or start a new one.</p></div>
   </section>
+  <button class="ds-btn ds-btn--primary mg-fab" type="button" data-new aria-label="New note"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 <dialog class="ds-dialog" id="del-dlg" closedby="any" aria-labelledby="del-dlg-t">
-  <h2 id="del-dlg-t">Delete this note?</h2>
+  <h2 id="del-dlg-t" data-del-title>Delete forever?</h2>
   <p data-del-name></p>
   <div class="ds-dialog-actions"><button class="ds-btn ds-btn--secondary" commandfor="del-dlg" command="close">Keep it</button><button class="ds-btn ds-btn--danger" commandfor="del-dlg" command="close" data-del><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>Delete</button></div>
+</dialog>
+<dialog class="ds-dialog mg-share-dlg" id="share-dlg" closedby="any" aria-labelledby="share-dlg-t">
+  <h2 id="share-dlg-t">Share note</h2>
+  <label class="ds-toggle-row" for="share-on"><span><b>Share with a link</b><span class="ds-small ds-muted">Anyone with the link can read it, not edit it.</span></span><input class="ds-switch" type="checkbox" role="switch" id="share-on" data-share-on></label>
+  <div class="mg-share-link"><input class="ds-input" readonly data-share-url aria-label="Share link"><button class="ds-btn ds-btn--secondary" type="button" data-share-copy><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>Copy</button></div>
+  <p class="ds-small ds-muted">It's a demo, so the link only opens in this browser.</p>
+  <div class="ds-dialog-actions"><a class="ds-btn ds-btn--ghost" href="/en/examples/mulgyeol/share.html" data-share-view>View shared page</a><button class="ds-btn ds-btn--primary" commandfor="share-dlg" command="close">Done</button></div>
 </dialog>
 </body>
 </html>

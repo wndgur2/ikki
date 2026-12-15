@@ -18,7 +18,7 @@
   "net": {
     "fonts": 0,
     "scripts": [
-      "site/site.js?v=4f0bb4d4",
+      "site/site.js?v=c5427325",
       "dist/ds.js?v=f20906e2",
       "site/docs.js?v=fefd5211"
     ],
@@ -32,55 +32,55 @@
   "fps": {
     "모션 레인 4개 왕복 (스위치 토글)": {
       "fps": 60,
-      "p95": 16.7,
+      "p95": 16.8,
       "dropped": 0,
       "frames": 240,
       "layouts": 18
     },
     "대화상자 열기·닫기 반복 (바텀 시트)": {
-      "fps": 60,
+      "fps": 59.8,
       "p95": 16.8,
-      "dropped": 0,
-      "frames": 240,
+      "dropped": 1,
+      "frames": 239,
       "layouts": 13
     },
     "토스트 연속 표시": {
       "fps": 60,
-      "p95": 16.7,
+      "p95": 16.8,
       "dropped": 0,
       "frames": 240,
       "layouts": 35
     },
     "알림 추가·닫기 반복 (아래 알림이 미끄러짐)": {
       "fps": 60,
-      "p95": 16.8,
+      "p95": 16.7,
       "dropped": 0,
       "frames": 240,
       "layouts": 35
     },
     "스켈레톤·스피너·진행바 상시 애니메이션": {
       "fps": 60,
-      "p95": 16.8,
+      "p95": 16.7,
       "dropped": 0,
       "frames": 240,
-      "layouts": 2
+      "layouts": 1
     },
     "스위치·체크박스·탭 연타": {
       "fps": 60,
       "p95": 16.7,
       "dropped": 0,
       "frames": 240,
-      "layouts": 30
+      "layouts": 31
     },
     "홈: 예시 사이트 전환 + 음악 재생 + 채팅": {
-      "fps": 60,
+      "fps": 59.8,
       "p95": 16.7,
-      "dropped": 0,
-      "frames": 240,
-      "layouts": 26
+      "dropped": 1,
+      "frames": 239,
+      "layouts": 25
     },
     "__idleLayouts": 0,
-    "__idleStyle": 66
+    "__idleStyle": 68
   },
   "noJs": {
     "스위치": true,

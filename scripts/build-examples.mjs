@@ -17,6 +17,11 @@ ${body}
 </html>
 `]);
 };
+// Phone-only bottom tab bar. items: [key, url, icon, label, extra html]
+const tabbar = (loc, items, active) => `<nav class="ex-tabbar" aria-label="${makeT(loc)("주요 메뉴", "Main")}">${items.map(([k, url, icon, label, extra = ""]) => `<a href="${url}"${k === active ? ' aria-current="page"' : ""}>${icon}<span>${label}</span>${extra}</a>`).join("")}</nav>`;
+// Checkout-style step list: steps before `cur` are done, `cur` is the current one
+const steps = (loc, labels, cur) => `<ol class="ex-steps" aria-label="${makeT(loc)("진행 단계", "Progress")}">${labels.map((l, i) => `<li${i < cur ? ' class="is-done"' : i === cur ? ' aria-current="step"' : ""}><span>${i < cur ? I("check") : i + 1}</span>${l}</li>`).join("")}</ol>`;
+const skel = (n, cls) => Array.from({ length: n }, () => `<div class="${cls}" aria-hidden="true"><span class="ds-skeleton"></span><span class="ds-skeleton"></span><span class="ds-skeleton"></span></div>`).join("");
 const stars = (r) => `<span class="ex-rate">${ic.star}<b>${r.toFixed(2).replace(/0$/, "")}</b></span>`;
 const stepper = (t, id, val, min, max, label) => `<div class="ex-step" data-min="${min}" data-max="${max}">
   <button class="ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm" type="button" data-step="-1" aria-label="${t("빼기", "Decrease")}">${icx.minus}</button>
@@ -28,34 +33,46 @@ const stepper = (t, id, val, min, max, label) => `<div class="ex-step" data-min=
 // Sprout Market · 새싹 마켓
 // ═════════════════════════════════════════════════════════════════════════
 const PRODUCTS = [
-  { id: "tomato", cat: "veg", name: ["대추방울토마토", "Cherry tomatoes"], units: ["500g", "1kg"], price: 6900, farm: ["햇살농원 · 논산", "Haetsal Farm · Nonsan"], rating: 4.9, reviews: 412, tag: ["오늘 수확", "Picked today"],
+  { id: "tomato", stock: 24, cat: "veg", name: ["대추방울토마토", "Cherry tomatoes"], units: ["500g", "1kg"], price: 6900, farm: ["햇살농원 · 논산", "Haetsal Farm · Nonsan"], rating: 4.9, reviews: 412, tag: ["오늘 수확", "Picked today"],
     desc: ["껍질이 얇고 달아서 씻어서 바로 집어 먹기 좋아요. 새벽에 따서 그날 보내요.", "Thin-skinned and sweet enough to snack on straight from the box. Picked at dawn, shipped the same day."], keep: ["실온에 두고 사흘 안에", "Room temperature, within 3 days"] },
-  { id: "carrot", cat: "veg", name: ["흙당근", "Field carrots"], units: ["1kg", "2kg"], price: 4500, farm: ["두메농장 · 제주", "Dume Farm · Jeju"], rating: 4.8, reviews: 268, tag: null,
+  { id: "carrot", stock: 40, cat: "veg", name: ["흙당근", "Field carrots"], units: ["1kg", "2kg"], price: 4500, farm: ["두메농장 · 제주", "Dume Farm · Jeju"], rating: 4.8, reviews: 268, tag: null,
     desc: ["제주 화산토에서 자라 단맛이 진해요. 흙을 털지 않고 보내서 더 오래 싱싱해요.", "Grown in Jeju's volcanic soil, so they come out extra sweet. We leave the soil on, which keeps them fresh longer."], keep: ["신문지에 싸서 냉장 보관", "Wrap in paper and refrigerate"] },
-  { id: "lettuce", cat: "veg", name: ["버터헤드 상추", "Butterhead lettuce"], units: ["2입", "4입"], unitsEn: ["2 heads", "4 heads"], price: 3800, farm: ["초록뜰 · 이천", "Choroktteul · Icheon"], rating: 4.9, reviews: 187, tag: ["오늘 수확", "Picked today"],
+  { id: "lettuce", stock: 15, cat: "veg", name: ["버터헤드 상추", "Butterhead lettuce"], units: ["2입", "4입"], unitsEn: ["2 heads", "4 heads"], price: 3800, farm: ["초록뜰 · 이천", "Choroktteul · Icheon"], rating: 4.9, reviews: 187, tag: ["오늘 수확", "Picked today"],
     desc: ["잎이 부드럽고 고소해요. 샐러드로도, 쌈으로도 잘 어울려요.", "Soft, buttery leaves that work just as well in a salad as wrapped around grilled meat."], keep: ["물기를 빼고 냉장 보관", "Pat dry and refrigerate"] },
-  { id: "potato", cat: "veg", name: ["수미감자", "Sumi potatoes"], units: ["2kg", "4kg"], price: 7900, farm: ["고랭지밭 · 평창", "Highland Field · Pyeongchang"], rating: 4.8, reviews: 331, tag: null,
+  { id: "potato", stock: 30, cat: "veg", name: ["수미감자", "Sumi potatoes"], units: ["2kg", "4kg"], price: 7900, farm: ["고랭지밭 · 평창", "Highland Field · Pyeongchang"], rating: 4.8, reviews: 331, tag: null,
     desc: ["해발 700m 고랭지에서 키웠어요. 속이 포슬포슬해서 찌거나 구워 먹기 좋아요.", "Grown 700 m up in the Pyeongchang highlands. Fluffy inside, made for steaming or roasting."], keep: ["서늘하고 어두운 곳에", "Somewhere cool and dark"] },
-  { id: "cucumber", cat: "veg", name: ["백오이", "White cucumbers"], units: ["5입", "10입"], unitsEn: ["5 pcs", "10 pcs"], price: 4200, farm: ["물빛농장 · 천안", "Mulbit Farm · Cheonan"], rating: 4.7, reviews: 142, tag: null,
+  { id: "cucumber", stock: 5, cat: "veg", name: ["백오이", "White cucumbers"], units: ["5입", "10입"], unitsEn: ["5 pcs", "10 pcs"], price: 4200, farm: ["물빛농장 · 천안", "Mulbit Farm · Cheonan"], rating: 4.7, reviews: 142, tag: null,
     desc: ["아삭하고 물이 많아요. 무침이나 오이냉국에 특히 잘 맞아요.", "Crisp and juicy. Perfect for quick pickles or a bowl of chilled cucumber soup."], keep: ["하나씩 싸서 냉장 보관", "Wrap individually and refrigerate"] },
-  { id: "pumpkin", cat: "veg", name: ["미니 단호박", "Mini kabocha"], units: ["2입", "4입"], unitsEn: ["2 pcs", "4 pcs"], price: 6500, farm: ["바람골 · 해남", "Baramgol · Haenam"], rating: 4.9, reviews: 209, tag: ["인기", "Popular"],
+  { id: "pumpkin", stock: 12, cat: "veg", name: ["미니 단호박", "Mini kabocha"], units: ["2입", "4입"], unitsEn: ["2 pcs", "4 pcs"], price: 6500, farm: ["바람골 · 해남", "Baramgol · Haenam"], rating: 4.9, reviews: 209, tag: ["인기", "Popular"],
     desc: ["한 끼에 하나씩 쓰기 좋은 크기예요. 쪄 먹으면 밤처럼 달고 포근해요.", "Just the right size for one meal. Steam one and it tastes sweet and nutty, almost like chestnuts."], keep: ["실온 보관, 자른 뒤에는 냉장", "Room temperature; refrigerate once cut"] },
-  { id: "apple", cat: "fruit", name: ["부사 사과", "Fuji apples"], units: ["1.5kg", "3kg"], price: 15900, farm: ["능금마을 · 청송", "Neunggeum Village · Cheongsong"], rating: 4.9, reviews: 526, tag: ["제철", "In season"],
+  { id: "apple", stock: 6, cat: "fruit", name: ["부사 사과", "Fuji apples"], units: ["1.5kg", "3kg"], price: 15900, farm: ["능금마을 · 청송", "Neunggeum Village · Cheongsong"], rating: 4.9, reviews: 526, tag: ["제철", "In season"],
     desc: ["청송의 쌀쌀한 밤이 만든 단단한 과육과 꿀 같은 단맛. 껍질째 드셔도 돼요.", "Firm, crunchy and honey-sweet thanks to Cheongsong's cold nights. Fine to eat skin and all."], keep: ["비닐에 담아 냉장 보관", "Bag and refrigerate"] },
-  { id: "strawberry", cat: "fruit", name: ["설향 딸기", "Seolhyang strawberries"], units: ["500g", "1kg"], price: 12800, farm: ["하얀집 · 논산", "Hayanjip · Nonsan"], rating: 4.8, reviews: 377, tag: ["오늘 수확", "Picked today"],
+  { id: "strawberry", stock: 0, cat: "fruit", name: ["설향 딸기", "Seolhyang strawberries"], units: ["500g", "1kg"], price: 12800, farm: ["하얀집 · 논산", "Hayanjip · Nonsan"], rating: 4.8, reviews: 377, tag: ["오늘 수확", "Picked today"],
     desc: ["향이 진하고 과즙이 많아요. 쉽게 물러서 받은 날 드시는 게 제일 맛있어요.", "Fragrant and juicy. They bruise easily, so they're at their best the day they arrive."], keep: ["씻지 말고 냉장, 이틀 안에", "Refrigerate unwashed, eat within 2 days"] },
 ];
 const unitOf = (p, loc, i) => (loc === "en" && p.unitsEn ? p.unitsEn[i] : p.units[i]);
 const price2 = (p) => Math.round((p.price * 1.9) / 100) * 100;
 const L = (loc, pair) => (loc === "en" ? pair[1] : pair[0]);
 const sp = (loc, p) => href(loc, `/examples/sprout/${p}`);
+const maxQty = (p) => Math.min(20, p.stock);
+// star split per average rating, for the review summary bars (5★ → 1★, percent)
+const dist = (r) => (r >= 4.9 ? [89, 8, 2, 1, 0] : r >= 4.8 ? [82, 12, 4, 1, 1] : [76, 16, 5, 2, 1]);
+const spTabs = (loc, active) => {
+  const t = makeT(loc);
+  return tabbar(loc, [
+    ["home", sp(loc, ""), I("home"), t("홈", "Home")],
+    ["find", sp(loc, "#find"), I("search"), t("찾기", "Search")],
+    ["cart", sp(loc, "cart.html"), icx.box, t("장바구니", "Cart"), `<span class="sp-count" data-cart-count hidden>0</span>`],
+    ["orders", sp(loc, "orders.html"), icx.clock, t("주문 내역", "Orders")],
+  ], active);
+};
 
 const spHead = (loc, { search = false } = {}) => {
   const t = makeT(loc);
   return `<div class="sp-promo"><span>${icx.truck}${t("오늘 밤 11시까지 주문하면 내일 아침 7시 전에 도착해요", "Order by 11 pm for delivery before 7 am")}</span><span class="sp-cd">${icx.clock}<span data-cutoff-label>${t("마감까지", "Cutoff in")}</span> <b data-countdown>--:--:--</b></span></div>
 <header class="ex-head sp-head">
   <a class="ex-logo" href="${sp(loc, "")}"><span class="ex-logo-mark">${I("leaf")}</span>${t("새싹 마켓", "Sprout Market")}</a>
-  <nav class="ex-nav"><a href="${sp(loc, "#today")}">${t("오늘 들어온 것", "Fresh today")}</a><a href="${sp(loc, "#box")}">${t("정기 배송", "Weekly box")}</a><a href="${sp(loc, "#farms")}">${t("농가", "Our farms")}</a></nav>
+  <nav class="ex-nav"><a href="${sp(loc, "#today")}">${t("오늘 들어온 것", "Fresh today")}</a><a href="${sp(loc, "#box")}">${t("정기 배송", "Weekly box")}</a><a href="${sp(loc, "#farms")}">${t("농가", "Our farms")}</a><a href="${sp(loc, "orders.html")}">${t("주문 내역", "Orders")}</a></nav>
   ${search ? `<label class="ds-input-icon sp-search">${I("search")}<input class="ds-input" type="search" placeholder="${t("토마토, 사과…", "Tomatoes, apples…")}" aria-label="${t("상품 검색", "Search products")}" data-search></label>` : ""}
   <a class="sp-cart" href="${sp(loc, "cart.html")}" aria-label="${t("장바구니", "Cart")}" data-cart-link>${icx.box}<span class="sp-count" data-cart-count hidden>0</span></a>
 </header>`;
@@ -65,7 +82,7 @@ const spFoot = (loc) => {
   return `<footer class="ex-foot">
   <div class="ex-wrap ex-foot-in">
     <div><a class="ex-logo" href="${sp(loc, "")}"><span class="ex-logo-mark">${I("leaf")}</span>${t("새싹 마켓", "Sprout Market")}</a><p class="ds-small ds-muted">${t("가까운 농가의 오늘을 내일 아침 식탁에.", "Today's harvest from nearby farms, on your table tomorrow morning.")}</p></div>
-    <div><b>${t("쇼핑", "Shop")}</b><a href="${sp(loc, "#today")}">${t("오늘 들어온 것", "Fresh today")}</a><a href="${sp(loc, "#box")}">${t("정기 배송", "Weekly box")}</a><a href="${sp(loc, "cart.html")}">${t("장바구니", "Cart")}</a></div>
+    <div><b>${t("쇼핑", "Shop")}</b><a href="${sp(loc, "#today")}">${t("오늘 들어온 것", "Fresh today")}</a><a href="${sp(loc, "#box")}">${t("정기 배송", "Weekly box")}</a><a href="${sp(loc, "cart.html")}">${t("장바구니", "Cart")}</a><a href="${sp(loc, "orders.html")}">${t("주문 내역", "Orders")}</a></div>
     <div><b>${t("도움말", "Help")}</b><a href="${sp(loc, "#faq")}">${t("자주 묻는 질문", "FAQ")}</a><a href="${sp(loc, "#farms")}">${t("농가 이야기", "Farm stories")}</a></div>
   </div>
   <p class="ex-wrap ds-small ds-muted ex-legal">${t("새싹 마켓은 이끼 디자인 시스템의 예시 사이트예요. 상품과 농가, 후기는 지어낸 것이고 실제로 주문되지 않아요.", "Sprout Market is a demo for the Ikki design system. Products, farms and reviews are made up, and nothing is actually ordered.")}</p>
@@ -73,16 +90,18 @@ const spFoot = (loc) => {
 };
 const productCard = (loc, p, i = 0) => {
   const t = makeT(loc);
-  return `<article class="sp-card ex-reveal" data-cat="${p.cat}" data-name="${p.name[0]} ${p.name[1].toLowerCase()}" style="--i:${i}">
+  const out = p.stock === 0;
+  return `<article class="sp-card ex-reveal${out ? " is-out" : ""}" data-cat="${p.cat}" data-name="${p.name[0]} ${p.name[1].toLowerCase()}" data-price="${p.price}" data-reviews="${p.reviews}" data-i="${PRODUCTS.indexOf(p)}"${out ? " data-out" : ""} style="--i:${i}">
   <a class="sp-card-link" href="${sp(loc, `p/${p.id}.html`)}">
-    <span class="sp-thumb" data-vt="${sp(loc, `p/${p.id}.html`)}">${produce[p.id]}${p.tag ? `<span class="ds-badge ds-badge--accent sp-tag">${L(loc, p.tag)}</span>` : ""}</span>
+    <span class="sp-thumb" data-vt="${sp(loc, `p/${p.id}.html`)}">${produce[p.id]}${out ? `<span class="ds-badge sp-tag sp-tag--out">${t("오늘 품절", "Sold out today")}</span>` : p.tag ? `<span class="ds-badge ds-badge--accent sp-tag">${L(loc, p.tag)}</span>` : ""}</span>
     <span class="sp-meta">${stars(p.rating)}<span class="ds-small ds-muted">${L(loc, p.farm)}</span></span>
     <span class="sp-name">${L(loc, p.name)} <span class="ds-muted">${unitOf(p, loc, 0)}</span></span>
+    ${p.stock && p.stock <= 6 ? `<span class="sp-low">${t(`${p.stock}개 남았어요`, `Only ${p.stock} left`)}</span>` : ""}
   </a>
-  <div class="sp-buy"><b>${won(p.price)}</b><button class="ds-btn ds-btn--soft ds-btn--sm" type="button" data-add="${p.id}" data-size="0">${I("plus")}${t("담기", "Add")}</button></div>
+  <div class="sp-buy"><b>${won(p.price)}</b>${out ? `<button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" disabled>${t("품절", "Sold out")}</button>` : `<button class="ds-btn ds-btn--soft ds-btn--sm" type="button" data-add="${p.id}" data-size="0">${I("plus")}${t("담기", "Add")}</button>`}</div>
 </article>`;
 };
-const catalogJson = (loc) => `<script type="application/json" id="catalog">${JSON.stringify(Object.fromEntries(PRODUCTS.map((p) => [p.id, { name: L(loc, p.name), units: [unitOf(p, loc, 0), unitOf(p, loc, 1)], prices: [p.price, price2(p)], farm: L(loc, p.farm), url: sp(loc, `p/${p.id}.html`), art: produce[p.id] }])))}</script>`;
+const catalogJson = (loc) => `<script type="application/json" id="catalog">${JSON.stringify(Object.fromEntries(PRODUCTS.map((p) => [p.id, { name: L(loc, p.name), units: [unitOf(p, loc, 0), unitOf(p, loc, 1)], prices: [p.price, price2(p)], stock: p.stock, farm: L(loc, p.farm), url: sp(loc, `p/${p.id}.html`), art: produce[p.id] }])))}</script>`;
 
 const REVIEWS_SP = [
   ["지", ["토마토가 정말 달아요. 아이가 간식으로 한 팩을 다 먹었어요.", "The tomatoes are ridiculously sweet. My kid finished a whole box as a snack."], ["대추방울토마토", "Cherry tomatoes"]],
@@ -132,8 +151,18 @@ const sproutHome = (loc) => {
       <label><input type="radio" name="cat" value="fruit"><span>${t("과일", "Fruit")}</span></label>
     </div>
   </div>
+  <div class="sp-tools">
+    <p class="ds-small ds-muted" data-count aria-live="polite">${t(`상품 ${PRODUCTS.length}개`, `${PRODUCTS.length} products`)}</p>
+    <label class="ds-check ds-small"><input type="checkbox" data-instock>${t("품절 숨기기", "Hide sold out")}</label>
+    <select class="ds-select sp-sort" data-sort aria-label="${t("정렬", "Sort")}"><option value="rec">${t("추천순", "Recommended")}</option><option value="low">${t("낮은 가격순", "Price: low to high")}</option><option value="high">${t("높은 가격순", "Price: high to low")}</option><option value="reviews">${t("후기 많은 순", "Most reviewed")}</option></select>
+  </div>
   <div class="sp-grid">${PRODUCTS.map((p, i) => productCard(loc, p, i)).join("")}</div>
-  <p class="sp-empty ds-muted" data-empty hidden>${t("찾는 상품이 없어요. 다른 이름으로 찾아보세요.", "Nothing matches that. Try another name.")}</p>
+  <div class="ex-empty" data-empty hidden>
+    <span class="ex-empty-ic">${I("search")}</span>
+    <h3 class="ex-h3" data-empty-title>${t("찾는 상품이 없어요", "Nothing matches")}</h3>
+    <p class="ds-muted">${t("이름을 줄여서 찾거나, 분류를 ‘전체’로 바꿔 보세요.", "Try a shorter name, or switch the category back to All.")}</p>
+    <button class="ds-btn ds-btn--secondary" type="button" data-clear>${t("조건 지우기", "Clear filters")}</button>
+  </div>
 </section>
 
 <section class="ex-sec sp-box" id="box">
@@ -173,7 +202,8 @@ const sproutHome = (loc) => {
 </section>
 </main>
 ${catalogJson(loc)}
-${spFoot(loc)}` });
+${spFoot(loc)}
+${spTabs(loc, "home")}` });
 };
 
 const sproutProduct = (loc, p) => {
@@ -196,11 +226,16 @@ const sproutProduct = (loc, p) => {
       <fieldset class="sp-opts"><legend class="ds-label">${t("용량", "Size")}</legend>
         ${[0, 1].map((i) => `<label class="sp-opt"><input type="radio" name="size" value="${i}"${i ? "" : " checked"} data-price="${i ? price2(p) : p.price}"><span>${unitOf(p, loc, i)}</span><b>${won(i ? price2(p) : p.price)}</b>${i ? `<span class="ds-badge ds-badge--accent">${t("5% 더 저렴", "Save 5%")}</span>` : ""}</label>`).join("")}
       </fieldset>
-      <div class="sp-qty"><span class="ds-label">${t("수량", "Quantity")}</span>${stepper(t, "qty", 1, 1, 20, t("수량", "Quantity"))}<p class="sp-line">${t("합계", "Total")} <b data-line-total>${won(p.price)}</b></p></div>
+      ${p.stock ? `<div class="sp-qty"><span class="ds-label">${t("수량", "Quantity")}</span>${stepper(t, "qty", 1, 1, maxQty(p), t("수량", "Quantity"))}<p class="sp-line">${t("합계", "Total")} <b data-line-total>${won(p.price)}</b></p></div>
+      <p class="ds-hint sp-stock" data-stock-hint>${p.stock <= 6 ? t(`오늘 ${p.stock}개 남았어요. 한 번에 ${maxQty(p)}개까지 담을 수 있어요.`, `${p.stock} left today. You can add up to ${maxQty(p)} at once.`) : t(`한 번에 ${maxQty(p)}개까지 담을 수 있어요.`, `Up to ${maxQty(p)} per order.`)}</p>
       <div class="sp-pd-cta">
         <button class="ds-btn ds-btn--primary ds-btn--lg" type="button" data-add-pd="${p.id}">${icx.box}${t("장바구니에 담기", "Add to cart")}</button>
-        <a class="ds-btn ds-btn--secondary ds-btn--lg" href="${sp(loc, "cart.html")}" data-buy-now="${p.id}">${t("바로 구매", "Buy now")}</a>
-      </div>
+        <a class="ds-btn ds-btn--secondary ds-btn--lg" href="${sp(loc, "checkout.html")}" data-buy-now="${p.id}">${t("바로 구매", "Buy now")}</a>
+      </div>` : `<div class="ds-alert ds-alert--warn sp-soldout" role="status"><strong>${t("오늘 수확분이 다 나갔어요", "Today's harvest is gone")}</strong><span>${t("내일 아침 8시에 다시 열려요. 알림을 켜 두면 열리자마자 알려 드려요.", "It reopens at 8 am tomorrow. Turn on the alert and we'll tell you the moment it does.")}</span></div>
+      <div class="sp-pd-cta">
+        <button class="ds-btn ds-btn--primary ds-btn--lg" type="button" data-restock="${p.id}" aria-pressed="false">${I("bell")}<span data-restock-label>${t("재입고 알림 받기", "Notify me")}</span></button>
+        <a class="ds-btn ds-btn--secondary ds-btn--lg" href="${sp(loc, "#today")}">${t("다른 상품 보기", "See what's in")}</a>
+      </div>`}
       <ul class="sp-ship">
         <li>${icx.truck}<span><b>${t("내일 아침 7시 전 도착", "Arrives before 7 am tomorrow")}</b><span class="ds-small ds-muted">${t("오늘 밤 11시까지 주문하면", "When you order by 11 pm")}</span></span></li>
         <li>${icx.box}<span><b>${t("₩30,000 이상 무료 배송", "Free delivery over ₩30,000")}</b><span class="ds-small ds-muted">${t("그보다 적으면 배송비 ₩3,000", "Otherwise ₩3,000")}</span></span></li>
@@ -215,7 +250,11 @@ const sproutProduct = (loc, p) => {
     </div>
     <div class="ds-panels">
       <div><dl class="sp-spec"><div><dt>${t("산지", "Grown in")}</dt><dd>${L(loc, p.farm)}</dd></div><div><dt>${t("수확", "Harvest")}</dt><dd>${t("주문 전날 새벽", "The morning before delivery")}</dd></div><div><dt>${t("보관", "Storage")}</dt><dd>${L(loc, p.keep)}</dd></div><div><dt>${t("용량", "Sizes")}</dt><dd>${unitOf(p, loc, 0)} / ${unitOf(p, loc, 1)}</dd></div></dl></div>
-      <div class="sp-pd-reviews">${REVIEWS_SP.slice(0, 3).map(([a, txt]) => `<article class="sp-review"><p class="sp-review-stars">${ic.star.repeat(5)}</p><p>${L(loc, txt)}</p><p class="sp-review-by"><span class="ds-avatar">${a}</span></p></article>`).join("")}</div>
+      <div class="sp-rv">
+        <div class="sp-rv-sum"><p class="sp-rv-score"><b>${p.rating.toFixed(1)}</b><span class="sp-review-stars">${ic.star.repeat(5)}</span><span class="ds-small ds-muted">${t(`후기 ${p.reviews}개`, `${p.reviews} reviews`)}</span></p>
+          <ul class="sp-rv-bars">${dist(p.rating).map((v, i) => `<li><span>${t(`${5 - i}점`, `${5 - i}★`)}</span><span class="ds-progress" role="progressbar" aria-label="${t(`${5 - i}점`, `${5 - i} stars`)}" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100"><span style="--value:${v / 100}"></span></span><span>${v}%</span></li>`).join("")}</ul></div>
+        <div class="sp-pd-reviews">${REVIEWS_SP.slice(0, 3).map(([a, txt], i) => `<article class="sp-review"><p class="sp-review-stars">${ic.star.repeat(5)}</p><p>${L(loc, txt)}</p><p class="sp-review-by"><span class="ds-avatar">${a}</span><button class="ds-btn ds-btn--ghost ds-btn--sm sp-helpful" type="button" aria-pressed="false" data-helpful="${[14, 9, 6][i]}">${t("도움돼요", "Helpful")} <b>${[14, 9, 6][i]}</b></button></p></article>`).join("")}</div>
+      </div>
       <div><p>${t("새벽 배송은 서울·경기·인천 대부분 지역에서 받을 수 있어요. 상품에 문제가 있으면 받은 날부터 7일 안에 사진과 함께 알려 주세요. 다시 보내 드리거나 환불해 드려요.", "Early-morning delivery covers most of Seoul, Gyeonggi and Incheon. If anything's wrong, send us a photo within 7 days and we'll replace it or refund you.")}</p></div>
     </div>
   </div>
@@ -225,7 +264,8 @@ const sproutProduct = (loc, p) => {
   </section>
 </main>
 ${catalogJson(loc)}
-${spFoot(loc)}` });
+${spFoot(loc)}
+${spTabs(loc, "")}` });
 };
 
 const sproutCart = (loc) => {
@@ -234,10 +274,13 @@ const sproutCart = (loc) => {
   page({ loc, path, cls: "br-moss", title: `${t("장바구니", "Cart")} · ${t("새싹 마켓", "Sprout Market")}`, css: ["/examples/sprout.css"], js: ["/examples/js/sprout.js"], bodyCls: "sp",
     body: `${spHead(loc)}
 <main class="ex-wrap sp-cartpage" data-cart-page>
+  ${steps(loc, [t("장바구니", "Cart"), t("주문서", "Checkout"), t("주문 완료", "Done")], 0)}
   <h1 class="ex-h2">${t("장바구니", "Your cart")}</h1>
   <noscript><p class="ds-muted">${t("장바구니를 보려면 자바스크립트를 켜 주세요.", "Turn on JavaScript to see your cart.")}</p></noscript>
+  <div class="sp-skel" data-cart-loading>${skel(3, "sp-skel-row")}</div>
   <div class="sp-cart-grid" data-cart-full hidden>
     <div>
+      <div class="ds-alert ds-alert--warn sp-out-alert" role="status" data-out-alert hidden><strong data-out-title></strong><span>${t("품절된 상품은 주문에 들어가지 않아요. 내일 아침 다시 담아 주세요.", "Sold-out items won't be ordered. Add them again tomorrow morning.")}</span></div>
       <div class="sp-free"><p data-free-msg></p><div class="ds-progress" role="progressbar" aria-label="${t("무료 배송까지", "Towards free delivery")}" aria-valuemin="0" aria-valuemax="100"><span data-free-bar style="--value:0"></span></div></div>
       <div class="sp-lines" data-cart-list></div>
     </div>
@@ -245,7 +288,7 @@ const sproutCart = (loc) => {
       <h2 class="ex-h3">${t("결제 예정 금액", "Order summary")}</h2>
       <dl><div><dt>${t("상품 금액", "Items")}</dt><dd data-sum-items>₩0</dd></div><div><dt>${t("배송비", "Delivery")}</dt><dd data-sum-ship>₩0</dd></div><div class="sp-total"><dt>${t("합계", "Total")}</dt><dd data-sum-total>₩0</dd></div></dl>
       <p class="ds-small ds-muted">${icx.truck} ${t("내일 아침 7시 전 도착", "Arrives before 7 am tomorrow")}</p>
-      <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button" commandfor="order-dlg" command="show-modal">${t("주문하기", "Place order")}</button>
+      <a class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" href="${sp(loc, "checkout.html")}" data-to-checkout>${t("주문서 쓰기", "Go to checkout")}${I("arrow-right")}</a>
     </aside>
   </div>
   <div class="ex-empty" data-cart-empty hidden>
@@ -254,21 +297,118 @@ const sproutCart = (loc) => {
     <p class="ds-muted">${t("오늘 새벽에 딴 것들이 기다리고 있어요.", "Today's harvest is waiting for you.")}</p>
     <a class="ds-btn ds-btn--primary" href="${sp(loc, "#today")}">${t("오늘 들어온 것 보기", "Shop today's harvest")}</a>
   </div>
-  <div class="ex-empty" data-cart-done hidden>
-    <span class="ex-done">${I("check")}</span>
-    <h2 class="ex-h3">${t("주문이 들어갔어요", "Order placed")}</h2>
-    <p class="ds-muted">${t("내일 아침 7시 전에 문 앞에 둘게요. (예시라 실제로 배송되지는 않아요.)", "We'll leave it at your door before 7 am. (It's a demo, so nothing will actually arrive.)")}</p>
-    <a class="ds-btn ds-btn--secondary" href="${sp(loc, "")}">${t("계속 둘러보기", "Keep shopping")}</a>
+</main>
+${catalogJson(loc)}
+${spFoot(loc)}
+${spTabs(loc, "cart")}` });
+};
+
+const SLOTS = [["dawn", ["내일 새벽 5–7시", "Tomorrow, 5–7 am"], ["가장 많이 골라요", "Most popular"], 0], ["morning", ["내일 아침 7–10시", "Tomorrow, 7–10 am"], ["출근 전에 못 받는다면", "If you leave early"], 0], ["evening", ["내일 저녁 6–9시", "Tomorrow, 6–9 pm"], ["퇴근하고 받아요", "After work"], 0], ["tonight", ["오늘 밤 9–11시", "Tonight, 9–11 pm"], ["마감됐어요", "Fully booked"], 1]];
+const PAYS = [["sprout", ["새싹페이", "Sprout Pay"], ["적립금 2% 더", "+2% points"]], ["card", ["카드", "Card"], ["등록된 예시 카드", "Saved demo card"]], ["bank", ["계좌이체", "Bank transfer"], ["예시 계좌", "Demo account"]]];
+
+const sproutCheckout = (loc) => {
+  const t = makeT(loc);
+  const path = "/examples/sprout/checkout.html";
+  const radio = (name, [k, label, sub, off], i) => `<label class="sp-pick${off ? " is-off" : ""}"><input type="radio" name="${name}" value="${k}"${i === 0 ? " checked" : ""}${off ? " disabled" : ""}><span class="sp-pick-t">${L(loc, label)}</span><span class="ds-small ds-muted">${L(loc, sub)}</span></label>`;
+  page({ loc, path, cls: "br-moss", title: `${t("주문서", "Checkout")} · ${t("새싹 마켓", "Sprout Market")}`, css: ["/examples/sprout.css"], js: ["/examples/js/sprout.js"], bodyCls: "sp",
+    body: `${spHead(loc)}
+<main class="ex-wrap sp-co" data-checkout>
+  ${steps(loc, [t("장바구니", "Cart"), t("주문서", "Checkout"), t("주문 완료", "Done")], 1)}
+  <h1 class="ex-h2">${t("주문서", "Checkout")}</h1>
+  <noscript><p class="ds-muted">${t("주문하려면 자바스크립트를 켜 주세요.", "Turn on JavaScript to place an order.")}</p></noscript>
+  <div class="sp-skel" data-co-loading>${skel(2, "sp-skel-row")}</div>
+  <div class="sp-cart-grid" data-co-full hidden>
+    <form class="sp-co-form" id="co-form" data-co-form>
+      <section class="sp-co-sec"><h2 class="sp-co-h">${icx.pin}${t("받는 곳", "Deliver to")}</h2>
+        <div class="sp-addr"><div><b>${t("우리 집", "Home")} <span class="ds-badge ds-badge--accent">${t("기본", "Default")}</span></b><p>${t("새싹시 들녘로 12, 3층 (예시 주소)", "3F, 12 Field-ro, Sprout City (demo address)")}</p></div><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" disabled>${t("바꾸기", "Change")}</button></div>
+        <p class="ds-hint">${t("예시 사이트라 주소를 받거나 저장하지 않아요.", "This is a demo, so no address is collected or stored.")}</p>
+      </section>
+      <section class="sp-co-sec"><h2 class="sp-co-h">${icx.clock}${t("받을 시간", "Delivery window")}</h2>
+        <div class="sp-picks" role="radiogroup" aria-label="${t("받을 시간", "Delivery window")}">${SLOTS.map((x, i) => radio("slot", x, i)).join("")}</div>
+      </section>
+      <section class="sp-co-sec"><h2 class="sp-co-h">${icx.box}${t("문 앞에서", "At the door")}</h2>
+        <div class="sp-co-row">
+          <label class="ds-field"><span class="ds-label">${t("놓아 둘 곳", "Leave it")}</span><select class="ds-select" name="drop"><option value="door">${t("문 앞", "At the door")}</option><option value="guard">${t("경비실", "With the concierge")}</option><option value="locker">${t("택배함", "In the parcel locker")}</option></select></label>
+          <div class="ds-field"><span class="ds-label">${t("포장", "Packaging")}</span><div class="ds-seg" role="radiogroup" aria-label="${t("포장", "Packaging")}"><label><input type="radio" name="pack" value="paper" checked><span>${t("종이 상자", "Paper box")}</span></label><label><input type="radio" name="pack" value="bag"><span>${t("다회용 보냉백", "Reusable cool bag")}</span></label></div></div>
+        </div>
+        <p class="ds-hint" data-pack-hint>${t("종이 상자와 종이 테이프만 써요.", "Paper box and paper tape only.")}</p>
+      </section>
+      <section class="sp-co-sec"><h2 class="sp-co-h">${ic.sparkle}${t("쿠폰", "Coupon")}</h2>
+        <div class="ds-field sp-coupon" data-coupon-field>
+          <label class="ds-label" for="coupon">${t("쿠폰 번호", "Coupon code")}</label>
+          <div class="sp-coupon-row"><input class="ds-input" id="coupon" name="coupon" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SPROUT10" aria-describedby="coupon-hint"><button class="ds-btn ds-btn--secondary" type="button" data-coupon-apply>${t("적용", "Apply")}</button></div>
+          <p class="ds-hint" id="coupon-hint" data-coupon-hint aria-live="polite">${t("예시 쿠폰: SPROUT10 (10%, 최대 ₩5,000) · FREESHIP (배송비 무료)", "Demo codes: SPROUT10 (10% off, up to ₩5,000) · FREESHIP (free delivery)")}</p>
+        </div>
+      </section>
+      <section class="sp-co-sec"><h2 class="sp-co-h">${I("check-circle")}${t("결제 수단", "Payment")}</h2>
+        <div class="sp-picks sp-picks--3" role="radiogroup" aria-label="${t("결제 수단", "Payment")}">${PAYS.map((x, i) => radio("pay", [...x, 0], i)).join("")}</div>
+        <p class="ds-hint">${t("어느 걸 골라도 실제 결제는 일어나지 않아요.", "Whichever you pick, no real payment happens.")}</p>
+      </section>
+      <label class="ds-check sp-agree"><input type="checkbox" name="agree" required>${t("주문 내용을 확인했어요. 예시라 결제와 배송이 실제로 일어나지 않는다는 것도 알아요.", "I've checked my order, and I know this demo doesn't charge or ship anything.")}</label>
+    </form>
+    <aside class="ds-card sp-summary">
+      <h2 class="ex-h3">${t("주문 상품", "Your order")} <span class="ds-small ds-muted" data-co-count></span></h2>
+      <ul class="sp-co-items" data-co-items></ul>
+      <dl><div><dt>${t("상품 금액", "Items")}</dt><dd data-sum-items>₩0</dd></div><div><dt>${t("배송비", "Delivery")}</dt><dd data-sum-ship>₩0</dd></div><div class="sp-disc" data-disc-row hidden><dt>${t("쿠폰 할인", "Coupon")}</dt><dd data-sum-disc>−₩0</dd></div><div class="sp-total"><dt>${t("합계", "Total")}</dt><dd data-sum-total>₩0</dd></div></dl>
+      <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="submit" form="co-form" data-co-submit><span data-co-pay>${t("주문하기", "Place order")}</span></button>
+      <a class="ds-btn ds-btn--ghost ds-btn--sm ds-btn--block" href="${sp(loc, "cart.html")}">${t("장바구니 고치기", "Edit cart")}</a>
+    </aside>
+  </div>
+  <div class="ex-empty" data-co-empty hidden>
+    <span class="ex-empty-art">${basket}</span>
+    <h2 class="ex-h3">${t("주문할 상품이 없어요", "Nothing to order yet")}</h2>
+    <p class="ds-muted">${t("장바구니에 담은 게 없거나, 담은 상품이 모두 품절됐어요.", "Your cart is empty, or everything in it has sold out.")}</p>
+    <a class="ds-btn ds-btn--primary" href="${sp(loc, "#today")}">${t("오늘 들어온 것 보기", "Shop today's harvest")}</a>
   </div>
 </main>
-<dialog class="ds-dialog" id="order-dlg" closedby="any" aria-labelledby="order-dlg-t">
-  <h2 id="order-dlg-t">${t("이대로 주문할까요?", "Place this order?")}</h2>
-  <p data-order-summary>${t("담은 상품을 내일 아침에 받아요.", "Your items arrive tomorrow morning.")}</p>
-  <p class="ds-small ds-muted">${t("예시 사이트라 결제나 배송은 일어나지 않아요.", "This is a demo. No payment is taken and nothing ships.")}</p>
-  <div class="ds-dialog-actions"><button class="ds-btn ds-btn--secondary" commandfor="order-dlg" command="close">${t("더 담을게요", "Keep shopping")}</button><button class="ds-btn ds-btn--primary" commandfor="order-dlg" command="close" data-place-order>${t("주문하기", "Place order")}</button></div>
+${catalogJson(loc)}
+${spFoot(loc)}
+${spTabs(loc, "cart")}` });
+};
+
+const TRACK = [["주문 접수", "Order received", "지금", "Now"], ["농가에서 수확", "Picked at the farm", "오늘 밤", "Tonight"], ["배송 출발", "Out for delivery", "새벽 4시", "4 am"], ["문 앞 도착", "At your door", "아침 7시 전", "Before 7 am"]];
+const sproutOrders = (loc) => {
+  const t = makeT(loc);
+  const path = "/examples/sprout/orders.html";
+  page({ loc, path, cls: "br-moss", title: `${t("주문 내역", "Orders")} · ${t("새싹 마켓", "Sprout Market")}`, css: ["/examples/sprout.css"], js: ["/examples/js/sprout.js"], bodyCls: "sp",
+    body: `${spHead(loc)}
+<main class="ex-wrap sp-orders" data-orders-page>
+  <section class="sp-od" data-order hidden aria-labelledby="od-h">
+    <div class="sp-od-top">
+      <span class="ex-done" data-od-done hidden>${I("check")}</span>
+      <div><p class="ex-eyebrow" data-od-no></p><h1 class="ex-h2" id="od-h" data-od-title></h1><p class="ds-muted" data-od-sub></p></div>
+    </div>
+    <div class="ds-alert ds-alert--danger" role="status" data-od-canceled hidden><strong>${t("주문을 취소했어요", "Order canceled")}</strong><span>${t("예시라 돌려받을 금액은 없어요.", "It's a demo, so there's nothing to refund.")}</span></div>
+    <ol class="sp-track" data-od-track>${TRACK.map(([a, b, c, d]) => `<li><span class="sp-track-dot"></span><b>${t(a, b)}</b><span class="ds-small ds-muted">${t(c, d)}</span></li>`).join("")}</ol>
+    <p class="ds-hint sp-od-demo" data-od-demo>${t("예시라 시간이 빨리 흘러요. 20초마다 다음 단계로 넘어가요.", "It's a demo, so time runs fast: the order moves on every 20 seconds.")}</p>
+    <div class="sp-od-grid">
+      <div class="ds-card sp-od-box"><h2 class="ex-h3">${t("담은 상품", "Items")}</h2><ul class="sp-co-items" data-od-items></ul></div>
+      <div class="ds-card sp-od-box"><h2 class="ex-h3">${t("배송·결제", "Delivery & payment")}</h2><dl class="sp-od-dl" data-od-info></dl>
+        <div class="sp-od-actions"><button class="ds-btn ds-btn--secondary" type="button" data-reorder>${icx.box}${t("같은 구성으로 다시 담기", "Add these to cart again")}</button><button class="ds-btn ds-btn--ghost" type="button" commandfor="cancel-dlg" command="show-modal" data-cancel-open>${t("주문 취소", "Cancel order")}</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="sp-od-list" aria-labelledby="ol-h">
+    <h2 class="ex-h2" id="ol-h">${t("주문 내역", "Your orders")}</h2>
+    <noscript><p class="ds-muted">${t("주문 내역을 보려면 자바스크립트를 켜 주세요.", "Turn on JavaScript to see your orders.")}</p></noscript>
+    <div class="sp-skel" data-orders-loading>${skel(2, "sp-skel-row")}</div>
+    <ul class="sp-ol" data-order-list></ul>
+    <div class="ex-empty" data-orders-empty hidden>
+      <span class="ex-empty-ic">${icx.clock}</span>
+      <h3 class="ex-h3">${t("아직 주문한 게 없어요", "No orders yet")}</h3>
+      <p class="ds-muted">${t("첫 주문은 배송비 없이 보내 드려요. 쿠폰 FREESHIP을 써 보세요.", "Your first delivery is on us. Try the coupon FREESHIP.")}</p>
+      <a class="ds-btn ds-btn--primary" href="${sp(loc, "#today")}">${t("장 보러 가기", "Start shopping")}</a>
+    </div>
+  </section>
+</main>
+<dialog class="ds-dialog" id="cancel-dlg" closedby="any" aria-labelledby="cancel-dlg-t">
+  <h2 id="cancel-dlg-t">${t("이 주문을 취소할까요?", "Cancel this order?")}</h2>
+  <p>${t("농가에서 수확을 시작하기 전이라 바로 취소돼요.", "The farm hasn't started picking yet, so it cancels right away.")}</p>
+  <div class="ds-dialog-actions"><button class="ds-btn ds-btn--secondary" commandfor="cancel-dlg" command="close">${t("그대로 둘게요", "Keep it")}</button><button class="ds-btn ds-btn--danger" commandfor="cancel-dlg" command="close" data-cancel>${t("취소하기", "Cancel order")}</button></div>
 </dialog>
 ${catalogJson(loc)}
-${spFoot(loc)}` });
+${spFoot(loc)}
+${spTabs(loc, "orders")}` });
 };
 
 // ═════════════════════════════════════════════════════════════════════════
@@ -315,6 +455,18 @@ const STAYS = [
 const AMEN = { waves: ["바다 전망", "Sea view"], tree: ["숲 전망", "Forest view"], wifi: ["와이파이", "Wi-Fi"], kitchen: ["주방", "Kitchen"], car: ["무료 주차", "Free parking"], key: ["셀프 체크인", "Self check-in"], coffee: ["커피 머신", "Coffee maker"], flame: ["벽난로", "Fireplace"], bath: ["욕조", "Bathtub"], snow: ["바닥 난방", "Underfloor heating"] };
 const CATS = [["all", ["전체", "All"]], ["sea", ["바다", "Seaside"]], ["forest", ["숲·산", "Woods & mountains"]], ["village", ["한옥·마을", "Hanok & villages"]], ["jeju", ["제주", "Jeju"]]];
 const no = (loc, p) => href(loc, `/examples/noeul/${p}`);
+const FEE = 25000;
+const noTabs = (loc, active) => {
+  const t = makeT(loc);
+  return tabbar(loc, [
+    ["home", no(loc, ""), I("search"), t("둘러보기", "Explore")],
+    ["wish", no(loc, "wishlist.html"), ic.heart, t("찜", "Saved"), `<span class="ds-badge ds-badge--accent" data-wish-count hidden>0</span>`],
+    ["trips", no(loc, "trips.html"), I("calendar"), t("내 여행", "Trips")],
+  ], active);
+};
+// what the booking and trips pages need to draw any stay: names, prices, links (art comes from <template>s)
+const stayData = (loc) => `<script type="application/json" id="stay-data">${JSON.stringify(Object.fromEntries(STAYS.map((s) => [s.id, { name: L(loc, s.name), where: L(loc, s.where), price: s.price, guests: s.guests, host: L(loc, s.host), rating: s.rating, reviews: s.reviews, url: no(loc, `s/${s.id}.html`) }])))}</script>
+${STAYS.map((s) => `<template data-art="${s.id}">${stayScene(`t-${s.id}-${loc}`, s.pal, 0)}</template>`).join("")}`;
 const REVIEWS_NO = [
   ["윤", ["사진보다 실제가 더 좋았어요. 노을 질 때 다들 말없이 창밖만 봤어요.", "Even better than the photos. When the sun went down nobody said a word."], ["2026년 11월", "November 2026"]],
   ["재", ["호스트님이 동네 맛집 지도를 손으로 그려 주셨어요. 하나도 안 틀렸어요.", "Our host hand-drew a map of local places to eat. Every single one was great."], ["2026년 10월", "October 2026"]],
@@ -326,7 +478,7 @@ const noHead = (loc) => {
   const t = makeT(loc);
   return `<header class="ex-head no-head">
   <a class="ex-logo" href="${no(loc, "")}"><span class="ex-logo-mark">${ic.sun}</span>${t("노을 스테이", "Dusk Stay")}</a>
-  <nav class="ex-nav"><a href="${no(loc, "#stays")}">${t("숙소", "Stays")}</a><a href="${no(loc, "#spots")}">${t("노을 명소", "Sunset spots")}</a><a href="${no(loc, "#host")}">${t("호스트 되기", "Become a host")}</a></nav>
+  <nav class="ex-nav"><a href="${no(loc, "#stays")}">${t("숙소", "Stays")}</a><a href="${no(loc, "#spots")}">${t("노을 명소", "Sunset spots")}</a><a href="${no(loc, "trips.html")}">${t("내 여행", "Trips")}</a><a href="${no(loc, "#host")}">${t("호스트 되기", "Become a host")}</a></nav>
   <a class="ds-btn ds-btn--secondary ds-btn--sm no-wish-link" href="${no(loc, "wishlist.html")}">${ic.heart}${t("찜", "Saved")} <span class="ds-badge ds-badge--accent" data-wish-count hidden>0</span></a>
 </header>`;
 };
@@ -335,7 +487,7 @@ const noFoot = (loc) => {
   return `<footer class="ex-foot">
   <div class="ex-wrap ex-foot-in">
     <div><a class="ex-logo" href="${no(loc, "")}"><span class="ex-logo-mark">${ic.sun}</span>${t("노을 스테이", "Dusk Stay")}</a><p class="ds-small ds-muted">${t("해 지는 쪽으로 떠나는 주말.", "Weekends that face the sunset.")}</p></div>
-    <div><b>${t("둘러보기", "Explore")}</b><a href="${no(loc, "#stays")}">${t("숙소", "Stays")}</a><a href="${no(loc, "#spots")}">${t("노을 명소", "Sunset spots")}</a><a href="${no(loc, "wishlist.html")}">${t("찜한 숙소", "Saved stays")}</a></div>
+    <div><b>${t("둘러보기", "Explore")}</b><a href="${no(loc, "#stays")}">${t("숙소", "Stays")}</a><a href="${no(loc, "#spots")}">${t("노을 명소", "Sunset spots")}</a><a href="${no(loc, "wishlist.html")}">${t("찜한 숙소", "Saved stays")}</a><a href="${no(loc, "trips.html")}">${t("내 여행", "Trips")}</a></div>
     <div><b>${t("호스트", "Hosting")}</b><a href="${no(loc, "#host")}">${t("호스트 되기", "Become a host")}</a></div>
   </div>
   <p class="ex-wrap ds-small ds-muted ex-legal">${t("노을 스테이는 이끼 디자인 시스템의 예시 사이트예요. 숙소와 호스트, 후기는 지어낸 것이고 실제로 예약되지 않아요.", "Dusk Stay is a demo for the Ikki design system. Stays, hosts and reviews are made up, and nothing is actually booked.")}</p>
@@ -343,7 +495,7 @@ const noFoot = (loc) => {
 };
 const stayCard = (loc, s, i = 0, { hidden = false } = {}) => {
   const t = makeT(loc);
-  return `<article class="no-card ex-reveal" data-cat="${s.cat}" data-stay="${s.id}" data-guests="${s.guests}" data-q="${s.name.join(" ")} ${s.where.join(" ")} ${CATS.find((c) => c[0] === s.cat)[1].join(" ")}" style="--i:${i}"${hidden ? " hidden" : ""}>
+  return `<article class="no-card ex-reveal" data-cat="${s.cat}" data-stay="${s.id}" data-guests="${s.guests}" data-price="${s.price}" data-rating="${s.rating}" data-reviews="${s.reviews}" data-i="${STAYS.indexOf(s)}" data-q="${s.name.join(" ")} ${s.where.join(" ")} ${CATS.find((c) => c[0] === s.cat)[1].join(" ")}" style="--i:${i}"${hidden ? " hidden" : ""}>
   <a class="no-card-link" href="${no(loc, `s/${s.id}.html`)}">
     <span class="no-img" data-vt="${no(loc, `s/${s.id}.html`)}">${stayScene(`c-${s.id}-${i}-${loc}`, s.pal, 0)}</span>
     <span class="no-row"><b>${L(loc, s.name)}</b>${stars(s.rating)}</span>
@@ -367,7 +519,7 @@ const noeulHome = (loc) => {
     <p class="no-hero-sub">${t("창밖으로 노을이 보이는 숙소만 골랐어요.", "Every stay here comes with a sunset view.")}</p>
     <form class="no-search" data-search-form>
       <label class="no-f"><span>${t("어디로", "Where")}</span><span class="ds-input-icon">${ic.pin}<input class="ds-input" name="q" placeholder="${t("강릉, 제주, 한옥…", "Gangneung, Jeju, hanok…")}" aria-label="${t("여행지", "Destination")}"></span></label>
-      <label class="no-f"><span>${t("체크인", "Check-in")}</span><input class="ds-input" type="date" value="2026-12-18" aria-label="${t("체크인 날짜", "Check-in date")}"></label>
+      <label class="no-f"><span>${t("체크인", "Check-in")}</span><input class="ds-input" type="date" name="in" aria-label="${t("체크인 날짜", "Check-in date")}" data-search-in></label>
       <label class="no-f no-f--s"><span>${t("인원", "Guests")}</span><span class="ds-input-icon">${I("user")}<input class="ds-input" type="number" min="1" max="8" value="2" aria-label="${t("인원", "Guests")}" name="g"></span></label>
       <button class="ds-btn ds-btn--primary ds-btn--lg" type="submit">${I("search")}<span>${t("찾기", "Search")}</span></button>
     </form>
@@ -377,8 +529,15 @@ const noeulHome = (loc) => {
 <section class="ex-wrap ex-sec no-stays" id="stays">
   <div class="ex-sec-head"><div><p class="ex-eyebrow">${t("이번 주말 빈 방", "Free this weekend")}</p><h2 class="ex-h2">${t("노을이 예쁜 숙소", "Stays with a view west")}</h2></div></div>
   <div class="no-chips" role="radiogroup" aria-label="${t("지역", "Area")}">${CATS.map(([k, n], i) => `<label><input type="radio" name="area" value="${k}"${i ? "" : " checked"}><span>${L(loc, n)}</span></label>`).join("")}</div>
-  <p class="ds-small ds-muted no-result" data-result hidden></p>
+  <div class="no-tools"><p class="ds-small ds-muted" data-result aria-live="polite">${t(`숙소 ${STAYS.length}곳`, `${STAYS.length} stays`)}</p>
+    <select class="ds-select no-sort" data-sort aria-label="${t("정렬", "Sort")}"><option value="rec">${t("추천순", "Recommended")}</option><option value="low">${t("낮은 가격순", "Price: low to high")}</option><option value="rating">${t("평점 높은 순", "Top rated")}</option><option value="reviews">${t("후기 많은 순", "Most reviewed")}</option></select></div>
   <div class="no-grid">${STAYS.map((s, i) => stayCard(loc, s, i)).join("")}</div>
+  <div class="ex-empty" data-stays-empty hidden>
+    <span class="ex-empty-ic">${ic.sun}</span>
+    <h3 class="ex-h3">${t("조건에 맞는 숙소가 없어요", "No stays match")}</h3>
+    <p class="ds-muted">${t("인원을 줄이거나 다른 지역으로 찾아보세요.", "Try fewer guests or another place.")}</p>
+    <button class="ds-btn ds-btn--secondary" type="button" data-reset>${t("조건 지우기", "Clear search")}</button>
+  </div>
 </section>
 
 <section class="ex-sec no-spots" id="spots">
@@ -393,16 +552,16 @@ const noeulHome = (loc) => {
   </div>
 </section>
 </main>
-${noFoot(loc)}` });
+${noFoot(loc)}
+${noTabs(loc, "home")}` });
 };
 
 const noeulStay = (loc, s, idx) => {
   const t = makeT(loc);
   const path = `/examples/noeul/s/${s.id}.html`;
-  const fee = 25000;
   page({ loc, path, cls: "br-dusk", title: `${L(loc, s.name)} · ${t("노을 스테이", "Dusk Stay")}`, desc: L(loc, s.desc), css: ["/examples/noeul.css"], js: ["/examples/js/noeul.js"], bodyCls: "no",
     body: `${noHead(loc)}
-<main class="ex-wrap no-pd" data-stay-page="${s.id}" data-price="${s.price}" data-fee="${fee}" data-max="${s.guests}">
+<main class="ex-wrap no-pd" data-stay-page="${s.id}" data-price="${s.price}" data-max="${s.guests}">
   <nav class="ex-crumbs" aria-label="${t("위치", "Breadcrumb")}"><a href="${no(loc, "")}">${t("홈", "Home")}</a>${I("chevron-right")}<a href="${no(loc, "#stays")}">${L(loc, CATS.find((c) => c[0] === s.cat)[1])}</a>${I("chevron-right")}<span>${L(loc, s.name)}</span></nav>
   <div class="no-pd-top">
     <div><h1 class="no-pd-h">${L(loc, s.name)}</h1><p class="no-pd-sub">${stars(s.rating)}<a href="#reviews">${t(`후기 ${s.reviews}개`, `${s.reviews} reviews`)}</a><span>·</span><span>${L(loc, s.where)}</span></p></div>
@@ -418,29 +577,31 @@ const noeulStay = (loc, s, idx) => {
         <li>${I("calendar")}<span><b>${t("48시간 전까지 무료 취소", "Free cancellation up to 48 h")}</b><span class="ds-small ds-muted">${t("그 뒤에는 첫날 요금만 받아요.", "After that, only the first night is charged.")}</span></span></li>
       </ul>
       <p class="no-desc">${L(loc, s.desc)}</p>
+      <section class="no-cal-sec" id="dates" aria-labelledby="dates-h">
+        <div class="no-cal-head"><div><h2 class="ex-h3" id="dates-h">${I("calendar")}${t("언제 머무실까요?", "When are you staying?")}</h2><p class="ds-muted" data-cal-sum>${t("체크인 날짜를 골라 주세요.", "Pick your check-in date.")}</p></div>
+          <div class="no-cal-nav"><button class="ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm" type="button" data-cal-prev aria-label="${t("이전 달", "Previous month")}">${I("chevron-right", 'style="transform:scaleX(-1)"')}</button><button class="ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm" type="button" data-cal-next aria-label="${t("다음 달", "Next month")}">${I("chevron-right")}</button></div></div>
+        <div class="no-cal" data-cal><noscript><p class="ds-muted">${t("달력을 쓰려면 자바스크립트를 켜 주세요.", "Turn on JavaScript to use the calendar.")}</p></noscript></div>
+        <p class="no-cal-err" role="alert" data-cal-err hidden></p>
+        <div class="no-cal-foot"><span class="no-legend"><i class="lg-off"></i>${t("예약 마감", "Booked")}</span><span class="no-legend"><i class="lg-wk"></i>${t("주말 요금 (금·토 +20%)", "Weekend rate (Fri–Sat +20%)")}</span><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-cal-clear>${t("날짜 지우기", "Clear dates")}</button></div>
+      </section>
       <h2 class="ex-h3">${t("편의시설", "What's here")}</h2>
       <ul class="no-amen">${s.am.map((k) => `<li>${icx[k] || ic[k]}${L(loc, AMEN[k])}</li>`).join("")}</ul>
       <h2 class="ex-h3" id="reviews">${ic.star} ${s.rating} · ${t(`후기 ${s.reviews}개`, `${s.reviews} reviews`)}</h2>
       <div class="no-reviews">${REVIEWS_NO.map(([a, txt, when]) => `<article><p class="no-rev-by"><span class="ds-avatar">${a}</span><span class="ds-small ds-muted">${L(loc, when)}</span></p><p>${L(loc, txt)}</p></article>`).join("")}</div>
     </div>
-    <aside class="no-book ds-card" aria-label="${t("예약", "Booking")}">
+    <aside class="no-book ds-card" aria-label="${t("예약", "Booking")}" data-book>
       <p class="no-book-price"><b>${won(s.price)}</b> ${t("/ 박", "/ night")}</p>
-      <label class="ds-field"><span class="ds-label">${t("체크인", "Check-in")}</span><input class="ds-input" type="date" value="2026-12-18" min="2026-12-14" data-checkin></label>
-      <div class="no-book-row"><div class="ds-field"><span class="ds-label">${t("박", "Nights")}</span>${stepper(t, `n-${s.id}`, 2, 1, 14, t("박 수", "Nights"))}</div><div class="ds-field"><span class="ds-label">${t("인원", "Guests")}</span>${stepper(t, `g-${s.id}`, 2, 1, s.guests, t("인원", "Guests"))}</div></div>
-      <dl class="no-break"><div><dt data-nights-label>${won(s.price)} × 2${t("박", " nights")}</dt><dd data-stay-sum>${won(s.price * 2)}</dd></div><div><dt>${t("청소비", "Cleaning")}</dt><dd>${won(fee)}</dd></div><div class="no-total"><dt>${t("합계", "Total")}</dt><dd data-book-total>${won(s.price * 2 + fee)}</dd></div></dl>
-      <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button" commandfor="book-dlg" command="show-modal">${t("예약 요청하기", "Request to book")}</button>
-      <p class="ds-small ds-muted no-book-note">${t("아직 요금이 나가지 않아요", "You won't be charged yet")}</p>
+      <div class="no-dates"><a class="no-date" href="#dates"><span>${t("체크인", "Check-in")}</span><b data-in-label>${t("날짜 고르기", "Add date")}</b></a><a class="no-date" href="#dates"><span>${t("체크아웃", "Check-out")}</span><b data-out-label>${t("날짜 고르기", "Add date")}</b></a></div>
+      <div class="ds-field"><span class="ds-label">${t("인원", "Guests")}</span><div class="no-guests">${stepper(t, `g-${s.id}`, Math.min(2, s.guests), 1, s.guests, t("인원", "Guests"))}<span class="ds-hint">${t(`최대 ${s.guests}명`, `Up to ${s.guests}`)}</span></div></div>
+      <dl class="no-break" data-break></dl>
+      <a class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" href="${no(loc, "book.html")}#stay=${s.id}" data-book-go>${t("예약 요청하기", "Request to book")}</a>
+      <p class="ds-small ds-muted no-book-note" data-book-note>${t("아직 요금이 나가지 않아요", "You won't be charged yet")}</p>
     </aside>
   </div>
   <section class="ex-sec"><h2 class="ex-h3">${t("비슷한 숙소", "More like this")}</h2><div class="no-grid no-grid--3">${STAYS.filter((x) => x.id !== s.id).slice(idx % 3, (idx % 3) + 3).map((x, i) => stayCard(loc, x, i)).join("")}</div></section>
 </main>
-<dialog class="ds-dialog" id="book-dlg" closedby="any" aria-labelledby="book-dlg-t">
-  <h2 id="book-dlg-t">${t("예약 요청을 보낼까요?", "Send this booking request?")}</h2>
-  <dl class="no-break" data-book-summary><div><dt>${L(loc, s.name)}</dt><dd></dd></div><div><dt>${t("일정", "Dates")}</dt><dd data-dlg-dates>12/18 – 12/20</dd></div><div><dt>${t("인원", "Guests")}</dt><dd data-dlg-guests>2</dd></div><div class="no-total"><dt>${t("합계", "Total")}</dt><dd data-dlg-total>${won(s.price * 2 + fee)}</dd></div></dl>
-  <p class="ds-small ds-muted">${t(`${s.host[0]} 님이 확인하면 알려 드려요. 예시 사이트라 실제 요청은 가지 않아요.`, `We'll let you know once ${s.host[1]} confirms. This is a demo, so no request is actually sent.`)}</p>
-  <div class="ds-dialog-actions"><button class="ds-btn ds-btn--secondary" commandfor="book-dlg" command="close">${t("다시 볼게요", "Not yet")}</button><button class="ds-btn ds-btn--primary" commandfor="book-dlg" command="close" data-send-request>${t("요청 보내기", "Send request")}</button></div>
-</dialog>
-${noFoot(loc)}` });
+${noFoot(loc)}
+${noTabs(loc, "")}` });
 };
 
 const noeulWish = (loc) => {
@@ -458,7 +619,87 @@ const noeulWish = (loc) => {
     <a class="ds-btn ds-btn--primary" href="${no(loc, "#stays")}">${t("숙소 둘러보기", "Browse stays")}</a>
   </div>
 </main>
-${noFoot(loc)}` });
+${noFoot(loc)}
+${noTabs(loc, "wish")}` });
+};
+
+const noeulBook = (loc) => {
+  const t = makeT(loc);
+  page({ loc, path: "/examples/noeul/book.html", cls: "br-dusk", title: `${t("예약 요청", "Request to book")} · ${t("노을 스테이", "Dusk Stay")}`, css: ["/examples/noeul.css"], js: ["/examples/js/noeul.js"], bodyCls: "no",
+    body: `${noHead(loc)}
+<main class="ex-wrap no-bk" data-book-page>
+  <a class="ds-btn ds-btn--ghost ds-btn--sm no-bk-back" href="${no(loc, "")}" data-bk-back>${I("chevron-right", 'style="transform:scaleX(-1)"')}${t("숙소로 돌아가기", "Back to the stay")}</a>
+  <noscript><p class="ds-muted">${t("예약하려면 자바스크립트를 켜 주세요.", "Turn on JavaScript to book.")}</p></noscript>
+  <div class="no-bk-skel" data-bk-loading aria-hidden="true"><span class="ds-skeleton"></span><span class="ds-skeleton"></span><span class="ds-skeleton"></span></div>
+  <div data-bk-form-wrap hidden>
+    <h1 class="ex-h2">${t("예약 요청", "Request to book")}</h1>
+    <div class="no-bk-grid">
+      <form class="no-bk-form" id="bk-form" data-bk-form novalidate>
+        <section class="no-bk-sec"><h2 class="ex-h3">${t("여행 정보", "Your trip")}</h2>
+          <div class="no-bk-row"><div><b>${t("날짜", "Dates")}</b><p class="ds-muted" data-bk-dates></p></div><a class="ds-btn ds-btn--ghost ds-btn--sm" href="#" data-bk-change>${t("바꾸기", "Change")}</a></div>
+          <div class="no-bk-row"><div><b>${t("인원", "Guests")}</b><p class="ds-muted" data-bk-max></p></div>${stepper(t, "bk-g", 2, 1, 8, t("인원", "Guests"))}</div>
+        </section>
+        <section class="no-bk-sec"><h2 class="ex-h3">${t("호스트에게 인사", "Say hello to your host")}</h2>
+          <div class="ds-field" data-msg-field><label class="ds-label" for="bk-msg" data-msg-label></label>
+            <textarea class="ds-textarea" id="bk-msg" name="msg" rows="4" minlength="10" maxlength="500" required aria-describedby="bk-msg-hint" placeholder="${t("예: 부모님과 결혼기념일 여행이에요. 노을 보러 가요!", "e.g. It's my parents' anniversary and we're coming for the sunset!")}"></textarea>
+            <p class="ds-hint no-bk-hint" id="bk-msg-hint"><span data-msg-hint>${t("어떤 여행인지 한두 줄 적어 주시면 호스트가 반가워해요. (10자 이상)", "A line or two about your trip goes a long way. (10+ characters)")}</span><span data-msg-count>0 / 500</span></p>
+          </div>
+          <label class="ds-field"><span class="ds-label">${t("도착 예정 시간", "Arriving around")}</span><select class="ds-select" name="eta"><option value="15">${t("오후 3시", "3 pm")}</option><option value="17" selected>${t("오후 5시 (일몰 전)", "5 pm (before sunset)")}</option><option value="19">${t("저녁 7시", "7 pm")}</option><option value="21">${t("밤 9시 이후", "After 9 pm")}</option></select></label>
+        </section>
+        <section class="no-bk-sec"><h2 class="ex-h3">${t("취소 정책", "Cancellation")}</h2>
+          <p data-bk-policy></p>
+          <label class="ds-check"><input type="checkbox" name="rules" required>${t("숙소 규칙을 지킬게요: 반려동물·흡연 불가, 밤 10시 이후에는 조용히.", "I'll follow the house rules: no pets, no smoking, quiet after 10 pm.")}</label>
+        </section>
+        <p class="ds-small ds-muted">${t("예시 사이트라 요청은 이 브라우저에만 저장되고, 결제는 일어나지 않아요.", "This is a demo: the request is kept in this browser only, and nothing is charged.")}</p>
+      </form>
+      <aside class="ds-card no-bk-card">
+        <div class="no-bk-stay"><span class="no-bk-art" data-bk-art></span><div><b data-bk-name></b><p class="ds-small ds-muted" data-bk-where></p><p class="ds-small" data-bk-rate></p></div></div>
+        <dl class="no-break" data-break></dl>
+        <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="submit" form="bk-form" data-bk-submit>${t("예약 요청 보내기", "Send request")}</button>
+        <p class="ds-small ds-muted no-book-note">${t("호스트가 확정하기 전에는 요금이 나가지 않아요", "You won't be charged until the host confirms")}</p>
+      </aside>
+    </div>
+  </div>
+  <div class="ex-empty" data-bk-error hidden>
+    <span class="ex-empty-ic no-err-ic">${I("alert-triangle")}</span>
+    <h1 class="ex-h3" data-bk-err-title>${t("예약 정보를 다시 확인해 주세요", "Let's check those details again")}</h1>
+    <p class="ds-muted" data-bk-err-msg></p>
+    <div class="ds-row"><a class="ds-btn ds-btn--primary" href="${no(loc, "#stays")}" data-bk-err-go>${t("숙소 둘러보기", "Browse stays")}</a></div>
+  </div>
+  <div class="ex-empty" data-bk-done hidden>
+    <span class="ex-done">${I("check")}</span>
+    <h1 class="ex-h3">${t("요청을 보냈어요", "Request sent")}</h1>
+    <p class="ds-muted" data-bk-done-msg></p>
+    <p class="no-code" data-bk-code></p>
+    <div class="ds-row"><a class="ds-btn ds-btn--primary" href="${no(loc, "trips.html")}">${t("내 여행 보기", "See your trips")}</a><a class="ds-btn ds-btn--secondary" href="${no(loc, "#stays")}">${t("다른 숙소 둘러보기", "Keep browsing")}</a></div>
+  </div>
+</main>
+${stayData(loc)}
+${noFoot(loc)}
+${noTabs(loc, "")}` });
+};
+
+const noeulTrips = (loc) => {
+  const t = makeT(loc);
+  page({ loc, path: "/examples/noeul/trips.html", cls: "br-dusk", title: `${t("내 여행", "Trips")} · ${t("노을 스테이", "Dusk Stay")}`, css: ["/examples/noeul.css"], js: ["/examples/js/noeul.js"], bodyCls: "no",
+    body: `${noHead(loc)}
+<main class="ex-wrap ex-sec no-trips" data-trips-page>
+  <h1 class="ex-h2">${t("내 여행", "Trips")}</h1>
+  <div class="ds-tabs no-trip-tabs">
+    <div class="ds-seg" role="radiogroup" aria-label="${t("여행 보기", "Show trips")}"><label><input type="radio" name="tt" checked><span>${t("다가오는 여행", "Upcoming")} <b data-tc="up"></b></span></label><label><input type="radio" name="tt"><span>${t("지난 여행", "Past")} <b data-tc="past"></b></span></label><label><input type="radio" name="tt"><span>${t("취소한 여행", "Canceled")} <b data-tc="cx"></b></span></label></div>
+    <div class="ds-panels">
+      ${[["up", t("다가오는 여행이 없어요", "No upcoming trips"), t("노을이 예쁜 곳으로 이번 주말을 잡아 보세요.", "How about a sunset this weekend?")], ["past", t("지난 여행이 아직 없어요", "No past trips yet"), t("다녀온 여행은 여기에 모여요.", "Trips you've taken will show up here.")], ["cx", t("취소한 여행이 없어요", "Nothing canceled"), t("좋은 일이에요.", "Good news.")]].map(([k, h, p]) => `<div><div class="sp-skel no-trip-skel" data-trips-loading>${skel(2, "no-skel-row")}</div><ul class="no-trip-list" data-trips="${k}"></ul><div class="ex-empty" data-trips-empty="${k}" hidden><span class="ex-empty-ic">${I("calendar")}</span><h2 class="ex-h3">${h}</h2><p class="ds-muted">${p}</p>${k === "up" ? `<a class="ds-btn ds-btn--primary" href="${no(loc, "#stays")}">${t("숙소 둘러보기", "Browse stays")}</a>` : ""}</div></div>`).join("")}
+    </div>
+  </div>
+</main>
+<dialog class="ds-dialog" id="cx-dlg" closedby="any" aria-labelledby="cx-dlg-t">
+  <h2 id="cx-dlg-t">${t("예약을 취소할까요?", "Cancel this booking?")}</h2>
+  <p data-cx-msg></p>
+  <div class="ds-dialog-actions"><button class="ds-btn ds-btn--secondary" commandfor="cx-dlg" command="close">${t("그대로 둘게요", "Keep it")}</button><button class="ds-btn ds-btn--danger" commandfor="cx-dlg" command="close" data-cx>${t("예약 취소", "Cancel booking")}</button></div>
+</dialog>
+${stayData(loc)}
+${noFoot(loc)}
+${noTabs(loc, "trips")}` });
 };
 
 // ═════════════════════════════════════════════════════════════════════════
@@ -542,40 +783,87 @@ const mulgyeolHome = (loc) => {
 
 const mulgyeolApp = (loc) => {
   const t = makeT(loc);
-  page({ loc, path: "/examples/mulgyeol/app.html", cls: "br-wave", title: `${t("내 노트", "My notes")} · ${t("물결 노트", "Ripple Notes")}`, css: ["/examples/mulgyeol.css"], js: ["/examples/js/mulgyeol-app.js"], bodyCls: "mg mg-appbody",
-    body: `<div class="mg-app" data-app data-view="list">
+  page({ loc, path: "/examples/mulgyeol/app.html", cls: "br-wave", title: `${t("내 노트", "My notes")} · ${t("물결 노트", "Ripple Notes")}`, css: ["/examples/mulgyeol.css"], js: ["/examples/js/mg-md.js", "/examples/js/mulgyeol-app.js"], bodyCls: "mg mg-appbody",
+    body: `<div class="mg-offline" role="status" data-offline hidden>${I("info")}${t("인터넷 연결이 끊겼어요. 적는 내용은 이 기기에 그대로 저장돼요.", "You're offline. Everything you write is still saved on this device.")}</div>
+<div class="mg-app" data-app data-view="list">
   <aside class="mg-side">
     ${mgLogo(loc)}
     <button class="ds-btn ds-btn--primary ds-btn--block" type="button" data-new>${I("plus")}${t("새 노트", "New note")}<kbd>N</kbd></button>
     <label class="ds-input-icon">${I("search")}<input class="ds-input" type="search" placeholder="${t("노트 검색", "Search notes")}" aria-label="${t("노트 검색", "Search notes")}" data-q><kbd class="mg-kbd">/</kbd></label>
-    <div class="ds-seg mg-filter" role="radiogroup" aria-label="${t("보기", "Show")}"><label><input type="radio" name="flt" value="all" checked><span>${t("모든 노트", "All notes")}</span></label><label><input type="radio" name="flt" value="pinned"><span>${t("고정됨", "Pinned")}</span></label></div>
+    <div class="ds-seg mg-filter" role="radiogroup" aria-label="${t("보기", "Show")}">
+      <label><input type="radio" name="flt" value="all" checked><span>${icx.note}<i>${t("모든 노트", "All notes")}</i></span></label>
+      <label><input type="radio" name="flt" value="pinned"><span>${icx.pin}<i>${t("고정됨", "Pinned")}</i></span></label>
+      <label><input type="radio" name="flt" value="trash"><span>${I("trash")}<i>${t("휴지통", "Trash")}</i><b data-trash-count></b></span></label>
+    </div>
+    <div class="mg-tags-wrap"><p class="mg-side-h">${t("태그", "Tags")}</p><div class="mg-tags" data-tags></div></div>
     <p class="ds-small ds-muted mg-side-note">${t("노트는 이 브라우저에만 저장돼요.", "Notes are saved in this browser only.")}</p>
   </aside>
   <section class="mg-list" aria-label="${t("노트 목록", "Notes")}">
-    <header class="mg-list-head"><b data-list-title>${t("모든 노트", "All notes")}</b><span class="ds-small ds-muted" data-count></span><button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm mg-only-phone" type="button" data-new aria-label="${t("새 노트", "New note")}">${I("plus")}</button></header>
-    <ul class="mg-notes" data-list role="listbox" aria-label="${t("노트", "Notes")}"></ul>
-    <p class="mg-list-empty ds-muted" data-list-empty hidden>${t("맞는 노트가 없어요.", "No notes match.")}</p>
+    <header class="mg-list-head"><b data-list-title>${t("모든 노트", "All notes")}</b><span class="ds-small ds-muted" data-count></span>
+      <button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-empty-trash hidden>${t("비우기", "Empty")}</button>
+    </header>
+    <p class="mg-tagbar ds-small" data-tagbar hidden><span data-tagbar-label></span><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-tag-clear>${t("태그 풀기", "Clear tag")}</button></p>
+    <ul class="mg-notes" data-list role="listbox" aria-label="${t("노트", "Notes")}">${Array.from({ length: 4 }, () => `<li class="mg-note-skel" aria-hidden="true"><span class="ds-skeleton"></span><span class="ds-skeleton"></span><span class="ds-skeleton"></span></li>`).join("")}</ul>
+    <div class="mg-list-empty" data-list-empty hidden><span class="ex-empty-ic" data-empty-ic>${I("search")}</span><p data-empty-msg></p></div>
   </section>
   <section class="mg-editor" aria-label="${t("편집기", "Editor")}">
     <header class="mg-ed-head">
       <button class="ds-btn ds-btn--ghost ds-btn--sm mg-only-phone" type="button" data-back>${icx.back}${t("목록", "Notes")}</button>
       <span class="ds-small ds-muted mg-saved" data-saved aria-live="polite"></span>
-      <span class="mg-ed-tools">
+      <div class="ds-seg mg-mode" role="radiogroup" aria-label="${t("편집 모드", "Mode")}"><label><input type="radio" name="mode" value="write" checked><span>${t("쓰기", "Write")}</span></label><label><input type="radio" name="mode" value="view"><span>${t("보기", "Preview")}</span></label></div>
+      <span class="mg-ed-tools" data-tools>
         <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" data-pin aria-pressed="false" aria-label="${t("고정", "Pin")}" data-ds-tip="${t("고정", "Pin")}">${icx.pin}</button>
-        <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" commandfor="del-dlg" command="show-modal" aria-label="${t("삭제", "Delete")}" data-ds-tip="${t("삭제", "Delete")}">${I("trash")}</button>
+        <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" commandfor="share-dlg" command="show-modal" data-share-open aria-label="${t("공유", "Share")}" data-ds-tip="${t("공유", "Share")}">${I("share")}</button>
+        <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" data-export aria-label="${t("마크다운으로 내보내기", "Export as Markdown")}" data-ds-tip="${t("내보내기", "Export")}">${I("copy")}</button>
+        <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" data-trash aria-label="${t("휴지통으로", "Move to trash")}" data-ds-tip="${t("휴지통으로", "Move to trash")}">${I("trash")}</button>
       </span>
     </header>
+    <div class="mg-trashbar" data-trashbar hidden><span>${I("trash")}<span data-trashbar-msg>${t("휴지통에 있는 노트예요. 되살려야 고칠 수 있어요.", "This note is in the trash. Restore it to edit.")}</span></span><span class="ds-row"><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-restore>${t("되살리기", "Restore")}</button><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" commandfor="del-dlg" command="show-modal" data-forever>${t("완전히 지우기", "Delete forever")}</button></span></div>
     <input class="mg-title" data-title placeholder="${t("제목", "Title")}" aria-label="${t("제목", "Title")}">
-    <textarea class="mg-body" data-body placeholder="${t("여기에 적어 보세요…", "Start writing…")}" aria-label="${t("본문", "Body")}"></textarea>
-    <footer class="mg-ed-foot ds-small ds-muted"><span data-words></span><span data-edited></span></footer>
+    <textarea class="mg-body" data-body placeholder="${t("여기에 적어 보세요… #태그, - [ ] 할 일, ## 소제목을 쓸 수 있어요.", "Start writing… Use #tags, - [ ] to-dos and ## headings.")}" aria-label="${t("본문", "Body")}"></textarea>
+    <article class="mg-doc mg-read" data-preview hidden></article>
+    <footer class="mg-ed-foot ds-small ds-muted"><span data-words></span><span data-tasks></span><span data-edited></span></footer>
     <div class="mg-ed-empty" data-ed-empty hidden>${icx.note}<p>${t("노트를 고르거나 새로 만들어 보세요.", "Pick a note or start a new one.")}</p></div>
   </section>
+  <button class="ds-btn ds-btn--primary mg-fab" type="button" data-new aria-label="${t("새 노트", "New note")}">${I("plus")}</button>
 </div>
 <dialog class="ds-dialog" id="del-dlg" closedby="any" aria-labelledby="del-dlg-t">
-  <h2 id="del-dlg-t">${t("이 노트를 지울까요?", "Delete this note?")}</h2>
+  <h2 id="del-dlg-t" data-del-title>${t("완전히 지울까요?", "Delete forever?")}</h2>
   <p data-del-name></p>
   <div class="ds-dialog-actions"><button class="ds-btn ds-btn--secondary" commandfor="del-dlg" command="close">${t("그대로 두기", "Keep it")}</button><button class="ds-btn ds-btn--danger" commandfor="del-dlg" command="close" data-del>${I("trash")}${t("지우기", "Delete")}</button></div>
+</dialog>
+<dialog class="ds-dialog mg-share-dlg" id="share-dlg" closedby="any" aria-labelledby="share-dlg-t">
+  <h2 id="share-dlg-t">${t("노트 공유", "Share note")}</h2>
+  <label class="ds-toggle-row" for="share-on"><span><b>${t("링크로 공유", "Share with a link")}</b><span class="ds-small ds-muted">${t("링크가 있으면 누구나 읽을 수 있어요. 고칠 수는 없어요.", "Anyone with the link can read it, not edit it.")}</span></span><input class="ds-switch" type="checkbox" role="switch" id="share-on" data-share-on></label>
+  <div class="mg-share-link"><input class="ds-input" readonly data-share-url aria-label="${t("공유 링크", "Share link")}"><button class="ds-btn ds-btn--secondary" type="button" data-share-copy>${I("copy")}${t("복사", "Copy")}</button></div>
+  <p class="ds-small ds-muted">${t("예시라 링크는 이 브라우저에서만 열려요.", "It's a demo, so the link only opens in this browser.")}</p>
+  <div class="ds-dialog-actions"><a class="ds-btn ds-btn--ghost" href="${mg(loc, "share.html")}" data-share-view>${t("공유 화면 보기", "View shared page")}</a><button class="ds-btn ds-btn--primary" commandfor="share-dlg" command="close">${t("완료", "Done")}</button></div>
 </dialog>` });
+};
+
+const mulgyeolShare = (loc) => {
+  const t = makeT(loc);
+  page({ loc, path: "/examples/mulgyeol/share.html", cls: "br-wave", title: `${t("공유된 노트", "Shared note")} · ${t("물결 노트", "Ripple Notes")}`, css: ["/examples/mulgyeol.css"], js: ["/examples/js/mg-md.js", "/examples/js/mulgyeol-app.js"], bodyCls: "mg",
+    body: `<header class="ex-head mg-head">${mgLogo(loc)}<span class="ds-badge ds-badge--accent mg-ro">${I("eye")}${t("읽기 전용", "Read-only")}</span><span class="mg-head-gap"></span><a class="ds-btn ds-btn--primary ds-btn--sm" href="${mg(loc, "app.html")}">${t("나도 써 보기", "Try Ripple")}</a></header>
+<main class="ex-wrap mg-share" data-share-page>
+  <div class="mg-share-skel" data-sh-loading aria-hidden="true"><span class="ds-skeleton"></span><span class="ds-skeleton"></span><span class="ds-skeleton"></span><span class="ds-skeleton"></span></div>
+  <div class="mg-share-grid" data-sh-full hidden>
+    <article class="mg-share-main">
+      <p class="mg-share-meta ds-small ds-muted" data-sh-meta></p>
+      <h1 class="mg-share-h" data-sh-title></h1>
+      <p class="mg-share-tags" data-sh-tags></p>
+      <div class="mg-doc" data-sh-body></div>
+    </article>
+    <aside class="mg-toc" data-sh-toc hidden><p class="mg-side-h">${t("이 노트의 목차", "On this page")}</p><nav data-sh-toc-list></nav></aside>
+  </div>
+  <div class="ex-empty" data-sh-error hidden>
+    <span class="ex-empty-ic">${icx.note}</span>
+    <h1 class="ex-h3">${t("이 링크로는 노트를 볼 수 없어요", "This link doesn't open a note")}</h1>
+    <p class="ds-muted" data-sh-err-msg></p>
+    <a class="ds-btn ds-btn--primary" href="${mg(loc, "app.html")}">${t("물결 노트 열기", "Open Ripple Notes")}</a>
+  </div>
+  <section class="mg-share-cta" data-sh-cta hidden><p><b>${t("물결 노트로 썼어요.", "Written in Ripple Notes.")}</b> ${t("회의록과 메모를 함께 다듬는 노트 앱이에요.", "A notes app for writing minutes and specs together.")}</p><a class="ds-btn ds-btn--secondary" href="${mg(loc, "")}">${t("더 알아보기", "Learn more")}</a></section>
+</main>` });
 };
 
 // ═════════════════════════════════════════════════════════════════════════
@@ -585,9 +873,9 @@ const hub = (loc) => {
   const t = makeT(loc);
   const path = "/examples/";
   const sites = [
-    ["br-moss", "sprout/", t("새싹 마켓", "Sprout Market"), "sprout.market", t("농산물 새벽 배송", "Farm-to-door groceries"), t("오늘 딴 채소를 내일 아침 문 앞까지. 상품 8개, 장바구니, 정기 배송까지 실제로 돌아가요.", "Picked today, at your door by morning. Eight products, a working cart and a weekly-box builder."), `<span class="hub-art-sp">${basket}</span>`, t("홈 · 상품 8 · 장바구니", "Home · 8 products · Cart")],
-    ["br-dusk", "noeul/", t("노을 스테이", "Dusk Stay"), "dusk.stay", t("숙소 예약", "Stays & bookings"), t("노을이 보이는 숙소만 모았어요. 지역 필터, 찜, 날짜와 인원에 따라 바뀌는 요금까지.", "Stays picked for their sunsets. Area filters, a wishlist, and prices that follow your dates and guests."), stayScene(`hub-dusk-${loc}`, STAYS[0].pal, 2), t("홈 · 숙소 9 · 찜", "Home · 9 stays · Saved")],
-    ["br-wave", "mulgyeol/", t("물결 노트", "Ripple Notes"), "ripple.notes", t("협업 노트 앱", "Team notes app"), t("소개 페이지와 실제로 쓸 수 있는 노트 앱. 적은 내용은 이 브라우저에 저장돼요.", "A landing page plus a notes app you can actually use. What you write stays in this browser."), `<span class="hub-art-mg"><i></i><i></i><i></i><i></i><b></b></span>`, t("소개 · 노트 앱", "Landing · Notes app")],
+    ["br-moss", "sprout/", t("새싹 마켓", "Sprout Market"), "sprout.market", t("농산물 새벽 배송", "Farm-to-door groceries"), t("오늘 딴 채소를 내일 아침 문 앞까지. 검색·정렬부터 장바구니, 쿠폰, 주문, 배송 추적까지 실제로 돌아가요.", "Picked today, at your door by morning. Search and sort, cart, coupons, checkout and live order tracking all work."), `<span class="hub-art-sp">${basket}</span>`, t("홈 · 상품 8 · 장바구니 · 주문 · 배송 추적", "Home · 8 products · Cart · Checkout · Orders")],
+    ["br-dusk", "noeul/", t("노을 스테이", "Dusk Stay"), "dusk.stay", t("숙소 예약", "Stays & bookings"), t("노을이 보이는 숙소만 모았어요. 예약 달력, 주말·연박 요금, 예약 요청과 취소까지 이어져요.", "Stays picked for their sunsets. A live availability calendar, weekend and long-stay pricing, booking requests and cancellations."), stayScene(`hub-dusk-${loc}`, STAYS[0].pal, 2), t("홈 · 숙소 9 · 예약 · 내 여행", "Home · 9 stays · Booking · Trips")],
+    ["br-wave", "mulgyeol/", t("물결 노트", "Ripple Notes"), "ripple.notes", t("협업 노트 앱", "Team notes app"), t("소개 페이지와 실제로 쓸 수 있는 노트 앱. 태그, 할 일 미리보기, 휴지통, 공유 링크까지 있어요.", "A landing page plus a notes app you can really use: tags, to-do preview, trash and share links."), `<span class="hub-art-mg"><i></i><i></i><i></i><i></i><b></b></span>`, t("소개 · 노트 앱 · 공유 화면", "Landing · Notes app · Shared page")],
   ];
   pages.push([outFile(loc, path), `${head({ loc, path, title: t("예시 사이트 · 이끼", "Examples · Ikki"), desc: t("이끼 디자인 시스템으로 만든 예시 사이트 세 곳.", "Three sites built with the Ikki design system."), css: ["/examples/examples.css"], js: ["/examples/js/ex.js"] })}
 <body class="ex hub">
@@ -607,9 +895,9 @@ ${siteFooter(loc)}
 
 for (const loc of LOCALES) {
   hub(loc);
-  sproutHome(loc); PRODUCTS.forEach((p) => sproutProduct(loc, p)); sproutCart(loc);
-  noeulHome(loc); STAYS.forEach((s, i) => noeulStay(loc, s, i)); noeulWish(loc);
-  mulgyeolHome(loc); mulgyeolApp(loc);
+  sproutHome(loc); PRODUCTS.forEach((p) => sproutProduct(loc, p)); sproutCart(loc); sproutCheckout(loc); sproutOrders(loc);
+  noeulHome(loc); STAYS.forEach((s, i) => noeulStay(loc, s, i)); noeulWish(loc); noeulBook(loc); noeulTrips(loc);
+  mulgyeolHome(loc); mulgyeolApp(loc); mulgyeolShare(loc);
 }
 for (const [f, html] of pages) { mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); }
 console.log(pages.length, "example pages");

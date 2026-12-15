@@ -83,7 +83,7 @@ for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY
       for (let i = 0; i < 100 && (await js("document.readyState").catch(() => "")) !== "complete"; i++) await sleep(50);
       if (m.mobile) await cmd("Emulation.setCPUThrottlingRate", { rate: 4 });
       await sleep(800); // reading time: lets prefetch finish, as it would for a person
-      const box = await js(`(() => { const a = document.querySelector(${JSON.stringify(sel)}); a.scrollIntoView({ block: "center", behavior: "instant" });
+      const box = await js(`(() => { const a = [...document.querySelectorAll(${JSON.stringify(sel)})].find((el) => el.getClientRects().length) /* the visible one: a link can sit in the header on desktop and the tab bar on phones */; a.scrollIntoView({ block: "center", behavior: "instant" });
         const b = a.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
         return { x, y, hit: document.elementFromPoint(x, y)?.closest("a") === a }; })()`);
       await sleep(100);
