@@ -38,10 +38,20 @@ try {
       assert.ok(response.ok(), `${url} HTTP ${response.status()}`);
       await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
       if (mode !== "design") continue;
+      // Force the offscreen examples into view. A containing section can clip
+      // oversized grid tracks without changing the document's scroll width.
+      if (path === "docs/index.html" || path === "en/docs/index.html") {
+        const demo = page.locator("#c-dialog");
+        await demo.scrollIntoViewIfNeeded();
+        await demo.waitFor({ state: "visible" });
+      }
       const errors = await page.evaluate(() => {
         const issues = [];
         const root = document.documentElement;
         if (root.scrollWidth > root.clientWidth + 1) issues.push(`page width ${root.scrollWidth}px`);
+        for (const card of document.querySelectorAll(".dc-demo")) {
+          if (card.offsetWidth > card.parentElement.clientWidth + 1) issues.push(`clipped demo #${card.id}`);
+        }
         const main = document.querySelector("main") || document.body;
         if (!main.innerText.trim() || !main.checkVisibility({checkOpacity:true, checkVisibilityCSS:true}))
           issues.push("empty or invisible content");

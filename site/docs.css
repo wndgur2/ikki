@@ -39,7 +39,7 @@ pre .c { color: var(--ds-ink-3); }
 .stat span { font-size: var(--ds-text-sm); color: var(--ds-ink-2); }
 
 /* demo card: live preview on top, code underneath */
-.dc-demos { display: grid; gap: 20px; }
+.dc-demos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .dc-demo { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-raised); overflow: clip; }
 .dc-demo-head { display: grid; gap: 4px; padding: 20px 22px 0; }
 .dc-demo-head h3 { margin: 0; }
@@ -106,5 +106,7 @@ td b { color: var(--ds-accent-ink); }
 
 /* Opening a modal changes inertness across the document. Keep offscreen examples
    out of layout between interactions and remember their measured sizes. */
-.dc-main > section + section { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
-.dc-demo { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+@media (scripting: enabled) {
+  .dc-main > section + section { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
+  .dc-demo { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+}
