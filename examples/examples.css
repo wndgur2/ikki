@@ -108,6 +108,10 @@ html.ex-js-reveal .ex-reveal { transition: opacity .5s var(--ds-ease-out) calc(v
 /* bottom tab bar: phones only */
 .ex-tabbar { display: none; }
 @media (max-width: 640px) {
+  .ex-steps { flex-wrap: wrap; font-size: var(--ds-text-xs); }
+  .ex-steps li { gap: 4px; }
+  .ds-tabs { grid-template-columns: minmax(0, 1fr); }
+  .ds-tabs > .ds-seg span { height: 100%; padding-inline: 4px; text-align: center; white-space: normal; line-height: 1.25; }
   .ex-tabbar {
     position: fixed; inset: auto 0 0; z-index: 45; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));

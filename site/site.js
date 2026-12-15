@@ -65,6 +65,8 @@
       const was = [...fields(d.body)], toasts = d.querySelector(".ds-toasts");
       life.abort(); life = new AbortController();
       const body = d.adoptNode(doc.body);
+      // Restoring a reading position requires actual heights above it, even offscreen.
+      if (spot) body.classList.add("st-restore");
       // pair fields in order; ones that scripts added (cart rows, chat messages) have no partner and are skipped
       let k = 0;
       const same = (o, el) => o.tagName === el.tagName && o.type === el.type && o.name === el.name && o.id === el.id;

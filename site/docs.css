@@ -39,7 +39,7 @@ pre .c { color: var(--ds-ink-3); }
 .stat span { font-size: var(--ds-text-sm); color: var(--ds-ink-2); }
 
 /* demo card: live preview on top, code underneath */
-.dc-demos { display: grid; gap: 20px; }
+.dc-demos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .dc-demo { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-raised); overflow: clip; }
 .dc-demo-head { display: grid; gap: 4px; padding: 20px 22px 0; }
 .dc-demo-head h3 { margin: 0; }
@@ -104,5 +104,11 @@ td b { color: var(--ds-accent-ink); }
 .dc-brand b i { width: 14px; height: 14px; border-radius: 50%; background: var(--ds-accent); }
 .alerts .ds-alert { margin: 0; }
 
-/* Only the section on screen is laid out; the others wait until they scroll near (see site.css). */
-.st-cv .dc-main > section + section { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
+/* Opening a modal changes inertness across the document. Keep offscreen examples
+   out of layout between interactions and remember their measured sizes. */
+@media (scripting: enabled) {
+  .dc-main > section + section { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
+  .dc-demo { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+  /* Estimated heights above an anchor would move it after the jump. */
+  :is(body:has(:target), .st-restore) .dc-main :is(section, .dc-demo) { content-visibility: visible; }
+}

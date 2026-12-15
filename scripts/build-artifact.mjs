@@ -96,7 +96,7 @@ const tokens = {
   spacing: { tokens: spacing },
   radius: { tokens: radius },
   shadow: { tokens: shadow },
-  meta: { source: "local", repo: "~/Projects/design-system", paths: { tokens: ["src/tokens.css"], components: ["src/components.css", "src/ds.js"] }, synced: perf.date },
+  meta: { source: "local", repo: "https://github.com/wndgur2/ikki", paths: { tokens: ["src/tokens.css"], components: ["src/components.css", "src/ds.js"] }, synced: perf.date },
 };
 put("tokens.json", JSON.stringify(tokens, null, 2) + "\n");
 
@@ -106,34 +106,38 @@ const kb = (n) => (n / 1024).toFixed(1);
 const minFps = Math.min(...Object.entries(perf.fps).filter(([k]) => !k.startsWith("__")).map(([, v]) => v.fps));
 put("README.md", `# ${NAME}
 
-이끼(Ikki)는 깔끔하고 빠른 웹 인터페이스를 위한 디자인 시스템입니다. 따뜻한 종이색 바탕, 형광기 없는 이끼색 강조 하나, 연속 곡선으로 둥근 모서리, 짧고 부드러운 모션이 특징입니다. 데스크톱과 휴대폰 모두에서 같은 코드로 동작합니다.
+이끼는 AI 코딩 에이전트와 개발자·디자이너가 함께 쓰는 공개 웹 디자인 시스템입니다. 제품의 핵심 행동을 먼저 정하고 필요한 부품을 조합합니다. 따뜻한 종이색과 이끼색은 기본 테마입니다. 제품마다 배치와 밀도, 글자 위계, 색과 말투를 달리해도 정교한 마감과 일관된 조작감은 유지합니다.
 
-이 시스템이 지키는 약속은 네 가지이고, 모두 측정해서 확인했습니다(${perf.date}).
+[제품 의도](../../docs/intent/product.md) · [AI 활용 가이드](../../docs/ai.md) · [코어 품질 기준](../../docs/intent/design-system.md)
 
-| 약속 | 기준 | 측정 |
+## 성능과 접근성
+
+성능 기준을 먼저 지키고 그 안에서 디자인을 다듬습니다. 효과가 무거우면 같은 인상을 더 가볍게 구현한 뒤 다시 측정합니다.
+
+| 항목 | 목표 | ${perf.date} 측정 |
 |---|---|---|
-| 누구나 읽을 수 있다 | 글자 4.5:1, 선·아이콘 3:1 (WCAG AA) | 색 조합 ${perf.contrast.length}개 모두 통과(라이트·다크) |
-| 애니메이션이 끊기지 않는다 | 보통 성능 폰에서 60fps | 가장 무거운 시나리오 ${minFps}fps, 끊긴 프레임 0 |
-| 가볍다 | CSS 전체 gzip 15KB 이하 | ${kb(perf.size["dist/ds.min.css"].gzip)}KB (JS ${kb(perf.size["dist/ds.js"].gzip)}KB, 웹폰트 0KB) |
-| JS 없이도 동작한다 | 기본 컴포넌트 전부 | JS를 끄고 ${Object.values(perf.noJs).filter(Boolean).length}/${Object.keys(perf.noJs).length} 동작 |
+| 기본 테마 대비 | 본문 4.5:1, 조작 경계·아이콘 3:1 | 라이트·다크 색 조합 ${perf.contrast.filter((c) => c.pass).length}/${perf.contrast.length} 통과 |
+| 모션 | 보통 성능의 폰에서 60fps | 시나리오별 중앙값 중 최저 ${minFps}fps |
+| 코어 용량 | CSS gzip 15KB 이하 | CSS ${kb(perf.size["dist/ds.min.css"].gzip)}KB, 선택 JS ${kb(perf.size["dist/ds.js"].gzip)}KB (gzip) |
+| JS 없이 사용 | 기본 동작 유지 | 검사 항목 ${Object.values(perf.noJs).filter(Boolean).length}/${Object.keys(perf.noJs).length} 통과 |
 
-측정 환경: Chrome 헤드리스, 390×844 휴대폰 에뮬레이션, CPU ${perf.cpuSlowdown}배 감속(Lighthouse "mid-tier mobile"), 시나리오마다 ${perf.runs}회 중앙값. 실제 기기 측정은 아닙니다.
+[측정 기록](../../docs/perf.md)은 Chrome 헤드리스에서 390×844 화면과 CPU ${perf.cpuSlowdown}배 감속으로 휴대폰을 모의한 결과입니다. 시나리오마다 ${perf.runs}회 실행한 중앙값을 사용합니다. 실제 제품에서 바뀐 색 조합과 화면 성능은 별도로 확인합니다.
 
 ## 쓰는 법
 
 \`\`\`html
-<link rel="stylesheet" href="ds.min.css">
-<script src="ds.js" defer></script>  <!-- 선택: 대화상자 폴백, 토스트, 테마 저장 -->
+<link rel="stylesheet" href="components/bundle.css">
+<script src="components/bundle.js" defer></script>  <!-- 대화상자 폴백, 토스트, 알림 추가·닫기, 테마 저장에 사용 -->
 \`\`\`
 
 - 파일은 \`components/bundle.css\`(= \`ds.min.css\`)와 \`components/bundle.js\`(= \`ds.js\`, \`window.ds\`)입니다.
 - 모든 스타일은 \`@layer ds.*\` 안에 있습니다. 프로젝트 CSS는 \`!important\` 없이 덮어쓸 수 있습니다.
 - 토큰은 \`--ds-*\` CSS 변수입니다. 라이트·다크 값은 \`light-dark()\`로 한 줄에 정의되어 있고, 기기 설정을 따릅니다. \`<html data-theme="light|dark">\`로 고정할 수 있습니다.
 - 클래스는 모두 \`ds-\`로 시작합니다. 변형은 \`ds-btn--primary\`처럼 \`--\`를 붙입니다.
-- JS API: \`ds.toast("저장했어요", { tone: "success" })\`, \`ds.dismiss(element)\`, \`ds.setTheme("dark" | "light" | null)\`.
-- 아이콘: \`icons/*.svg\` 24개(아래 "아이콘").
+- JS API는 \`ds.toast(message, options)\`, \`ds.insert(element, parent, before)\`, \`ds.dismiss(element)\`, \`ds.setTheme(theme)\`입니다. [타입 정의](components/index.d.ts)에서 인수를 확인할 수 있습니다.
+- [저장소의 아이콘](../../icons/)은 SVG 파일 ${Object.keys(icons).length}개입니다.
 
-## 말투
+## 기본 UI 말투
 
 - 해요체로 짧게 씁니다. 한 문장에 한 가지만 말합니다. 예: "설정을 저장했어요", "카드 정보를 확인해 주세요".
 - 버튼은 동사로 끝냅니다: "저장", "삭제", "초대하기". "확인"보다 무엇이 일어나는지를 씁니다.
@@ -142,13 +146,13 @@ put("README.md", `# ${NAME}
 
 ## 색
 
-- 톤은 따뜻하고 차분합니다. 바탕은 노란 기운이 도는 종이색(\`#FCFAF6\`), 글자는 갈색 기운이 도는 먹색(\`#1F1C17\`), 강조는 채도를 낮춘 이끼색(\`#386F3B\`, 다크 \`#9CC68F\`)입니다. 형광 녹색, 순백, 순흑은 쓰지 않습니다.
-- **녹색(\`ds-accent\`)은 행동과 상태에만 씁니다.** 주 버튼, 켜진 스위치, 체크, 진행바, 포커스 링입니다. 장식이나 큰 배경에는 쓰지 않습니다. 한 화면에 주 버튼은 하나만 둡니다.
+- 톤은 따뜻하고 차분합니다. 바탕은 노란 기운이 도는 종이색(\`#FCFAF6\`), 글자는 갈색 기운이 도는 먹색(\`#1F1C17\`), 강조는 채도를 낮춘 이끼색(\`#386F3B\`, 다크 \`#9CC68F\`)입니다. 페이지 바탕과 본문에는 순백과 순흑을 피합니다. 밝은 테마의 카드·입력창은 흰색 raised 면을 씁니다.
+- **조작 화면의 강조색(\`ds-accent\`)은 행동과 상태에만 씁니다.** 주 버튼, 켜진 스위치, 체크, 진행바, 포커스 링입니다. 장식이나 큰 배경에는 쓰지 않습니다. 한 화면에 주 버튼은 하나만 둡니다.
 - 글자는 \`ds-ink\`(본문) → \`ds-ink-2\`(보조) → \`ds-ink-3\`(placeholder, 아이콘) 순으로 약해집니다. \`ds-ink-3\`은 본문 크기 글자에 쓰지 않습니다.
-- 녹색 면 위 글자는 \`ds-on-accent\`입니다. 흰색을 직접 쓰지 않습니다(다크에서는 진한 녹색 글자가 됩니다).
+- 강조색 면 위 글자는 \`ds-on-accent\`입니다. 흰색을 직접 쓰지 않습니다(다크에서는 진한 녹색 글자가 됩니다).
 - 상태 색은 \`*-soft\` 바탕과 \`*-ink\` 글자를 짝으로 씁니다: 성공 accent, 주의 warn, 오류 danger, 안내 info.
 - 토스트와 툴팁은 반전 면(\`ds-inverse\` / \`ds-on-inverse\`)을 씁니다.
-- 대비는 \`npm run measure\`가 tokens.css에서 직접 계산합니다. 컴포넌트가 실제로 그리는 조합 ${perf.contrast.length}개(글자 4.5:1, 입력창 테두리·아이콘·포커스 링 3:1)가 라이트·다크 모두 통과합니다. 가장 낮은 값: 글자 ${Math.min(...perf.contrast.filter((c) => c.min === 4.5).flatMap((c) => [c.light, c.dark]))}:1, 선 ${Math.min(...perf.contrast.filter((c) => c.min === 3).flatMap((c) => [c.light, c.dark]))}:1.
+- 기본 토큰의 대비 검사는 제품별 덮어쓰기까지 포함하지 않습니다. 테마를 바꾸면 글자와 바탕, 컨트롤 경계와 포커스를 두 모드에서 다시 확인합니다.
 
 ## 모양
 
@@ -181,12 +185,13 @@ put("README.md", `# ${NAME}
 | \`--ds-dur-3\` | ${dur(3)} | 스위치 이동, 대화상자, 아코디언 |
 | \`--ds-dur-4\` | ${dur(4)} | 들어오는 내용: 탭 패널, 새 알림, 밀려나는 목록 |
 | \`--ds-ease\` | \`${decl.ease}\` | 기본 감속 곡선 |
-| \`--ds-ease-spring\` | \`${decl["ease-spring"]}\` | 살짝 튀는 곡선. 스위치, 체크, 누름 복귀 |
+| \`--ds-ease-spring\` | \`${decl["ease-spring"]}\` | 살짝 튀는 곡선. 체크, 누름 복귀 |
+| \`--ds-ease-glide\` | \`${decl["ease-glide"]}\` | 스위치 손잡이, 세그먼트와 탭의 선택 표시 |
 | \`--ds-ease-out\` | \`${decl["ease-out"]}\` | 길고 부드럽게 멈추는 곡선. 새로 들어오는 내용 |
 
-- **애니메이션은 \`transform\`과 \`opacity\`만 움직입니다.** 그래야 브라우저가 레이아웃과 페인트 없이 GPU에서 처리합니다. 배경색이나 그림자가 바뀌어야 하면, 그 상태를 미리 그린 가상 요소를 두고 투명도만 바꿉니다(버튼 hover, 스위치 트랙, 카드 그림자).
+- 애니메이션에는 \`transform\`과 \`opacity\`를 씁니다. 배경색이나 그림자는 미리 그려 둔 가상 요소의 투명도를 바꿉니다. 입력창 포커스는 예외로 외곽선의 색·간격과 테두리 색을 바꿉니다.
 - 높이(\`height\`)나 너비, \`box-shadow\`, \`filter\`는 애니메이션하지 않습니다.
-- **탭 전환**: 선택 표시 하나가 \`translateX\`로 다음 항목까지 spring 곡선을 따라 미끄러지고, 새 패널은 아래에서 6px 올라오며 나타납니다.
+- **탭 전환**: 선택 표시 하나가 \`translateX\`로 다음 항목까지 glide 곡선을 따라 미끄러지고, 새 패널은 아래에서 10px 올라오며 나타납니다.
 - **토스트**: 새 토스트는 오른쪽(휴대폰은 아래)에서 들어오고, 떠 있던 토스트는 FLIP 방식으로 위로 밀려 올라갑니다. 최대 4개이고 넘치면 가장 오래된 것이 먼저 나갑니다.
 - **알림 추가**: 아래 알림들이 먼저 밀려 내려가 자리를 만들고, 새 알림은 그 밑에서 살짝 작은 크기로부터 나타납니다.
 - **알림 닫기**: 닫힌 알림이 흐려진 뒤 빠지고, 아래 알림이 같은 방식으로 빈자리까지 미끄러집니다.
@@ -195,26 +200,26 @@ put("README.md", `# ${NAME}
 
 ## 성능 규칙
 
-- 새 컴포넌트를 더할 때 위 세 약속을 다시 측정합니다: \`npm run build && npm run measure\`.
+- 새 컴포넌트를 더할 때 [측정 절차](../../README.md#빌드와-측정)에 따라 위 네 항목을 다시 확인합니다.
 - CSS-in-JS, 런타임 WASM, 웹폰트는 쓰지 않습니다. Rust는 빌드 도구(Lightning CSS)로만 씁니다.
 - 기본 동작은 HTML과 CSS로 만듭니다: 탭은 라디오와 \`:has()\`, 아코디언은 \`<details>\`, 대화상자는 \`<dialog>\`와 \`command\` 속성입니다. JS는 토스트와 알림 닫기처럼 꼭 필요한 곳에만 씁니다.
 
 ## 접근성
 
-- 키보드 포커스는 항상 보입니다(\`ds-focus\` 2px 링, 모든 바탕에서 3:1 이상).
+- 키보드 포커스가 모든 바탕에서 구별되는지 확인합니다. 기본 링은 \`ds-focus\` 2px이며 입력창은 별도 포커스 스타일을 씁니다.
 - 위험한 알림(\`--danger\`)은 \`role="alert"\`, 나머지는 \`role="status"\`. 닫기 버튼은 \`aria-label="닫기"\`이고 누르는 영역은 44px입니다.
 - 스위치는 \`<input type="checkbox" role="switch">\`, 탭은 \`role="radiogroup"\`이라 화살표 키로 움직입니다.
 - 툴팁(\`data-ds-tip\`)은 화면 낭독기가 읽지 않습니다. 같은 문구를 \`aria-label\`에도 넣습니다.
 
 ## 아직 정하지 않은 것
 
-- 시스템 이름과 클래스 접두사(지금은 \`ds-\`)
+- 최종 클래스 접두사(지금은 \`ds-\`)
 - 이끼색의 밝기(지금은 \`#386F3B\`)
 - 로고: 아직 없습니다. 아이콘 \`leaf\`를 임시 표시로 씁니다.
 
 ## 출처
 
-이 시스템은 \`~/Projects/design-system\`의 코드(\`src/tokens.css\`, \`src/components.css\`, \`src/ds.js\`)에서 만들었습니다. \`scripts/build-artifact.mjs\`가 토큰을 코드에서 직접 읽어 옵니다. 미리보기 카드는 실제 \`ds.min.css\`와 \`ds.js\`로 그립니다.
+[이끼 저장소](https://github.com/wndgur2/ikki)의 코드(\`src/tokens.css\`, \`src/components.css\`, \`src/ds.js\`)에서 만들었습니다. \`scripts/build-artifact.mjs\`가 토큰을 코드에서 직접 읽어 옵니다. 미리보기 카드는 실제 \`ds.min.css\`와 \`ds.js\`로 그립니다.
 `);
 
 // ── bundle ───────────────────────────────────────────────
@@ -301,7 +306,7 @@ ${Object.keys(icons).map((n) => `  <div style="display:grid;justify-items:center
 - \`<button class="ds-btn ds-btn--primary">\`. 링크로 이동하면 \`<a class="ds-btn">\`을 씁니다.
 - 변형: \`--primary\`(화면당 하나, 그 화면의 목적), \`--soft\`(긍정적인 보조 행동), \`--secondary\`(취소, 되돌리기), 기본(회색), \`--ghost\`(덜 중요한 행동), \`--danger\`(삭제처럼 되돌릴 수 없는 일).
 - 크기: \`--sm\`(36px, 촘촘한 데스크톱 화면만), 기본(44px), \`--lg\`(52px). \`--icon\`은 정사각형이고 \`aria-label\`이 필요합니다. \`--block\`은 폭을 꽉 채웁니다.
-- 처리 중에는 \`aria-busy="true"\`를 넣습니다. 글자 대신 스피너가 돌고 클릭을 막습니다.
+- 처리 중에는 \`aria-busy="true"\`로 스피너를 표시합니다. 키보드로도 중복 실행되지 않게 실제 버튼을 비활성화하거나 제출 동작을 제어합니다.
 - 문구는 동사로 끝냅니다: "저장", "삭제", "초대하기".
 - hover 색은 배경을 다시 칠하지 않고 \`::before\` 레이어의 투명도만 바꿉니다.
 ` },
@@ -333,7 +338,7 @@ ${Object.keys(icons).map((n) => `  <div style="display:grid;justify-items:center
 - 레이블은 항상 보이게 둡니다. placeholder는 예시일 뿐 레이블을 대신하지 않습니다.
 - 글자 크기는 16px 아래로 내리지 않습니다. iOS가 입력할 때 화면을 확대하기 때문입니다.
 - 오류는 HTML 검증(\`required\`, \`type="email"\`, \`pattern\`)과 \`:user-invalid\`로 표시합니다. 사용자가 입력을 마친 뒤에만 빨갛게 바뀌고, \`.ds-hint\`도 \`ds-danger-ink\`로 바뀝니다. JS가 필요 없습니다.
-- 포커스되면 테두리가 \`ds-accent\`로 바뀌고, 옅은 녹색 링이 6px 바깥에서 테두리로 좁혀 들어옵니다(\`outline\`만 바뀌어 레이아웃은 그대로).
+- 포커스되면 테두리가 \`ds-accent\`로 바뀌고, 옅은 강조색 링이 6px 바깥에서 테두리로 좁혀 들어옵니다. 외곽선의 색과 간격, 테두리 색을 바꿉니다.
 - 앞에 아이콘이 필요하면 \`<span class="ds-input-icon"><svg class="ds-icon">…</svg><input class="ds-input"></span>\`로 감쌉니다. 아이콘 색은 \`ds-ink-3\`입니다.
 ` },
   { name: "Checkbox", group: "Forms", height: 190,
@@ -353,7 +358,7 @@ ${Object.keys(icons).map((n) => `  <div style="display:grid;justify-items:center
 - \`<label class="ds-check"><input type="checkbox">문구</label>\`. 라디오는 \`type="radio"\`이고 같은 \`name\`으로 묶습니다.
 - 레이블 전체를 눌러도 선택됩니다.
 - 체크 표시와 라디오 점은 \`transform: scale\`로 spring 곡선을 따라 나타납니다.
-- 즉시 켜고 끄는 설정에는 Switch를 씁니다. 체크박스는 "저장"을 눌러야 반영되는 폼에 씁니다.
+- 즉시 켜고 끄는 설정에는 Switch를 씁니다. 여러 조건을 고르는 필터나 제출할 폼의 동의 항목에는 체크박스를 씁니다.
 ` },
   { name: "Switch", group: "Forms", height: 130,
     body: `<div class="pv col" style="gap:0;max-width:420px">
@@ -365,7 +370,7 @@ ${Object.keys(icons).map((n) => `  <div style="display:grid;justify-items:center
 누르는 즉시 켜지고 꺼지는 설정입니다.
 
 - \`<input class="ds-switch" type="checkbox" role="switch">\`. 한 줄 설정은 \`<label class="ds-toggle-row">\`로 감싸 문구 전체를 누를 수 있게 합니다.
-- 손잡이는 \`translateX\`로 spring 곡선을 따라 움직이고, 녹색 트랙은 미리 그린 레이어의 투명도로 나타납니다.
+- 손잡이는 \`translateX\`로 glide 곡선을 따라 움직이고, 강조색 트랙은 미리 그린 레이어의 투명도로 나타납니다.
 - 꺼진 트랙은 \`ds-border-strong\`, 켜진 트랙은 \`ds-accent\`입니다.
 - "저장"을 눌러야 반영되는 값에는 Checkbox를 씁니다.
 ` },
@@ -383,7 +388,7 @@ ${Object.keys(icons).map((n) => `  <div style="display:grid;justify-items:center
 2–5개 중 하나를 고르는 짧은 선택지입니다. 보기 방식, 기간, 테마처럼 화면 내용을 바로 바꿀 때 씁니다.
 
 - \`.ds-seg\` 안에 \`<label><input type="radio" name="…"><span>문구</span></label>\`를 둡니다. \`role="radiogroup"\`과 \`aria-label\`을 붙입니다.
-- 항목 폭은 모두 같습니다. 선택 표시(\`ds-raised\` 면 + \`ds-shadow-sm\`)는 하나뿐이고, 고른 항목까지 \`translateX\`로 spring 곡선을 따라 미끄러집니다.
+- 항목 폭은 모두 같습니다. 선택 표시(\`ds-raised\` 면 + \`ds-shadow-sm\`)는 하나뿐이고, 고른 항목까지 \`translateX\`로 glide 곡선을 따라 미끄러집니다.
 - 라디오 기반이라 화살표 키로 움직이고 JS가 필요 없습니다.
 - 넘치면 가로로 스크롤됩니다. 항목이 5개를 넘으면 Select를 씁니다.
 ` },
@@ -407,7 +412,7 @@ ${Object.keys(icons).map((n) => `  <div style="display:grid;justify-items:center
 같은 자리에서 내용을 바꿔 보여 주는 탭입니다.
 
 - \`.ds-tabs\` 안에 SegmentedControl(\`.ds-seg\`)과 \`.ds-panels\`를 둡니다. n번째 라디오가 n번째 패널을 보여 줍니다(최대 5개).
-- 탭을 바꾸면 선택 표시가 새 탭까지 미끄러져 갑니다(\`translateX\`, spring 320ms). 이전 패널은 제자리에서 120ms 만에 사라지고, 새 패널은 그 뒤에 10px 아래에서 440ms 동안 천천히 올라옵니다. 키보드 포커스도 같은 표시 위에 링으로 보입니다.
+- 탭을 바꾸면 선택 표시가 새 탭까지 미끄러져 갑니다(\`translateX\`, glide 320ms). 이전 패널은 제자리에서 120ms 만에 사라지고, 새 패널은 그 뒤에 10px 아래에서 440ms 동안 천천히 올라옵니다. 키보드 포커스도 같은 표시 위에 링으로 보입니다.
 - 패널은 한 칸에 겹쳐 있어서 탭을 바꿔도 높이가 변하지 않습니다(가장 긴 패널이 높이를 정함). 길이 차이가 큰 내용은 탭 대신 페이지를 나누세요.
 - JS 없이 \`:has()\`로 동작합니다. 화살표 키로 탭 사이를 움직입니다.
 - 탭 사이를 오가도 입력한 값이 사라지지 않습니다(숨길 뿐 지우지 않음).
@@ -601,7 +606,7 @@ ${Object.keys(icons).map((n) => `  <div style="display:grid;justify-items:center
 
 방금 한 일의 결과를 잠깐 알려 주는 알림입니다. 3.2초 뒤에 사라지고, 누르면 바로 닫힙니다.
 
-- JS가 필요한 유일한 컴포넌트입니다: \`ds.toast("저장했어요", { tone: "success" })\`, 또는 버튼에 \`data-ds-toast="문구" data-ds-tone="success"\`.
+- 토스트에는 선택 스크립트가 필요합니다. 저장 성공을 확인한 뒤 \`ds.toast("저장했어요", { tone: "success" })\`를 호출합니다. 버튼을 누르는 즉시 안내하려면 \`data-ds-toast="문구"\`를 지정합니다.
 - 데스크톱은 오른쪽 아래, 휴대폰은 아래쪽 전체 폭에 쌓입니다. 열린 대화상자 위에도 보입니다(popover 최상위 레이어).
 - 새 토스트는 오른쪽(휴대폰은 아래)에서 미끄러져 들어오고, 이미 떠 있던 토스트는 FLIP 방식(\`transform\`만 사용)으로 위로 밀려 올라갑니다. 최대 4개이고, 넘치면 가장 오래된 것이 먼저 나갑니다.
 - 반전 면(\`ds-inverse\`)에 상태 아이콘이 붙습니다: 성공 check-circle, 오류 x-circle, 기본 info.

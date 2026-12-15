@@ -559,7 +559,7 @@ ${noTabs(loc, "home")}` });
 const noeulStay = (loc, s, idx) => {
   const t = makeT(loc);
   const path = `/examples/noeul/s/${s.id}.html`;
-  page({ loc, path, cls: "br-dusk", title: `${L(loc, s.name)} · ${t("노을 스테이", "Dusk Stay")}`, desc: L(loc, s.desc), css: ["/examples/noeul.css"], js: ["/examples/js/noeul.js"], bodyCls: "no",
+  page({ loc, path, cls: "br-dusk", title: `${L(loc, s.name)} · ${t("노을 스테이", "Dusk Stay")}`, desc: L(loc, s.desc), css: ["/dist/ds-date-range.min.css", "/examples/noeul.css"], js: ["/examples/js/noeul.js"], bodyCls: "no",
     body: `${noHead(loc)}
 <main class="ex-wrap no-pd" data-stay-page="${s.id}" data-price="${s.price}" data-max="${s.guests}">
   <nav class="ex-crumbs" aria-label="${t("위치", "Breadcrumb")}"><a href="${no(loc, "")}">${t("홈", "Home")}</a>${I("chevron-right")}<a href="${no(loc, "#stays")}">${L(loc, CATS.find((c) => c[0] === s.cat)[1])}</a>${I("chevron-right")}<span>${L(loc, s.name)}</span></nav>
@@ -578,7 +578,7 @@ const noeulStay = (loc, s, idx) => {
       </ul>
       <p class="no-desc">${L(loc, s.desc)}</p>
       <section class="no-cal-sec" id="dates" aria-labelledby="dates-h">
-        <div class="no-cal-head"><div><h2 class="ex-h3" id="dates-h">${I("calendar")}${t("언제 머무실까요?", "When are you staying?")}</h2><p class="ds-muted" data-cal-sum>${t("체크인 날짜를 골라 주세요.", "Pick your check-in date.")}</p></div>
+        <div class="no-cal-head"><div><h2 class="ex-h3" id="dates-h">${I("calendar")}${t("언제 머무실까요?", "When are you staying?")}</h2><p class="ds-muted" data-cal-sum aria-live="polite">${t("체크인 날짜를 골라 주세요.", "Pick your check-in date.")}</p></div>
           <div class="no-cal-nav"><button class="ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm" type="button" data-cal-prev aria-label="${t("이전 달", "Previous month")}">${I("chevron-right", 'style="transform:scaleX(-1)"')}</button><button class="ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm" type="button" data-cal-next aria-label="${t("다음 달", "Next month")}">${I("chevron-right")}</button></div></div>
         <div class="no-cal" data-cal><noscript><p class="ds-muted">${t("달력을 쓰려면 자바스크립트를 켜 주세요.", "Turn on JavaScript to use the calendar.")}</p></noscript></div>
         <p class="no-cal-err" role="alert" data-cal-err hidden></p>
@@ -591,11 +591,11 @@ const noeulStay = (loc, s, idx) => {
     </div>
     <aside class="no-book ds-card" aria-label="${t("예약", "Booking")}" data-book>
       <p class="no-book-price"><b>${won(s.price)}</b> ${t("/ 박", "/ night")}</p>
-      <div class="no-dates"><a class="no-date" href="#dates"><span>${t("체크인", "Check-in")}</span><b data-in-label>${t("날짜 고르기", "Add date")}</b></a><a class="no-date" href="#dates"><span>${t("체크아웃", "Check-out")}</span><b data-out-label>${t("날짜 고르기", "Add date")}</b></a></div>
+      <div class="ds-date-fields"><button type="button" class="no-date" aria-controls="dates"><span>${t("체크인", "Check-in")}</span><b data-in-label>${t("날짜 고르기", "Add date")}</b></button><button type="button" class="no-date" aria-controls="dates"><span>${t("체크아웃", "Check-out")}</span><b data-out-label>${t("날짜 고르기", "Add date")}</b></button></div>
       <div class="ds-field"><span class="ds-label">${t("인원", "Guests")}</span><div class="no-guests">${stepper(t, `g-${s.id}`, Math.min(2, s.guests), 1, s.guests, t("인원", "Guests"))}<span class="ds-hint">${t(`최대 ${s.guests}명`, `Up to ${s.guests}`)}</span></div></div>
       <dl class="no-break" data-break></dl>
       <a class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" href="${no(loc, "book.html")}#stay=${s.id}" data-book-go>${t("예약 요청하기", "Request to book")}</a>
-      <p class="ds-small ds-muted no-book-note" data-book-note>${t("아직 요금이 나가지 않아요", "You won't be charged yet")}</p>
+      <p class="ds-small ds-muted no-book-note" data-book-note>${t("예시라 실제 예약이나 결제는 없어요", "Demo only. No booking or payment.")}</p>
     </aside>
   </div>
   <section class="ex-sec"><h2 class="ex-h3">${t("비슷한 숙소", "More like this")}</h2><div class="no-grid no-grid--3">${STAYS.filter((x) => x.id !== s.id).slice(idx % 3, (idx % 3) + 3).map((x, i) => stayCard(loc, x, i)).join("")}</div></section>

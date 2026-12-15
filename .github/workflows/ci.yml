@@ -1,69 +1,77 @@
 name: CI
 
 on:
+  pull_request:
+    branches: [main]
+  merge_group:
   push:
     branches: [main]
-  pull_request:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
+  quality:
+    name: ${{ matrix.check }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [structure, code, design, frames, routing]
+    env:
+      CHROME: /usr/bin/google-chrome
+      DS_URL: http://127.0.0.1:4173/
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      # dist/ is committed and served as-is by Vercel, so it must match the source.
-      - name: dist is up to date
+      - if: matrix.check != 'structure'
+        run: npm ci
+      - name: Provide Korean glyphs for layout checks
+        if: matrix.check == 'design'
         run: |
-          if ! git diff --quiet -- dist icons src/icon-masks.css; then
-            git --no-pager diff --stat -- dist icons src/icon-masks.css
-            echo "::error::Run 'npm run build' and commit dist/."
-            exit 1
+          if [ -z "$(fc-list :lang=ko)" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends fonts-noto-cjk
           fi
 
-      # Home, docs, examples and layout drafts are generated HTML; they must match their generators.
-      - name: Pages are up to date
+      - name: Verify generated files
+        if: matrix.check == 'code'
         run: |
+          npm run build
           npm run pages
-          if [ -n "$(git status --porcelain -- index.html en docs/index.html examples layouts)" ]; then
-            git status --short -- index.html en docs/index.html examples layouts
-            echo "::error::Run 'npm run pages' and commit the generated HTML."
+          node scripts/build-artifact.mjs
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            echo "::error::Commit the regenerated library, pages and artifact."
             exit 1
           fi
 
       - name: Serve site
+        if: matrix.check != 'structure'
         run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 >/dev/null 2>&1 &
-          for i in $(seq 1 20); do curl -sf http://127.0.0.1:4173/ >/dev/null && break; sleep 0.5; done
+          python3 scripts/serve.py >/dev/null 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS "$DS_URL" -o /dev/null
 
-      # Size budget, WCAG contrast and no-JS behaviour gate the build; fps is reported only.
-      - name: Measure
-        env:
-          CHROME: /usr/bin/google-chrome
-          DS_URL: http://127.0.0.1:4173/
-        run: npm run measure
+      - run: npm run check:${{ matrix.check }}
 
-      # A click must show the next page within 100ms (desktop, median). Shared runners are ~2x slower than a laptop,
-      # so CI allows 150ms to stay stable; phone numbers are printed, not gated.
-      - name: Page changes
-        env:
-          CHROME: /usr/bin/google-chrome
-          DS_URL: http://127.0.0.1:4173/
-          RUNS: "3"
-          NAV_LIMIT: "150"
-        run: npm run measure:nav
-
-      - name: Report
-        if: always()
-        run: cat docs/perf.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Frame report
+        if: always() && matrix.check == 'frames' && hashFiles('docs/perf.md') != ''
+        run: |
+          if ! git diff --quiet -- docs/perf.md; then cat docs/perf.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: failure() && matrix.check == 'design'
+        with:
+          name: ui-failures
+          path: ui-failures/
+          if-no-files-found: ignore
+          retention-days: 7

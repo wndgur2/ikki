@@ -12,7 +12,7 @@
 // ONLY=desktop|phone and ROUTE='["label","start","selector"]' narrow a run.
 // Each run uses a fresh browser context (empty cache), loads the start page, waits 800ms, then clicks.
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -20,7 +20,7 @@ const BASE = process.env.DS_URL || "http://localhost:4173/";
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const RUNS = +(process.env.RUNS || 5);
 const LIMIT = +(process.env.NAV_LIMIT || 100); // ms, gates the desktop routes; phone (CPU 4× slower) is reported
-const PORT = 9300 + Math.floor(Math.random() * 500);
+if (!Number.isInteger(RUNS) || RUNS < 1 || !Number.isFinite(LIMIT) || LIMIT <= 0) throw new Error("Invalid measurement settings");
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -48,11 +48,24 @@ const STAMP = `(() => { const now = () => performance.timeOrigin + performance.n
 
 // ── minimal CDP client ───────────────────────────────────
 const profile = mkdtempSync(join(tmpdir(), "ds-nav-"));
-const chrome = spawn(CHROME, [`--user-data-dir=${profile}`, `--remote-debugging-port=${PORT}`, "--headless", "--no-first-run", "--no-default-browser-check", "--window-size=1440,900", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: "ignore" });
-let ver;
-for (let i = 0; i < 100 && !ver; i++) { try { ver = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); } catch { await sleep(100); } }
-const ws = new WebSocket(ver.webSocketDebuggerUrl);
-await new Promise((r) => ws.addEventListener("open", r));
+const chrome = spawn(CHROME, [`--user-data-dir=${profile}`, "--remote-debugging-port=0", "--headless", "--no-first-run", "--no-default-browser-check", "--window-size=1440,900", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+let diagnostics = "";
+chrome.stderr.on("data", chunk => { diagnostics = (diagnostics + chunk).slice(-2000); });
+process.on("exit", () => { if (!chrome.killed) chrome.kill(); });
+let endpoint;
+for (let i = 0; i < 300 && chrome.exitCode === null; i++) {
+  try {
+    const [port, path] = readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n");
+    if (port && path) { endpoint = `ws://127.0.0.1:${port}${path}`; break; }
+  } catch (err) { if (err.code !== "ENOENT") throw err; }
+  await sleep(100);
+}
+if (!endpoint) throw new Error(`Chrome failed to start: ${diagnostics}`);
+const ws = new WebSocket(endpoint);
+await new Promise((resolve, reject) => {
+  ws.addEventListener("open", resolve, { once: true });
+  ws.addEventListener("error", reject, { once: true });
+});
 let seq = 0;
 const pending = new Map();
 ws.addEventListener("message", (m) => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } });
@@ -109,8 +122,8 @@ for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY
       await send("Target.disposeBrowserContext", { browserContextId });
     }
     const k = `${dev} · ${label}`;
-    out[k] = { median: Math.round(median(runs)), max: Math.round(Math.max(...runs)) };
-    console.log(dev.padEnd(8), label.padEnd(16), `median ${out[k].median}ms  max ${out[k].max}ms`);
+    out[k] = { median: median(runs), max: Math.round(Math.max(...runs)) };
+    console.log(dev.padEnd(8), label.padEnd(16), `median ${out[k].median.toFixed(2)}ms  max ${out[k].max}ms`);
   }
 }
 ws.close();
@@ -119,6 +132,7 @@ await sleep(300);
 rmSync(profile, { recursive: true, force: true });
 
 if (process.env.NAV_OUT) writeFileSync(process.env.NAV_OUT, JSON.stringify({ base: BASE, runs: RUNS, out }, null, 2) + "\n");
-const slow = Object.entries(out).filter(([k, v]) => k.startsWith("desktop") && v.median > LIMIT);
-if (slow.length) { console.error(`\nOver ${LIMIT}ms:\n- ` + slow.map(([k, v]) => `${k}: ${v.median}ms`).join("\n- ")); process.exit(1); }
-console.log(`\nDesktop routes under ${LIMIT}ms (median of ${RUNS}).`);
+if (!Object.keys(out).length) throw new Error("No routes measured");
+const slow = Object.entries(out).filter(([k, v]) => k.startsWith("desktop") && !(v.median < LIMIT));
+if (slow.length) { console.error(`\nExpected < ${LIMIT}ms:\n- ` + slow.map(([k, v]) => `${k}: ${v.median}ms`).join("\n- ")); process.exit(1); }
+if (process.env.ONLY !== "phone") console.log(`\nDesktop routes under ${LIMIT}ms (median of ${RUNS}).`);
