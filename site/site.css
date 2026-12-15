@@ -66,9 +66,8 @@
 }
 
 /* ── Page transitions ─────────────────────────────────────
-   Same-site links animate between pages (Chromium 126+, Safari 18.2+; other browsers just switch).
-   Headers stay put, the page slides a little and fades; a product or stay photo flies into its page.
-   Only snapshots move (transform and opacity), so the new page is interactive as soon as it lands. */
+   Shared photos use cross-document snapshots. On ordinary links site.js skips
+   the capture and animates the incoming main content directly. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }

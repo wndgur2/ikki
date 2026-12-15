@@ -76,6 +76,7 @@ const send = (method, params = {}, sessionId) => new Promise((res, rej) => {
 });
 
 const out = {};
+console.log((await send("Browser.getVersion")).product);
 for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY || k === process.env.ONLY)) {
   for (const [label, from, sel] of ROUTES) {
     const runs = [];
@@ -98,7 +99,8 @@ for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY
       await sleep(800); // reading time: lets prefetch finish, as it would for a person
       const box = await js(`(() => { const a = [...document.querySelectorAll(${JSON.stringify(sel)})].find((el) => el.getClientRects().length) /* the visible one: a link can sit in the header on desktop and the tab bar on phones */; a.scrollIntoView({ block: "center", behavior: "instant" });
         const b = a.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
-        return { x, y, hit: document.elementFromPoint(x, y)?.closest("a") === a }; })()`);
+        return { x, y, path: a.pathname, hit: document.elementFromPoint(x, y)?.closest("a") === a }; })()`);
+      if (!box?.path) throw new Error(`${dev} ${label}: no visible link for ${sel}`);
       await sleep(100);
       let t0;
       if (m.mobile) {
@@ -115,15 +117,16 @@ for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY
       let shown;
       for (let i = 0; i < 100 && !shown; i++) {
         await sleep(30);
-        shown = await js(`location.href !== ${JSON.stringify(start)} && [window.__swappedAt, window.__shownAt].find((v) => v > ${t0})`).catch(() => null);
+        shown = await js(`location.pathname === ${JSON.stringify(box.path)} && [window.__swappedAt, window.__shownAt].find((v) => v > ${t0})`).catch(() => null);
       }
       if (!shown) throw new Error(`${dev} ${label}: next page never showed (at ${await js("location.href")}, hit ${JSON.stringify(box)})`);
       runs.push(shown - t0);
       await send("Target.disposeBrowserContext", { browserContextId });
     }
     const k = `${dev} · ${label}`;
-    out[k] = { median: median(runs), max: Math.round(Math.max(...runs)) };
-    console.log(dev.padEnd(8), label.padEnd(16), `median ${out[k].median.toFixed(2)}ms  max ${out[k].max}ms`);
+    const samples = runs.map(ms => +ms.toFixed(2));
+    out[k] = { median: median(runs), max: Math.round(Math.max(...runs)), samples };
+    console.log(dev.padEnd(8), label.padEnd(16), `median ${out[k].median.toFixed(2)}ms  max ${out[k].max}ms  samples [${samples.join(", ")}]`);
   }
 }
 ws.close();

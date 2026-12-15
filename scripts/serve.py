@@ -10,6 +10,9 @@ rules = json.loads(Path("vercel.json").read_text(encoding="utf-8"))["headers"]
 
 class SiteHandler(SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+    # SimpleHTTPRequestHandler writes headers and body separately on a reused socket.
+    # Don't hold a small response body while the peer delays its header ACK.
+    disable_nagle_algorithm = True
 
     def end_headers(self):
         url = urlsplit(self.path)
