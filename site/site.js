@@ -149,17 +149,34 @@
     if (!e.viewTransition || !e.activation) return;
     const to = pathOf(e.activation.entry.url);
     const back = e.activation.navigationType === "traverse" && isBack(window.navigation?.currentEntry?.index, e.activation.entry.index);
-    if (back) e.viewTransition.types.add("back");
     clear();
     // forward: the card that links to the next page; back: this page's own photo, to land on its card
-    name(find(to) || (e.activation.navigationType === "traverse" ? find(location.pathname) : null));
+    const hero = find(to) || (e.activation.navigationType === "traverse" && find(location.pathname));
+    // Avoid waiting for a viewport snapshot unless a visible photo crosses pages.
+    if (!hero) {
+      e.viewTransition.ready.catch(() => {});
+      e.viewTransition.skipTransition();
+      return;
+    }
+    if (back) e.viewTransition.types.add("back");
+    name(hero);
   });
   addEventListener("pagereveal", (e) => {
     clear();
-    if (!e.viewTransition) return;
     const act = window.navigation?.activation;
     const from = act?.from;
-    if (act?.navigationType === "traverse" && isBack(from?.index, act.entry?.index)) e.viewTransition.types.add("back");
+    const back = act?.navigationType === "traverse" && isBack(from?.index, act.entry?.index);
+    if (!e.viewTransition) {
+      // Animate the incoming content in place. The first frame is already readable.
+      if (from?.url && act.navigationType !== "reload" && !d.body?.classList.contains("lx-bento")
+          && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        d.querySelector("main")?.animate(
+          [{ translate: back ? "-12px" : "12px", opacity: .9 }, { translate: "0", opacity: 1 }],
+          { duration: 200, easing: "cubic-bezier(.16, 1, .3, 1)" });
+      }
+      return;
+    }
+    if (back) e.viewTransition.types.add("back");
     if (from) name(find(location.pathname) || (act.navigationType === "traverse" ? find(pathOf(from.url)) : null));
     e.viewTransition.finished.then(clear, clear); // aborted transitions reject: still clear, never throw
   });
