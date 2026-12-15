@@ -56,7 +56,7 @@
 npm ci
 npm run build      # Lightning CSS(Rust)로 묶고 압축
 npm run pages      # 홈·문서·예시·레이아웃 시안 HTML 생성
-python3 -m http.server 4173 --bind 127.0.0.1
+python3 scripts/serve.py  # vercel.json의 캐시 헤더를 적용해 측정
 ```
 
 다른 터미널에서 다음 명령을 실행합니다. Chrome 실행 파일이 macOS 기본 경로와 다르면 `CHROME` 환경 변수로 경로를 지정합니다. 배포본 측정 시에는 `DS_URL`을 해당 주소로 바꿉니다.

@@ -59,7 +59,7 @@ jobs:
       - name: Serve site
         if: matrix.check != 'structure'
         run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 >/dev/null 2>&1 &
+          python3 scripts/serve.py >/dev/null 2>&1 &
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS "$DS_URL" -o /dev/null
 
       - run: npm run check:${{ matrix.check }}

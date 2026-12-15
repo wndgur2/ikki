@@ -121,6 +121,14 @@
 @media (max-width: 520px) {
   .no-cal-head [data-cal-sum] { min-block-size: 2lh; }
 }
+@media (max-width: 380px) {
+  .no-book { padding-inline: 16px; grid-template-columns: minmax(0, 1fr); }
+  .no-book .no-date { padding-inline: 8px; }
+  .no-book [data-book-go] { padding-inline: 8px; font-size: var(--ds-text-md); white-space: normal; text-align: center; }
+  /* Reserve two lines for the rate calculation, including when dates are incomplete. */
+  .no-book .no-break > :first-child { min-block-size: 2lh; align-items: center; }
+  .no-cal-head [data-cal-sum] { font-size: var(--ds-text-sm); }
+}
 .no-cal-nav { display: flex; gap: 6px; }
 .no-cal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; min-height: 340px; margin-top: 18px; }
 .no-month-t { margin: 0 0 10px; font-weight: 800; text-align: center; }
