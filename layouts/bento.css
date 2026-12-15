@@ -28,7 +28,7 @@
 }
 .t-show, .t-phone, .t-wallet, .t-music, .t-chat { justify-content: flex-start; }
 .t-show .bt-label, .t-phone .bt-label, .t-wallet .bt-label, .t-music .bt-label, .t-chat .bt-label { margin-bottom: 0; }
-@media (hover: hover) { .t-show:hover, .t-phone:hover { transform: none; } }
+@media (hover: hover) { .t-show:hover, .t-phone:hover { translate: none; } }
 /* below the fold, tiles rise in as they scroll into view instead of on load */
 @supports (animation-timeline: view()) {
   .lx-bento .g2 > .bt, .lx-bento .g3 > .bt { animation: bt-in linear both; animation-timeline: view(); animation-range: entry 0% entry 220px; }
@@ -280,6 +280,7 @@
 /* ── responsive ── */
 @media (max-width: 1079px) {
   .bt-nav { display: none; }
+  .bt-top { flex-wrap: wrap; }
   .bt-brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 699px) {

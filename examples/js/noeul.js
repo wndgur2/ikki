@@ -114,12 +114,12 @@ window.ex.ready((signal) => {
     const cal = stay.querySelector("[data-cal]"), err = stay.querySelector("[data-cal-err]"), sum = stay.querySelector("[data-cal-sum]");
     const box = stay.querySelector("[data-book]"), go = box.querySelector("[data-book-go]"), gIn = box.querySelector(`#g-${id}`);
     const first = new Date(today().getFullYear(), today().getMonth(), 1), last = new Date(first.getFullYear(), first.getMonth() + 5, 1);
-    const p = params();
+    const p = params(), bookingPath = go.href.split("#")[0];
     let a = parse(p.in), b = parse(p.out);
-    if (a && a < today()) a = null;
-    if (a && (!b || b <= a || nights(a, b) > MAX_NIGHTS || !free(id, a, b))) b = free(id, a, addDays(a, 2)) ? addDays(a, 2) : free(id, a, addDays(a, 1)) ? addDays(a, 1) : null;
-    if (a && booked(id, a)) { a = b = null; }
-    if (!a && !p.in) [a, b] = firstFree(id);
+    // No hash means a new visit. A guests-only hash means the dates were cleared.
+    if (!p.in && !p.out && !p.g) [a, b] = firstFree(id);
+    if (a && (a < today() || booked(id, a))) a = null;
+    if (!a || (b && (b <= a || nights(a, b) > MAX_NIGHTS || !free(id, a, b)))) b = null;
     if (p.g) { gIn.value = Math.min(max, Math.max(1, +p.g || 1)); clampStep(gIn.closest(".ex-step")); }
     let view = new Date((a || today()).getFullYear(), (a || today()).getMonth(), 1);
     if (view > addDays(last, -1)) view = new Date(first);
@@ -140,33 +140,47 @@ window.ex.ready((signal) => {
           const off = booked(id, x);
           // a booked night can still be the check-out day when every night before it is free
           const asEnd = a && !b && x > a && nights(a, x) <= MAX_NIGHTS && free(id, a, x);
-          const dis = past || (off && !asEnd);
           const isA = a && +x === +a, isB = b && +x === +b, inR = a && b && x > a && x < b;
-          const cls = [past && "is-past", off && "is-off", (x.getDay() === 5 || x.getDay() === 6) && "is-wk", +x === +now && "is-today", isA && "is-a", isB && "is-b", inR && "is-in", a && b && "has-range"].filter(Boolean).join(" ");
-          const state = past ? t("선택할 수 없음", "unavailable") : off && !asEnd ? t("예약 마감", "booked") : isA ? t("체크인", "check-in") : isB ? t("체크아웃", "check-out") : t("예약 가능", "available");
-          cells += `<button type="button" class="${cls}" data-d="${s}"${dis ? " disabled" : ""} aria-pressed="${!!(isA || isB)}" aria-label="${day(x)}, ${state}">${i}</button>`;
+          const dis = past || (off && !asEnd && !isB);
+          const range = isA ? (b ? "start" : "single") : isB ? "end" : inR ? "middle" : "";
+          const cls = [past && "is-past", off && "is-off", (x.getDay() === 5 || x.getDay() === 6) && "is-wk", +x === +now && "is-today", isA && "is-a", isB && "is-b"].filter(Boolean).join(" ");
+          const state = past ? t("선택할 수 없음", "unavailable") : isA ? t("체크인", "check-in") : isB ? t("체크아웃", "check-out") : dis ? t("예약 마감", "booked") : t("예약 가능", "available");
+          cells += `<button type="button" class="${cls}" data-d="${s}"${range ? ` data-range="${range}"` : ""}${dis ? " disabled" : ""} aria-pressed="${!!(isA || isB)}" aria-label="${day(x)}, ${state}">${i}</button>`;
         }
-        html.push(`<div class="no-month"><p class="no-month-t">${fmtMonth(m)}</p><div class="no-wd" aria-hidden="true">${WD.map((w) => `<span>${w}</span>`).join("")}</div><div class="no-days">${cells}</div></div>`);
+        html.push(`<div class="no-month"><p class="no-month-t">${fmtMonth(m)}</p><div class="no-wd" aria-hidden="true">${WD.map((w) => `<span>${w}</span>`).join("")}</div><div class="ds-date-grid">${cells}</div></div>`);
       }
       cal.innerHTML = html.join("");
       stay.querySelector("[data-cal-prev]").disabled = view <= first;
       stay.querySelector("[data-cal-next]").disabled = new Date(view.getFullYear(), view.getMonth() + months(), 1) >= last;
     };
+    // Keep three rows in the card, including while dates are incomplete.
+    // The request page retains the itemized weekend rates and long-stay discount.
+    const estimate = (q) => {
+      const label = !q ? t("숙박 요금", "Room") : q.long ? t(`${q.n}박 · 10% 할인`, `${q.n} nights · 10% off`)
+        : q.wk ? t(`${q.n}박 · 주말 포함`, `${nightsLabel(q.n)} · weekend`) : `${won(price)} × ${nightsLabel(q.n)}`;
+      return `<div><dt>${label}</dt><dd>${q ? won(q.room - q.long) : "—"}</dd></div>
+        <div><dt>${t("청소비", "Cleaning")}</dt><dd>${won(FEE)}</dd></div>
+        <div class="no-total"><dt>${t("합계", "Total")}</dt><dd>${q ? won(q.total) : "—"}</dd></div>`;
+    };
+    const selection = () => new URLSearchParams({ ...(a && { in: iso(a) }), ...(b && { out: iso(b) }), g: +gIn.value || 1 });
     const paintBox = () => {
-      const g = +gIn.value || 1, bl = box.querySelector("[data-break]");
       box.querySelector("[data-in-label]").textContent = a ? short(a) : t("날짜 고르기", "Add date");
       box.querySelector("[data-out-label]").textContent = b ? short(b) : t("날짜 고르기", "Add date");
-      box.querySelectorAll(".no-date").forEach((x, i) => x.classList.toggle("is-on", i === 0 ? !a : !!a && !b)); // the box the next click fills
-      if (a && b) {
-        const q = quote(price, a, b);
-        bl.innerHTML = breakdown(price, q);
+      box.querySelectorAll(".no-date").forEach((x, i) => {
+        if (i === 0 ? !a : a && !b) x.setAttribute("aria-current", "step");
+        else x.removeAttribute("aria-current");
+      });
+      const query = selection();
+      history.replaceState(history.state, "", `#${query}`);
+      const q = a && b ? quote(price, a, b) : null;
+      box.querySelector("[data-break]").innerHTML = estimate(q);
+      if (q) {
         sum.textContent = t(`${day(a)} – ${day(b)} · ${nightsLabel(q.n)}`, `${day(a)} – ${day(b)} · ${nightsLabel(q.n)}`);
-        go.href = `${go.href.split("#")[0]}#${new URLSearchParams({ stay: id, in: iso(a), out: iso(b), g })}`;
+        go.href = `${bookingPath}#stay=${id}&${query}`;
         go.classList.remove("is-off"); go.removeAttribute("aria-disabled");
         go.textContent = t("예약 요청하기", "Request to book");
-        history.replaceState(history.state, "", `#${new URLSearchParams({ in: iso(a), out: iso(b), g })}`);
       } else {
-        bl.innerHTML = "";
+        go.removeAttribute("href");
         sum.textContent = a ? t(`${day(a)} 체크인 · 체크아웃 날짜를 골라 주세요.`, `Check-in ${day(a)} · now pick check-out.`) : t("체크인 날짜를 골라 주세요.", "Pick your check-in date.");
         go.textContent = a ? t("체크아웃 날짜를 골라 주세요", "Pick a check-out date") : t("날짜를 골라 주세요", "Pick your dates");
         go.classList.add("is-off"); go.setAttribute("aria-disabled", "true");
@@ -177,31 +191,47 @@ window.ex.ready((signal) => {
       const btn = e.target.closest("button[data-d]"); if (!btn) return;
       const x = parse(btn.dataset.d);
       say("");
-      if (!a || b || x <= a) { if (booked(id, x)) return; a = x; b = null; }
+      if (!a || b || x <= a) {
+        // A booked departure may be deselected but cannot become a new arrival.
+        if (!booked(id, x)) a = x;
+        b = null;
+      }
       else if (nights(a, x) > MAX_NIGHTS) { say(t(`한 번에 최대 ${MAX_NIGHTS}박까지 예약할 수 있어요.`, `You can book up to ${MAX_NIGHTS} nights at a time.`)); return; }
       else if (!free(id, a, x)) { say(t("그 사이에 이미 예약된 날이 있어요. 마감된 날 앞까지만 고를 수 있어요.", "Someone's already booked a night in between. Pick a check-out on or before the next booked night.")); return; }
       else b = x;
       const keep = btn.dataset.d;
       update();
-      cal.querySelector(`[data-d="${keep}"]`)?.focus({ preventScroll: true });
+      if (e.detail === 0) cal.querySelector(`[data-d="${keep}"]`)?.focus({ preventScroll: true });
     });
     // hover preview of the range while choosing check-out
     cal.addEventListener("pointerover", (e) => {
       if (!a || b) return;
       const btn = e.target.closest("button[data-d]"), x = btn && !btn.disabled && parse(btn.dataset.d);
-      cal.querySelectorAll("button[data-d]").forEach((el) => { const y = parse(el.dataset.d); el.classList.toggle("is-hover", !!x && x > a && y > a && y <= x); });
+      const valid = x && x > a && nights(a, x) <= MAX_NIGHTS && free(id, a, x);
+      const start = iso(a);
+      cal.querySelectorAll("button[data-d]").forEach((el) => {
+        el.toggleAttribute("data-preview", !!valid && el.dataset.d > start && el.dataset.d <= btn.dataset.d);
+      });
     });
-    cal.addEventListener("pointerleave", () => cal.querySelectorAll(".is-hover").forEach((el) => el.classList.remove("is-hover")));
+    cal.addEventListener("pointerleave", () => cal.querySelectorAll("[data-preview]").forEach((el) => el.removeAttribute("data-preview")));
     stay.querySelector("[data-cal-prev]").addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); draw(); });
     stay.querySelector("[data-cal-next]").addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); draw(); });
-    stay.querySelector("[data-cal-clear]").addEventListener("click", () => { a = b = null; say(""); update(); history.replaceState(history.state, "", location.pathname); });
+    stay.querySelector("[data-cal-clear]").addEventListener("click", () => { a = b = null; say(""); update(); });
+    box.querySelectorAll(".no-date").forEach((field, i) => field.addEventListener("click", () => {
+      const target = (i && b) || a || today();
+      view = new Date(target.getFullYear(), target.getMonth(), 1);
+      if (!i) a = null;
+      b = null;
+      say(""); update();
+      stay.querySelector("#dates").scrollIntoView({ block: "start" });
+      (cal.querySelector(`[data-d="${iso(target)}"]:enabled`) || cal.querySelector("button:enabled"))?.focus({ preventScroll: true });
+    }));
     box.addEventListener("input", paintBox);
-    go.addEventListener("click", (e) => { if (go.getAttribute("aria-disabled") === "true") { e.preventDefault(); stay.querySelector("#dates").scrollIntoView({ behavior: "smooth", block: "start" }); say(a ? t("체크아웃 날짜를 골라 주세요.", "Pick a check-out date.") : t("먼저 체크인 날짜를 골라 주세요.", "Pick a check-in date first.")); } });
     const mq = matchMedia("(max-width: 640px)");
     on(mq, "change", draw);
     update();
     d.querySelector("[data-share]")?.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(location.href); toast(t("링크를 복사했어요. 고른 날짜도 함께 가요.", "Link copied, dates included.")); }
+      try { await navigator.clipboard.writeText(new URL(`#${selection()}`, location.href).href); toast(t("링크를 복사했어요. 고른 날짜도 함께 가요.", "Link copied, dates included.")); }
       catch { toast(t("링크를 복사하지 못했어요", "Couldn't copy the link"), { tone: "danger" }); }
     });
   }

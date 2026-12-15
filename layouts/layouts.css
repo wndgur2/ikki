@@ -59,7 +59,8 @@
   border: 1px solid var(--ds-border); border-radius: calc(var(--ds-radius-lg) * var(--ds-corner-k)); corner-shape: superellipse(1.5);
   background: var(--ds-raised);
   animation: bt-in var(--ds-dur-4) var(--ds-ease-out) calc(var(--i) * 55ms + 80ms) backwards;
-  transition: transform var(--ds-dur-3) var(--ds-ease-out);
+  /* Keep hover independent of the scroll-driven bt-in transform. */
+  transition: translate var(--ds-dur-3) var(--ds-ease-out);
 }
 /* cursor light: a pre-painted glow that only moves (transform) and fades (opacity) */
 .bt::after {
@@ -67,10 +68,9 @@
   border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--ds-accent) 16%, transparent), transparent);
   opacity: 0; transform: translate(var(--mx), var(--my)); transition: opacity var(--ds-dur-3) var(--ds-ease); pointer-events: none;
 }
-.bt::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; box-shadow: var(--ds-shadow-lg); opacity: 0; transition: opacity var(--ds-dur-3) var(--ds-ease); }
 @media (hover: hover) {
-  .bt:hover { transform: translateY(-3px); }
-  .bt:hover::before, .bt:hover::after { opacity: 1; }
+  .bt:hover { translate: 0 -3px; }
+  .bt:hover::after { opacity: 1; }
 }
 @keyframes bt-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
 .bt-label { margin-bottom: auto; color: var(--ds-ink-3); font-size: var(--ds-text-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }

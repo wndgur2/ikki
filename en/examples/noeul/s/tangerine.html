@@ -11,12 +11,13 @@
 <link rel="stylesheet" href="/dist/ds.min.css?v=0eb041fb">
 <link rel="stylesheet" href="/site/site.css?v=2580c5a7">
 <link rel="stylesheet" href="/examples/examples.css?v=93a0d6ec">
-<link rel="stylesheet" href="/examples/noeul.css?v=77b45f72">
+<link rel="stylesheet" href="/dist/ds-date-range.min.css?v=c946d352">
+<link rel="stylesheet" href="/examples/noeul.css?v=e1675e86">
 <script>window.__lang={"ko":"/examples/noeul/s/tangerine.html","en":"/en/examples/noeul/s/tangerine.html"}</script>
 <script src="/site/site.js?v=c5427325"></script>
 <script src="/dist/ds.js?v=f20906e2" defer></script>
 <script src="/examples/js/ex.js?v=e88bc577" defer></script>
-<script src="/examples/js/noeul.js?v=1f1ee9f4" defer></script>
+<script src="/examples/js/noeul.js?v=70fa19d1" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"immediate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="ex no">
@@ -87,7 +88,7 @@
       </ul>
       <p class="no-desc">A little annex in the middle of a tangerine grove. Come in winter and pick your own from the garden. The sea is ten minutes by car.</p>
       <section class="no-cal-sec" id="dates" aria-labelledby="dates-h">
-        <div class="no-cal-head"><div><h2 class="ex-h3" id="dates-h"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>When are you staying?</h2><p class="ds-muted" data-cal-sum>Pick your check-in date.</p></div>
+        <div class="no-cal-head"><div><h2 class="ex-h3" id="dates-h"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>When are you staying?</h2><p class="ds-muted" data-cal-sum aria-live="polite">Pick your check-in date.</p></div>
           <div class="no-cal-nav"><button class="ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm" type="button" data-cal-prev aria-label="Previous month"><svg class="ds-icon" style="transform:scaleX(-1)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></svg></button><button class="ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm" type="button" data-cal-next aria-label="Next month"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></svg></button></div></div>
         <div class="no-cal" data-cal><noscript><p class="ds-muted">Turn on JavaScript to use the calendar.</p></noscript></div>
         <p class="no-cal-err" role="alert" data-cal-err hidden></p>
@@ -100,7 +101,7 @@
     </div>
     <aside class="no-book ds-card" aria-label="Booking" data-book>
       <p class="no-book-price"><b>₩158,000</b> / night</p>
-      <div class="no-dates"><a class="no-date" href="#dates"><span>Check-in</span><b data-in-label>Add date</b></a><a class="no-date" href="#dates"><span>Check-out</span><b data-out-label>Add date</b></a></div>
+      <div class="ds-date-fields"><button type="button" class="no-date" aria-controls="dates"><span>Check-in</span><b data-in-label>Add date</b></button><button type="button" class="no-date" aria-controls="dates"><span>Check-out</span><b data-out-label>Add date</b></button></div>
       <div class="ds-field"><span class="ds-label">Guests</span><div class="no-guests"><div class="ex-step" data-min="1" data-max="3">
   <button class="ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm" type="button" data-step="-1" aria-label="Decrease"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
   <input class="ds-input" id="g-tangerine" type="number" inputmode="numeric" min="1" max="3" value="2" aria-label="Guests">
@@ -108,7 +109,7 @@
 </div><span class="ds-hint">Up to 3</span></div></div>
       <dl class="no-break" data-break></dl>
       <a class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" href="/en/examples/noeul/book.html#stay=tangerine" data-book-go>Request to book</a>
-      <p class="ds-small ds-muted no-book-note" data-book-note>You won't be charged yet</p>
+      <p class="ds-small ds-muted no-book-note" data-book-note>Demo only. No booking or payment.</p>
     </aside>
   </div>
   <section class="ex-sec"><h2 class="ex-h3">More like this</h2><div class="no-grid no-grid--3"><article class="no-card ex-reveal" data-cat="forest" data-stay="earth" data-guests="3" data-price="146000" data-rating="4.88" data-reviews="96" data-i="1" data-q="숲속 흙집 Earth House in the Woods 평창 봉평 Bongpyeong, Pyeongchang 숲·산 Woods & mountains" style="--i:0">

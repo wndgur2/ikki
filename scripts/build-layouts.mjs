@@ -28,6 +28,7 @@ const head = (title, extra = "") => `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} · 디자인 시스템 레이아웃 제안</title>
+<link rel="icon" href="/icons/leaf.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${asset("/dist/ds.min.css")}">
 <link rel="stylesheet" href="${asset("/layouts/layouts.css")}">
 <script src="${asset("/dist/ds.js")}" defer></script>
