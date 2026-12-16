@@ -18,7 +18,7 @@
 .bt-sec span { color: var(--ds-accent-ink); font-family: var(--ds-mono); font-size: var(--ds-text-sm); font-weight: 700; letter-spacing: 0; }
 .bt-more { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--ds-accent-ink); font-size: var(--ds-text-sm); font-weight: 700; letter-spacing: 0; text-decoration: none; }
 .bt-more:hover { text-decoration: underline; }
-.lx-bento .st-head { background: color-mix(in srgb, var(--ds-surface) 88%, transparent); }
+.lx-bento .st-head { background: var(--ds-surface); backdrop-filter: none; }
 .lx-bento .st-foot { margin-top: 0; }
 @media (min-width: 1080px) {
   .bt-grid.g1 { grid-template-areas: "h h h h h h h n n n a a" "h h h h h h h n n n a a" "h h h h h h h k k k k k" "h h h h h h h k k k k k"; }

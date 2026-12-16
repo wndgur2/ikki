@@ -95,7 +95,12 @@
 .st-site-vt::view-transition-old(site-card), .st-site-vt::view-transition-new(site-card) {
   height: 100%; object-fit: cover; object-position: center top; animation-duration: var(--ds-dur-1);
 }
-.st-site-vt::view-transition-old(root), .st-site-vt::view-transition-new(root) { animation: none; }
+.st-site-vt::view-transition-old(root), .st-site-vt::view-transition-new(root),
+.st-opening::view-transition-new(site-card) { animation: none; }
+.st-opening::view-transition-group(site-card) { animation: st-open var(--ds-dur-3) var(--ds-ease-out) both; }
+@keyframes st-open {
+  from { transform: var(--st-card-position); width: var(--st-card-width); height: var(--st-card-height); }
+}
 /* Language switch (same page, site.js): the page text cross-fades in place. The header and ribbon change at once and
    stay live, so the pill (animated in the page itself) slides under the labels instead of covering them. */
 .st-lang-vt::view-transition-old(root) { animation: var(--ds-dur-2) var(--ds-ease) both st-fade-out; }

@@ -141,15 +141,18 @@
   const name = (el, id = "ex-hero") => { if (el) { el.style.viewTransitionName = id; named.push(el); } };
   const clear = () => {
     while (named.length) named.pop().style.viewTransitionName = "";
-    root.classList.remove("st-site-vt");
+    root.classList.remove("st-site-vt", "st-opening");
+    root.style.removeProperty("--st-card-width");
+    root.style.removeProperty("--st-card-height");
+    root.style.removeProperty("--st-card-position");
   };
   const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < innerHeight; };
   const find = (path) => [...d.querySelectorAll("[data-vt]")].find((el) => el.dataset.vt === path && onScreen(el));
   const pathOf = (url) => { try { return new URL(url).pathname; } catch { return ""; } };
   const isBack = (from, to) => from != null && to != null && to < from;
 
-  // Pair the card and the example viewport in both directions. Keep the rest
-  // of the home page behind them until the expanding viewport covers it.
+  // One home snapshot keeps the backdrop still. Use the card's bounds instead
+  // of capturing a second layer and cross-fading two sets of text.
   const siteCard = (path) => [...d.querySelectorAll("[data-site]")].find(el => path.startsWith(el.dataset.site));
   const pairSite = (el) => {
     root.classList.add("st-site-vt");
@@ -164,8 +167,11 @@
     const card = siteCard(to);
     const entry = window.navigation?.currentEntry;
     if (entry && card && onScreen(card)) {
-      navigation.updateCurrentEntry({ state: { ...entry.getState(), preview: { path: to, scrollY } } });
-      return pairSite(card);
+      const { x, y, width, height } = card.getBoundingClientRect();
+      const preview = { path: to, scrollY, x, y, width, height };
+      navigation.updateCurrentEntry({ state: { ...entry.getState(), preview } });
+      root.classList.add("st-site-vt");
+      return;
     }
     // On return, collapse the example into the original card over the live home page.
     if (back && d.body?.classList.contains("ex") && e.activation.entry.getState()?.preview?.path === location.pathname) {
@@ -198,7 +204,12 @@
       return;
     }
     const card = back && siteCard(pathOf(from.url));
-    if (from?.getState()?.preview?.path === location.pathname && d.body?.classList.contains("ex")) {
+    const preview = from?.getState()?.preview;
+    if (preview?.path === location.pathname && d.body?.classList.contains("ex")) {
+      root.style.setProperty("--st-card-position", `translate(${preview.x}px, ${preview.y}px)`);
+      root.style.setProperty("--st-card-width", preview.width + "px");
+      root.style.setProperty("--st-card-height", preview.height + "px");
+      root.classList.add("st-opening");
       pairSite(root);
     } else if (card) {
       const state = act.entry.getState();
