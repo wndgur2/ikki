@@ -138,18 +138,45 @@
   // An element marked data-vt="<page path>" stands for that page: a product card's photo carries its product
   // page's path, and the product page's photo carries its own. The one shared by both pages morphs across.
   const named = [];
-  const name = (el) => { if (el) { el.style.viewTransitionName = "ex-hero"; named.push(el); } };
-  const clear = () => { while (named.length) named.pop().style.viewTransitionName = ""; };
+  const name = (el, id = "ex-hero") => { if (el) { el.style.viewTransitionName = id; named.push(el); } };
+  const clear = () => {
+    while (named.length) named.pop().style.viewTransitionName = "";
+    root.classList.remove("st-site-vt", "st-opening");
+    root.style.removeProperty("--st-card-width");
+    root.style.removeProperty("--st-card-height");
+    root.style.removeProperty("--st-card-position");
+  };
   const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < innerHeight; };
   const find = (path) => [...d.querySelectorAll("[data-vt]")].find((el) => el.dataset.vt === path && onScreen(el));
   const pathOf = (url) => { try { return new URL(url).pathname; } catch { return ""; } };
   const isBack = (from, to) => from != null && to != null && to < from;
+
+  // One home snapshot keeps the backdrop still. Use the card's bounds instead
+  // of capturing a second layer and cross-fading two sets of text.
+  const siteCard = (path) => [...d.querySelectorAll("[data-site]")].find(el => path.startsWith(el.dataset.site));
+  const pairSite = (el) => {
+    root.classList.add("st-site-vt");
+    name(el, "site-card");
+  };
 
   addEventListener("pageswap", (e) => {
     if (!e.viewTransition || !e.activation) return;
     const to = pathOf(e.activation.entry.url);
     const back = e.activation.navigationType === "traverse" && isBack(window.navigation?.currentEntry?.index, e.activation.entry.index);
     clear();
+    const card = siteCard(to);
+    const entry = window.navigation?.currentEntry;
+    if (entry && card && onScreen(card)) {
+      const { x, y, width, height } = card.getBoundingClientRect();
+      const preview = { path: to, scrollY, x, y, width, height };
+      navigation.updateCurrentEntry({ state: { ...entry.getState(), preview } });
+      root.classList.add("st-site-vt");
+      return;
+    }
+    // On return, collapse the example into the original card over the live home page.
+    if (back && d.body?.classList.contains("ex") && e.activation.entry.getState()?.preview?.path === location.pathname) {
+      return pairSite(root);
+    }
     // forward: the card that links to the next page; back: this page's own photo, to land on its card
     const hero = find(to) || (e.activation.navigationType === "traverse" && find(location.pathname));
     // Avoid waiting for a viewport snapshot unless a visible photo crosses pages.
@@ -167,7 +194,7 @@
     const from = act?.from;
     const back = act?.navigationType === "traverse" && isBack(from?.index, act.entry?.index);
     if (!e.viewTransition) {
-      // Animate the incoming content in place. The first frame is already readable.
+      // Animate the live page without delaying navigation for a snapshot.
       if (from?.url && act.navigationType !== "reload" && !d.body?.classList.contains("lx-bento")
           && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
         d.querySelector("main")?.animate(
@@ -176,8 +203,22 @@
       }
       return;
     }
-    if (back) e.viewTransition.types.add("back");
-    if (from) name(find(location.pathname) || (act.navigationType === "traverse" ? find(pathOf(from.url)) : null));
+    const card = back && siteCard(pathOf(from.url));
+    const preview = from?.getState()?.preview;
+    if (preview?.path === location.pathname && d.body?.classList.contains("ex")) {
+      root.style.setProperty("--st-card-position", `translate(${preview.x}px, ${preview.y}px)`);
+      root.style.setProperty("--st-card-width", preview.width + "px");
+      root.style.setProperty("--st-card-height", preview.height + "px");
+      root.classList.add("st-opening");
+      pairSite(root);
+    } else if (card) {
+      const state = act.entry.getState();
+      if (state?.preview) scrollTo({ top: state.preview.scrollY, behavior: "instant" });
+      pairSite(card);
+    } else if (from) {
+      if (back) e.viewTransition.types.add("back");
+      name(find(location.pathname) || (act.navigationType === "traverse" ? find(pathOf(from.url)) : null));
+    }
     e.viewTransition.finished.then(clear, clear); // aborted transitions reject: still clear, never throw
   });
 })();

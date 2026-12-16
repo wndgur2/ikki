@@ -14,8 +14,8 @@
     warn: ["80% of your quota used", "Upgrade your plan or trim usage before it runs out."],
     danger: ["Build failed", "Step 3 has an error. Check the log for details."],
   }, {
-    success: ["배포를 마쳤어요", "새 버전이 모든 리전에 나갔어요."],
-    warn: ["사용량이 80%를 넘었어요", "요금제를 올리거나 사용량을 줄여 주세요."],
+    success: ["배포를 마쳤어요", "모든 리전에 새 버전을 적용했어요."],
+    warn: ["사용량이 80%를 넘었어요", "사용량을 줄이거나 상위 요금제로 변경해 주세요."],
     danger: ["빌드에 실패했어요", "3단계에서 오류가 났어요. 로그를 확인해 주세요."],
   }];
   const TONES = () => TONE_SETS[EN() ? 0 : 1];

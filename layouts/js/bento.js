@@ -1,4 +1,4 @@
-// Home page widgets: cursor light, cart preview, team chat.
+// Home page widgets: cursor light, interactive example sites and team chat.
 (() => {
   // site.mount (site.js) restarts these after the language changes in place; plain start on pages without it
   const mount = window.site?.mount || ((fn) => fn(new AbortController().signal));
@@ -22,20 +22,55 @@
 
   const EN = () => document.documentElement.lang === "en"; // read at use: the language can change in place
 
-  // Sprout Market preview: add to cart → badge count pops, toast confirms.
+  // Keep drafts and mutations out of URLs. The destination takes the action
+  // once, after activation. A canceled navigation cannot affect a later visit.
   mount((signal) => {
-    const btn = document.querySelector("[data-cart-btn]"), count = document.querySelector("[data-cart-count]");
-    if (!btn) return;
-    let n = 0;
-    document.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-cart]");
-      if (!b) return;
-      count.textContent = ++n;
-      btn.classList.add("has-items");
-      btn.setAttribute("aria-label", EN() ? `Cart, ${n} item${n > 1 ? "s" : ""}` : `장바구니, ${n}개`);
-      count.animate([{ transform: "scale(1.5)" }, { transform: "scale(1)" }], { duration: 320, easing: "cubic-bezier(.34,1.56,.64,1)" });
-      window.ds?.toast(EN() ? `Added to cart · ${b.dataset.cart}` : `장바구니에 담았어요 · ${b.dataset.cart}`, { tone: "success" });
-    }, { signal });
+    const count = document.querySelector("[data-sc-count]");
+    if (!count) return;
+    const refresh = () => {
+      let total = 0;
+      try { total = JSON.parse(localStorage.getItem("sprout-cart") || "[]").reduce((n, row) => n + row.qty, 0); } catch {}
+      count.hidden = !total;
+      count.textContent = total > 99 ? "99+" : total;
+    };
+    refresh();
+    addEventListener("pageshow", refresh, { signal });
+    addEventListener("storage", refresh, { signal });
+    for (const form of document.querySelectorAll("form[data-demo]")) {
+      if (form.dataset.demo === "book") {
+        // Keep normal link behavior, including opening a stay in a new tab.
+        const syncStays = () => {
+          const query = new URLSearchParams(new FormData(form));
+          for (const link of form.querySelectorAll(".sc-item a")) link.hash = query;
+        };
+        syncStays();
+        form.addEventListener("change", syncStays);
+        addEventListener("pageshow", syncStays, { signal });
+      }
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const action = form.dataset.demo, id = event.submitter?.value;
+        if (action === "book") {
+          const query = new URLSearchParams(new FormData(form));
+          query.set("stay", id);
+          location.assign(form.action + "#" + query);
+          return;
+        }
+        const payload = action === "add" ? { id } : {
+          title: form.querySelector("[data-draft-title]").value,
+          body: form.querySelector("[data-draft-body]").value,
+        };
+        const token = crypto.getRandomValues(new Uint32Array(4)).join("-");
+        try {
+          sessionStorage.setItem("ikki-demo", JSON.stringify({ token, action, payload }));
+        } catch {
+          window.ds.toast(EN() ? "Allow browser storage to continue." : "계속하려면 브라우저 저장소를 허용해 주세요.", { tone: "danger" });
+          return;
+        }
+        location.assign(form.action + "#demo=" + token);
+      });
+      for (const button of form.querySelectorAll("button")) button.disabled = false;
+    }
   });
 
   // Team chat: scripted teammates reply while the tile is on screen; your own messages go in too.

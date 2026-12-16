@@ -59,7 +59,7 @@ export const siteFooter = (loc) => {
   const t = makeT(loc);
   return `<footer class="st-foot">
   <p>${brand(loc)}</p>
-  <p class="ds-small ds-muted">${t("CSS 한 파일, 선택 JS 한 파일. 따뜻하고 가벼운 웹 디자인 시스템.", "One CSS file, one optional JS file. A warm, lightweight design system for the web.")}</p>
+  <p class="ds-small ds-muted">${t("CSS 파일 하나로 시작하는 가벼운 웹 디자인 시스템.", "One CSS file, one optional JS file. A warm, lightweight design system for the web.")}</p>
   <p class="ds-small ds-muted"><a href="${href(loc, "/docs/")}">${t("문서", "Docs")}</a> · <a href="${href(loc, "/examples/")}">${t("예시 사이트", "Examples")}</a> · <a href="/layouts/">${t("레이아웃 시안", "Layout drafts")}</a> · <a href="https://github.com/wndgur2/ikki">GitHub</a></p>
 </footer>`;
 };
@@ -69,7 +69,7 @@ export const ribbon = (loc, path) => {
   const t = makeT(loc);
   return `<div class="st-ribbon">
   <a href="${href(loc, "/examples/")}">${I("chevron-right", 'style="transform:scaleX(-1)"')}${t("예시 사이트 목록", "All examples")}</a>
-  <span>${t("이끼 디자인 시스템으로 만든 예시예요. 실제로 주문·예약되지 않아요.", "A demo built with the Ikki design system. Nothing is actually ordered or booked.")}</span>
+  <span>${path.startsWith("/examples/mulgyeol/") ? t("체험용 앱이에요. 노트는 이 브라우저에만 저장돼요.", "Demo app. Notes are saved only in this browser.") : t("체험용 사이트예요. 실제로 주문하거나 예약할 수 없어요.", "Demo site. No real orders or bookings are made.")}</span>
   ${langSwitch(loc, path)}
 </div>`;
 };

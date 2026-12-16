@@ -46,6 +46,7 @@ try {
     const initial = await offset();
     const initialTop = await gridTop();
     assert.equal(await page.locator(".no-total dd").textContent(), "₩417,000");
+    assert.equal(await page.locator(".no-month-t").first().textContent(), "January 2027");
     const start = await shape(day(11));
     assert.ok(start[0] > 0 && !start[1] && !start[2] && start[3] === start[0]);
     assert.deepEqual(await shape(day(13)), [0, start[0], start[0], 0]);
@@ -64,6 +65,7 @@ try {
     assert.equal(await day(13).getAttribute("data-range"), "single");
     await page.locator('[data-lang="ko"]').click();
     await page.waitForSelector('html[lang="ko"] [data-range="single"]');
+    assert.equal(await page.locator(".no-month-t").first().textContent(), "2027년 1월");
     assert.equal(await day(13).getAttribute("data-range"), "single");
     await day(15).click();
     assert.equal(await offset(), initial, "CTA moved after completing range");

@@ -1,4 +1,5 @@
 /* Shared chrome for home, docs and example sites: header, language switch, footer, demo ribbon. */
+:lang(ko):is(.ex h1, .ds-lead, .dc-main p, .hub-txt, .st-foot) { word-break: keep-all; overflow-wrap: anywhere; }
 .st-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ds-ink); font-weight: 700; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
 .st-mark { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 9px; corner-shape: superellipse(1.5); background: var(--ds-accent); color: var(--ds-on-accent); }
 .st-mark .ds-icon { width: 1.05rem; height: 1.05rem; }
@@ -27,6 +28,7 @@
   display: flex; align-items: center; gap: 14px; padding: 7px max(1rem, calc((100% - 1200px) / 2));
   background: var(--ds-inverse); color: var(--ds-on-inverse); font-size: var(--ds-text-xs);
 }
+.st-ribbon > :is(a, span)::selection { background: var(--ds-on-inverse); color: var(--ds-inverse); }
 .st-ribbon > a { display: inline-flex; align-items: center; gap: 4px; color: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .st-ribbon > span { flex: 1; opacity: .8; }
 .st-ribbon .st-lang { background: color-mix(in srgb, var(--ds-on-inverse) 14%, transparent); }
@@ -66,7 +68,7 @@
 }
 
 /* ── Page transitions ─────────────────────────────────────
-   Shared photos use cross-document snapshots. On ordinary links site.js skips
+   Site previews and shared photos use cross-document snapshots. On ordinary links site.js skips
    the capture and animates the incoming main content directly. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
@@ -86,6 +88,19 @@
 ::view-transition-old(st-head), ::view-transition-new(st-head),
 ::view-transition-old(st-ribbon), ::view-transition-new(st-ribbon),
 ::view-transition-old(ex-head), ::view-transition-new(ex-head) { animation-duration: var(--ds-dur-2); }
+/* Capture the header with its page so it never floats over the expanding card. */
+.st-site-vt :is(.st-head, .ex-head, .st-ribbon) { view-transition-name: none; }
+.st-site-vt::view-transition-group(site-card) { z-index: 1; animation-duration: var(--ds-dur-2); }
+.st-site-vt::view-transition-image-pair(site-card) { overflow: clip; border-radius: clamp(0px, 100vw - 100%, 22px); }
+.st-site-vt::view-transition-old(site-card), .st-site-vt::view-transition-new(site-card) {
+  height: 100%; object-fit: cover; object-position: center top; animation-duration: var(--ds-dur-1);
+}
+.st-site-vt::view-transition-old(root), .st-site-vt::view-transition-new(root),
+.st-opening::view-transition-new(site-card) { animation: none; }
+.st-opening::view-transition-group(site-card) { animation: st-open var(--ds-dur-2) var(--ds-ease-out) both; }
+@keyframes st-open {
+  from { transform: var(--st-card-position); width: var(--st-card-width); height: var(--st-card-height); }
+}
 /* Language switch (same page, site.js): the page text cross-fades in place. The header and ribbon change at once and
    stay live, so the pill (animated in the page itself) slides under the labels instead of covering them. */
 .st-lang-vt::view-transition-old(root) { animation: var(--ds-dur-2) var(--ds-ease) both st-fade-out; }

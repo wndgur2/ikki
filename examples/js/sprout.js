@@ -166,6 +166,8 @@ window.ex.ready((signal) => {
   // ── cart page ──
   const page = d.querySelector("[data-cart-page]");
   if (page) {
+    const item = window.ex.takeDemo("add");
+    if (item) add(item.id);
     const list = page.querySelector("[data-cart-list]"), full = page.querySelector("[data-cart-full]"), empty = page.querySelector("[data-cart-empty]");
     const outAlert = page.querySelector("[data-out-alert]"), go = page.querySelector("[data-to-checkout]");
     const totals = () => {

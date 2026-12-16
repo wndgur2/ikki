@@ -142,7 +142,7 @@ ${js.map((f) => `<script src="${asset(`/layouts/js/${f}.js`)}" defer></script>`)
 `;
 
 // ── 1. Bento ─────────────────────────────────────────────
-const bento = () => `${head("Bento", `<link rel="stylesheet" href="${asset("/site/site.css")}">\n<link rel="stylesheet" href="${asset("/layouts/bento.css")}">\n`)}
+const bento = () => `${head("Bento", `<link rel="stylesheet" href="${asset("/site/site.css")}">\n<link rel="stylesheet" href="${asset("/layouts/bento.css")}">\n<script src="${asset("/site/site.js")}"></script>\n`)}
 <body class="lx-bento">
 <header class="bt-top">
   <a class="lx-brand" href="/"><span class="lx-mark">${I("leaf")}</span>디자인 시스템</a>
@@ -154,17 +154,17 @@ const bento = () => `${head("Bento", `<link rel="stylesheet" href="${asset("/sit
   <section class="bt t-hero" style="--i:0">
     <p class="lx-eyebrow">Calm, rounded, fast</p>
     <h1>깔끔하고,<br>둥글고, <em>빠르게.</em></h1>
-    <p class="ds-lead">따뜻한 종이색 위에 이끼색 하나. 모든 컴포넌트가 CSS만으로 움직이고, 강조색 토큰 하나로 브랜드가 바뀝니다.</p>
-    <div class="ds-row"><a class="ds-btn ds-btn--primary ds-btn--lg" href="#bt-made">${I("arrow-right")}예시 사이트 보기</a><a class="ds-btn ds-btn--secondary ds-btn--lg" href="#bt-base">기초 둘러보기</a></div>
+    <p class="ds-lead">CSS 파일 하나로 버튼부터 탭까지 바로 쓸 수 있어요.<br>브랜드에 맞게 색과 모서리를 바꿔 보세요.</p>
+    <div class="ds-row"><a class="ds-btn ds-btn--primary ds-btn--lg" href="#bt-made">${I("arrow-right")}데모 보기</a><a class="ds-btn ds-btn--secondary ds-btn--lg" href="#bt-base">기초 둘러보기</a></div>
   </section>
-  <section class="bt t-num" style="--i:1"><b>${CSS_KB}<small>KB</small></b><span>CSS 전체 gzip</span></section>
-  <section class="bt t-num t-accent" style="--i:2"><b>60<small>fps</small></b><span>4배 느린 폰에서도</span></section>
+  <section class="bt t-num" style="--i:1"><b>${CSS_KB}<small>KB</small></b><span>CSS 용량(gzip)</span></section>
+  <section class="bt t-num t-accent" style="--i:2"><b>60<small>fps</small></b><span>모바일 · CPU 4배 감속</span></section>
   <section class="bt t-brands" style="--i:3">
-    <h2 class="bt-label">브랜드 4개, 시스템 1개</h2>
+    <h2 class="bt-label">브랜드별 강조색</h2>
     <div class="bt-brands">${[["moss", "새싹 마켓", "#386F3B"], ["dusk", "노을 스테이", "#A8452B"], ["wave", "물결 노트", "#2C6386"], ["plum", "자두 플레이어", "#80406F"]].map(([k, n, h]) => `<span class="br-${k}"><i></i><b>${n}</b><code>${h}</code></span>`).join("")}</div>
   </section>
 </div>
-<h2 class="bt-sec" id="bt-made"><span>01</span>이 시스템으로 만든 것</h2>
+<h2 class="bt-sec" id="bt-made"><span>01</span>직접 써보기</h2>
 <div class="bt-grid g2">
   ${showcase()}
 </div>
@@ -234,7 +234,7 @@ const chapters = () => `${head("Chapters")}
         <div class="ch-head"><p class="ch-num">05</p><h2 class="ch-title">성능</h2></div>
         <div class="ch-stats">
           <p><b>60</b><span>fps · CPU 4배 감속 폰</span></p>
-          <p><b>${CSS_KB}</b><span>KB · CSS 전체 gzip</span></p>
+          <p><b>${CSS_KB}</b><span>KB · CSS 용량(gzip)</span></p>
           <p><b>9/9</b><span>JS 없이 동작</span></p>
           <p><b>32/32</b><span>WCAG AA 대비</span></p>
         </div>
@@ -338,7 +338,7 @@ const editorial = () => `${head("Editorial")}
     </div>
   </section>
   <section class="ed-stats">
-    ${[["60", "fps", "CPU 4배 감속에서 6개 시나리오"], [CSS_KB, "KB", "CSS 전체 gzip"], ["0", "KB", "웹폰트 다운로드"], ["9/9", "", "JS 없이 동작"]].map(([b, u, t]) => `<p class="ed-reveal"><b>${b}<small>${u}</small></b><span>${t}</span></p>`).join("")}
+    ${[["60", "fps", "CPU 4배 감속에서 6개 시나리오"], [CSS_KB, "KB", "CSS 용량(gzip)"], ["0", "KB", "웹폰트 다운로드"], ["9/9", "", "JS 없이 동작"]].map(([b, u, t]) => `<p class="ed-reveal"><b>${b}<small>${u}</small></b><span>${t}</span></p>`).join("")}
   </section>
   ${marquee(["다음 호: 데이터 표", "차트 색", "빈 상태", "온보딩"])}
 </main>

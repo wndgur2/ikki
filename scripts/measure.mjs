@@ -115,17 +115,22 @@ const scenarios = {
       const t = await window.__sample(4000); clearInterval(iv); return t;
     });
   },
-  "홈: 예시 사이트 전환 + 음악 재생 + 채팅": async (page) => {
+  "홈: 사이트 카드 스크롤 + 숲길 탭 전환 + 음악 재생 + 채팅": async (page) => {
     await page.goto(BASE, { waitUntil: "load" });
     await page.evaluate(() => document.getElementById("made").scrollIntoView());
     await page.waitForTimeout(600);
     return page.evaluate(async () => {
       document.querySelector(".mu-toggle").click();
-      document.querySelector(".t-chat").scrollIntoView({ block: "center" });
-      document.querySelector(".t-show").scrollIntoView();
-      const sites = [...document.querySelectorAll('.sc-tabs input[name="site"]')], ph = [...document.querySelectorAll('.ph-bar input')];
+      const cards = [...document.querySelectorAll("[data-site]")];
+      const tabs = [...document.querySelectorAll(".ph-bar input")];
+      if (cards.length !== 3 || tabs.length !== 3) throw new Error("Missing site cards or Trails tabs");
+      const stops = [...cards, document.querySelector(".t-phone"), document.querySelector(".t-music"), document.querySelector(".t-chat")];
       let i = 0;
-      const iv = setInterval(() => { sites[i % 3].click(); ph[i % 3].click(); i++; }, 500);
+      const iv = setInterval(() => {
+        stops[i % stops.length].scrollIntoView({ block: "center" });
+        tabs[i % tabs.length].click();
+        i++;
+      }, 500);
       const t = await window.__sample(4000); clearInterval(iv); return t;
     });
   },

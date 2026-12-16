@@ -24,7 +24,7 @@
   a { color: var(--ds-accent-ink); text-underline-offset: .2em; text-decoration-thickness: 1px; }
   a:hover { text-decoration-thickness: 2px; }
   code, kbd { font-family: var(--ds-mono); font-size: .9em; }
-  ::selection { background: var(--ds-accent-soft); color: var(--ds-accent-ink); }
+  ::selection { background: var(--ds-accent); color: var(--ds-on-accent); }
 
   :focus-visible {
     outline: 2px solid var(--ds-focus);

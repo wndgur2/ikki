@@ -1,9 +1,10 @@
-// Measures how long a link click takes to show the next page.
+// Measures how long a link or button click takes to show the next page.
 // Usage: npm run measure:nav  (site served at $DS_URL, default http://localhost:4173/; point it at production too)
 //
 // "Shown" = the first frame of the next page: its pagereveal event, the moment the page transition starts drawing it
 // (or its first animation frame where pagereveal is missing). Read in that page as an absolute time, compared with
-// the click time taken in the old page.
+// the click time taken in the old page. For native transitions also report click to animation
+// completion separately, so a slow finish cannot hide behind a fast first frame.
 // Chrome is driven over raw CDP, not Playwright: Playwright's instrumentation delays cross-document view transitions
 // by ~350ms, which a real visitor never sees. Any DevTools client turns prerendering off, so this measures the
 // prefetch-only path: the slower case. A real Chromium visitor also gets the hovered page prerendered.
@@ -24,9 +25,16 @@ if (!Number.isInteger(RUNS) || RUNS < 1 || !Number.isFinite(LIMIT) || LIMIT <= 0
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// [label, start page, link selector on it]
+// [label, start page, link or submit button selector on it]
 const ROUTES = process.env.ROUTE ? [JSON.parse(process.env.ROUTE)] : [
   ["홈 → 문서", "", '.st-nav a[href="/docs/"]'],
+  ["홈 → 새싹 마켓", "", '[data-site] .sc-logo[href="/examples/sprout/"]'],
+  ["홈 → 노을 스테이", "", '[data-site] .sc-logo[href="/examples/noeul/"]'],
+  ["홈 → 물결 노트", "", '[data-site] .sc-logo[href="/examples/mulgyeol/"]'],
+  ["홈 → 장바구니 담기", "", '[data-demo="add"] button[value="tomato"]'],
+  ["홈 → 숙소 상세", "", '[data-demo="book"] .sc-item a[href*="/s/seaside.html"]'],
+  ["홈 → 숙소 예약", "", '[data-demo="book"] button[value="seaside"]'],
+  ["홈 → 노트 만들기", "", '[data-demo="note"] button'],
   ["문서 → 예시 목록", "docs/", '.st-nav a[href="/examples/"]'],
   ["예시 목록 → 새싹 마켓", "examples/", 'a[href="/examples/sprout/"]'],
   ["새싹 마켓 → 상품", "examples/sprout/", 'a[href="/examples/sprout/p/tomato.html"]'],
@@ -41,7 +49,10 @@ const DEVICES = {
 };
 // A language switch stays on the same document (site.js swaps <body>): there "shown" is the first frame after <html lang> changes.
 const STAMP = `(() => { const now = () => performance.timeOrigin + performance.now();
-  const mark = () => { if (!window.__shownAt) window.__shownAt = now(); };
+  const mark = (event) => {
+    window.__shownAt = now();
+    if (event.viewTransition) window.__transitionEnd = event.viewTransition.finished.then(now, () => null);
+  };
   if ("onpagereveal" in window) addEventListener("pagereveal", mark, { once: true }); else requestAnimationFrame(mark);
   new MutationObserver(() => requestAnimationFrame(() => { window.__swappedAt = now(); }))
     .observe(document, { subtree: true, attributes: true, attributeFilter: ["lang"] }); })();`;
@@ -79,7 +90,7 @@ const out = {};
 console.log((await send("Browser.getVersion")).product);
 for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY || k === process.env.ONLY)) {
   for (const [label, from, sel] of ROUTES) {
-    const runs = [];
+    const runs = [], finishes = [];
     for (let r = 0; r < RUNS; r++) {
       const { browserContextId } = await send("Target.createBrowserContext");
       const { targetId } = await send("Target.createTarget", { url: "about:blank", browserContextId });
@@ -99,8 +110,8 @@ for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY
       await sleep(800); // reading time: lets prefetch finish, as it would for a person
       const box = await js(`(() => { const a = [...document.querySelectorAll(${JSON.stringify(sel)})].find((el) => el.getClientRects().length) /* the visible one: a link can sit in the header on desktop and the tab bar on phones */; a.scrollIntoView({ block: "center", behavior: "instant" });
         const b = a.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
-        return { x, y, path: a.pathname, hit: document.elementFromPoint(x, y)?.closest("a") === a }; })()`);
-      if (!box?.path) throw new Error(`${dev} ${label}: no visible link for ${sel}`);
+        return { x, y, path: a.pathname || new URL(a.form.action).pathname, hit: document.elementFromPoint(x, y)?.closest("a,button") === a }; })()`);
+      if (!box?.path) throw new Error(`${dev} ${label}: no visible control for ${sel}`);
       await sleep(100);
       let t0;
       if (m.mobile) {
@@ -121,11 +132,17 @@ for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY
       }
       if (!shown) throw new Error(`${dev} ${label}: next page never showed (at ${await js("location.href")}, hit ${JSON.stringify(box)})`);
       runs.push(shown - t0);
+      const finished = await js("window.__transitionEnd");
+      if (finished >= shown) finishes.push(finished - t0);
       await send("Target.disposeBrowserContext", { browserContextId });
     }
     const k = `${dev} · ${label}`;
     const samples = runs.map(ms => +ms.toFixed(2));
     out[k] = { median: median(runs), max: Math.round(Math.max(...runs)), samples };
+    if (finishes.length === RUNS) {
+      out[k].transitionEndMedian = median(finishes);
+      console.log(`  ${k} · click to transition end ${out[k].transitionEndMedian.toFixed(2)}ms (median)`);
+    }
     console.log(dev.padEnd(8), label.padEnd(16), `median ${out[k].median.toFixed(2)}ms  max ${out[k].max}ms  samples [${samples.join(", ")}]`);
   }
 }

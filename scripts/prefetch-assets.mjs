@@ -26,7 +26,7 @@ for (const f of files) assets(f); // read every head before any file is rewritte
 for (const f of files) {
   const html = readFileSync(f, "utf8");
   const own = assets(f), want = new Set();
-  for (const [, p] of html.split("</head>")[1].matchAll(/href="(\/[^"#?]*)"/g)) {
+  for (const [, p] of html.split("</head>")[1].matchAll(/(?:href|action)="(\/[^"#?]*)"/g)) {
     const t = fileFor(p);
     if (t && t !== f) for (const a of assets(t)) if (!own.has(a)) want.add(a);
   }

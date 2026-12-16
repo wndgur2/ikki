@@ -10,12 +10,12 @@ try {
   await page.waitForFunction(() => !document.documentElement.classList.contains("st-cv"));
   await page.locator(".t-num").first().evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
   let reference;
-  for (const selector of [".t-num", ".t-wallet", ".t-music", ".t-chat", ".t-color", ".t-show", ".t-phone"]) {
+  for (const selector of [".t-num", ".t-wallet", ".t-music", ".t-chat", ".t-color", ".t-site.br-moss", ".t-site.br-dusk", ".t-site.br-wave", ".t-phone"]) {
     const card = page.locator(selector).first();
     await card.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
     await card.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
     const box = await card.boundingBox();
-    const fixed = [".t-show", ".t-phone"].includes(selector);
+    const fixed = selector === ".t-phone";
     for (const enter of [true, false]) {
       // Sample the actual transition in the browser. A declared duration can still produce a jump.
       const event = enter ? "pointerenter" : "pointerleave";
