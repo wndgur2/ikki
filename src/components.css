@@ -622,6 +622,7 @@
     overflow: visible;
     pointer-events: none;
   }
+  .ds-toast::selection, .ds-toast ::selection { background: var(--ds-on-inverse); color: var(--ds-inverse); }
   .ds-toast {
     --_icon: var(--ds-icon-info);
     --_tone: var(--ds-on-inverse);

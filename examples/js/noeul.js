@@ -196,7 +196,7 @@ window.ex.ready((signal) => {
         if (!booked(id, x)) a = x;
         b = null;
       }
-      else if (nights(a, x) > MAX_NIGHTS) { say(t(`한 번에 최대 ${MAX_NIGHTS}박까지 예약할 수 있어요.`, `You can book up to ${MAX_NIGHTS} nights at a time.`)); return; }
+      else if (nights(a, x) > MAX_NIGHTS) { say(t(`${MAX_NIGHTS}박 이내로 날짜를 다시 선택해 주세요.`, `You can book up to ${MAX_NIGHTS} nights at a time.`)); return; }
       else if (!free(id, a, x)) { say(t("그 사이에 이미 예약된 날이 있어요. 마감된 날 앞까지만 고를 수 있어요.", "Someone's already booked a night in between. Pick a check-out on or before the next booked night.")); return; }
       else b = x;
       const keep = btn.dataset.d;
@@ -231,7 +231,7 @@ window.ex.ready((signal) => {
     on(mq, "change", draw);
     update();
     d.querySelector("[data-share]")?.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(new URL(`#${selection()}`, location.href).href); toast(t("링크를 복사했어요. 고른 날짜도 함께 가요.", "Link copied, dates included.")); }
+      try { await navigator.clipboard.writeText(new URL(`#${selection()}`, location.href).href); toast(t("선택한 날짜가 포함된 링크를 복사했어요.", "Link copied, dates included.")); }
       catch { toast(t("링크를 복사하지 못했어요", "Couldn't copy the link"), { tone: "danger" }); }
     });
   }
@@ -269,10 +269,10 @@ window.ex.ready((signal) => {
     };
     const back = s && `${s.url}#${new URLSearchParams({ ...(a && { in: iso(a) }), ...(b && { out: iso(b) }), g })}`;
     const dup = s && a && b && trips().find((x) => x.stay === p.stay && !x.canceled && parse(x.in) < b && parse(x.out) > a);
-    if (!s) fail(t("어떤 숙소인지 알 수 없어요", "We couldn't tell which stay"), t("링크가 잘렸거나 숙소가 내려갔어요. 숙소 목록에서 다시 골라 주세요.", "The link may be cut short, or the stay is no longer listed. Pick it again from the list."));
-    else if (!a || !b || b <= a) fail(t("날짜가 비어 있어요", "Dates are missing"), t("숙소 페이지에서 체크인과 체크아웃 날짜를 골라 주세요.", "Pick check-in and check-out dates on the stay page."), back, t("날짜 고르러 가기", "Pick dates"));
+    if (!s) fail(t("숙소를 찾을 수 없어요", "We couldn't tell which stay"), t("숙소 목록에서 다시 선택해 주세요.", "The link may be cut short, or the stay is no longer listed. Pick it again from the list."));
+    else if (!a || !b || b <= a) fail(t("숙박 날짜를 선택해 주세요", "Dates are missing"), t("숙소 페이지에서 체크인과 체크아웃 날짜를 골라 주세요.", "Pick check-in and check-out dates on the stay page."), back, t("날짜 고르러 가기", "Pick dates"));
     else if (a < today()) fail(t("지난 날짜예요", "Those dates have passed"), t(`${day(a)}은 이미 지났어요. 다른 날짜를 골라 주세요.`, `${day(a)} has already passed. Pick other dates.`), back, t("날짜 다시 고르기", "Pick new dates"));
-    else if (nights(a, b) > MAX_NIGHTS) fail(t("너무 길어요", "That's too long"), t(`한 번에 최대 ${MAX_NIGHTS}박까지 예약할 수 있어요.`, `You can book up to ${MAX_NIGHTS} nights at a time.`), back, t("날짜 다시 고르기", "Pick new dates"));
+    else if (nights(a, b) > MAX_NIGHTS) fail(t("숙박 기간이 너무 길어요", "That's too long"), t(`${MAX_NIGHTS}박 이내로 날짜를 다시 선택해 주세요.`, `You can book up to ${MAX_NIGHTS} nights at a time.`), back, t("날짜 다시 고르기", "Pick new dates"));
     else if (!free(p.stay, a, b)) fail(t("그 사이에 예약이 들어왔어요", "Someone just booked those dates"), t("고른 날짜 중 하루가 이미 예약됐어요. 다른 날짜로 다시 골라 주세요.", "One of those nights is already taken. Please pick different dates."), back, t("날짜 다시 고르기", "Pick new dates"));
     else if (dup) fail(t("이미 요청한 예약이 있어요", "You've already requested this"), t(`${short(parse(dup.in))} – ${short(parse(dup.out))}에 같은 숙소로 보낸 요청이 있어요.`, `You already have a request here for ${short(parse(dup.in))} – ${short(parse(dup.out))}.`), "trips.html", t("내 여행 보기", "See your trips"));
     else {
@@ -311,7 +311,7 @@ window.ex.ready((signal) => {
         const code = "DS-" + Math.random().toString(36).slice(2, 7).toUpperCase();
         const tr = { code, stay: p.stay, in: iso(a), out: iso(b), g: +gIn.value, total: q.total, msg: msg.value.trim(), eta: f.eta.value, at: Date.now(), canceled: false };
         if (!store.set(TRIPS, [...trips(), tr])) { toast(t("요청을 저장하지 못했어요. 다시 시도해 주세요.", "Couldn't save the request. Please try again."), { tone: "danger" }); return; }
-        bk.querySelector("[data-bk-done-msg]").textContent = t(`${s.host} 님이 보통 1시간 안에 답해요. 예시라 몇 초 뒤에 확정돼요.`, `${s.host} usually replies within an hour. It's a demo, so it confirms in a few seconds.`);
+        bk.querySelector("[data-bk-done-msg]").textContent = t(`체험용 예약은 몇 초 뒤에 자동으로 확정돼요. 내 여행에서 확인해 보세요.`, `${s.host} usually replies within an hour. It's a demo, so it confirms in a few seconds.`);
         bk.querySelector("[data-bk-code]").textContent = t(`예약 번호 ${code}`, `Booking ${code}`);
         show("done");
         scrollTo({ top: 0, behavior: "smooth" });
@@ -326,7 +326,7 @@ window.ex.ready((signal) => {
     const card = (tr) => {
       const s = DATA[tr.stay]; if (!s) return "";
       const a = parse(tr.in), b = parse(tr.out), st = statusOf(tr), left = nights(today(), a);
-      const badge = { wait: ["warn", t("확정 기다리는 중", "Awaiting host")], ok: ["accent", t("확정", "Confirmed")], past: ["info", t("다녀옴", "Completed")], cx: ["danger", t("취소함", "Canceled")] }[st];
+      const badge = { wait: ["warn", t("확정 대기", "Awaiting host")], ok: ["accent", t("확정", "Confirmed")], past: ["info", t("다녀옴", "Completed")], cx: ["danger", t("취소함", "Canceled")] }[st];
       const dday = st === "ok" || st === "wait" ? (left > 0 ? t(`${left}일 남았어요`, `In ${left} ${left === 1 ? "day" : "days"}`) : t("오늘 체크인", "Check-in today")) : "";
       return `<li class="no-trip${st === "cx" ? " is-cx" : ""}">
         <a class="no-trip-art" href="${s.url}" tabindex="-1" aria-hidden="true">${art(tr.stay)}</a>

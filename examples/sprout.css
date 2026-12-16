@@ -18,6 +18,7 @@
 .sp-hero .ds-lead { max-width: 36ch; margin-bottom: 24px; }
 .sp-stats { display: flex; gap: 28px; margin: 32px 0 0; }
 .sp-stats div { display: grid; gap: 2px; }
+.sp-stats dt:lang(ko) { word-break: keep-all; text-wrap: balance; }
 .sp-stats dt { order: 2; color: var(--ds-ink-3); font-size: var(--ds-text-sm); }
 .sp-stats dd { margin: 0; font-size: var(--ds-text-2xl); font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .sp-hero-art { position: relative; }

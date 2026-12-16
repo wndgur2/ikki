@@ -39,9 +39,9 @@ const parts = (loc) => {
     <label><input type="radio" name="${p}"><span>${I("settings")}${t("설정", "Settings")}</span></label>
   </div>
   <div class="ds-panels">
-    <p class="ds-muted">${t("이번 주 배포 12번, 실패 0번. 빌드는 평균 41초 걸렸어요.", "12 deploys this week, none failed. Builds took 41 seconds on average.")}</p>
+    <p class="ds-muted">${t("이번 주에는 12번 모두 배포에 성공했어요. 빌드에는 평균 41초가 걸렸어요.", "12 deploys this week, none failed. Builds took 41 seconds on average.")}</p>
     <p class="ds-muted">${t("지민 님이 3분 전에 main에 푸시했어요. 미리보기가 준비됐어요.", "Jimin pushed to main 3 minutes ago. The preview is ready.")}</p>
-    <p class="ds-muted">${t("리전은 서울이고, 자동 배포가 켜져 있어요.", "Region: Seoul. Auto-deploy is on.")}</p>
+    <p class="ds-muted">${t("서울 리전에 자동으로 배포해요.", "Region: Seoul. Auto-deploy is on.")}</p>
   </div>
 </div>`,
     alertBench: (p) => `<div class="ds-row" style="--ds-gap:6px">
@@ -50,8 +50,8 @@ const parts = (loc) => {
   <button class="ds-btn ds-btn--sm ds-btn--secondary" data-lx-alert="${p}" data-tone="danger">${I("x-circle")}${t("오류", "Error")}</button>
 </div>
 <div class="ds-stack" id="${p}" style="--ds-gap:10px">
-  <div class="ds-alert ds-alert--success" role="status"><strong>${t("배포를 마쳤어요", "Deployed")}</strong><span>${t("새 버전이 모든 리전에 나갔어요.", "The new version is live in every region.")}</span><button class="ds-alert-close" data-ds-dismiss aria-label="${close}"></button></div>
-  <div class="ds-alert ds-alert--warn" role="status"><strong>${t("사용량이 80%를 넘었어요", "80% of your quota used")}</strong><span>${t("요금제를 올리거나 사용량을 줄여 주세요.", "Upgrade your plan or trim usage before it runs out.")}</span><button class="ds-alert-close" data-ds-dismiss aria-label="${close}"></button></div>
+  <div class="ds-alert ds-alert--success" role="status"><strong>${t("배포를 마쳤어요", "Deployed")}</strong><span>${t("모든 리전에 새 버전을 적용했어요.", "The new version is live in every region.")}</span><button class="ds-alert-close" data-ds-dismiss aria-label="${close}"></button></div>
+  <div class="ds-alert ds-alert--warn" role="status"><strong>${t("사용량이 80%를 넘었어요", "80% of your quota used")}</strong><span>${t("사용량을 줄이거나 상위 요금제로 변경해 주세요.", "Upgrade your plan or trim usage before it runs out.")}</span><button class="ds-alert-close" data-ds-dismiss aria-label="${close}"></button></div>
 </div>`,
     toastButtons: (dlg) => `<div class="ds-row" style="--ds-gap:6px">
   <button class="ds-btn ds-btn--sm ds-btn--secondary" data-ds-toast="${t("설정을 저장했어요", "Settings saved")}" data-ds-tone="success">${I("check-circle")}${t("토스트", "Toast")}</button>
@@ -95,33 +95,33 @@ ${siteHeader(loc, path, "home")}
   <section class="bt t-hero" style="--i:0">
     <p class="lx-eyebrow">${t("이끼 디자인 시스템", "Ikki design system")}</p>
     <h1>${t("깔끔하고,<br><em>빠르게.</em>", "Clean.<br><em>Fast.</em>")}</h1>
-    <p class="ds-lead">${t("따뜻한 종이색 바탕에 이끼색 하나. 컴포넌트는 CSS만으로 움직이고, 강조색만 바꾸면 다른 브랜드가 돼요.", "Warm paper and a single moss green. Components run on CSS alone, and changing one accent gives you a different brand.")}</p>
-    <div class="ds-row"><a class="ds-btn ds-btn--primary ds-btn--lg" href="${href(loc, "/docs/")}">${t("시작하기", "Get started")}${I("arrow-right")}</a><a class="ds-btn ds-btn--secondary ds-btn--lg" href="#made">${t("예시 사이트 보기", "See it in use")}</a></div>
+    <p class="ds-lead">${t("CSS 파일 하나로 버튼부터 탭까지 바로 쓸 수 있어요.<br>브랜드에 맞게 색과 모서리를 바꿔 보세요.", "One CSS file gives you buttons, inputs and tabs. Adjust colors and corner radii to suit your brand.")}</p>
+    <div class="ds-row"><a class="ds-btn ds-btn--primary ds-btn--lg" href="${href(loc, "/docs/")}">${t("시작하기", "Get started")}${I("arrow-right")}</a><a class="ds-btn ds-btn--secondary ds-btn--lg" href="#made">${t("데모 보기", "See it in use")}</a></div>
   </section>
-  <section class="bt t-num" style="--i:1"><b>${CSS_KB}<small>KB</small></b><span>${t("CSS 전부, 압축해서", "All the CSS, gzipped")}</span></section>
-  <section class="bt t-num t-accent" style="--i:2"><b>60<small>fps</small></b><span>${t("CPU를 4배 늦춘 폰에서", "On a phone slowed 4×")}</span></section>
+  <section class="bt t-num" style="--i:1"><b>${CSS_KB}<small>KB</small></b><span>${t("CSS 용량(gzip)", "All the CSS, gzipped")}</span></section>
+  <section class="bt t-num t-accent" style="--i:2"><b>60<small>fps</small></b><span>${t("모바일 · CPU 4배 감속", "On a phone slowed 4×")}</span></section>
   <section class="bt t-brands" style="--i:3">
-    <h2 class="bt-label">${t("색만 바꾼 브랜드 넷", "Four brands, one system")}</h2>
+    <h2 class="bt-label">${t("브랜드별 강조색", "Four brands, one system")}</h2>
     <div class="bt-brands">${[["moss", t("새싹 마켓", "Sprout Market"), "#386F3B"], ["dusk", t("노을 스테이", "Dusk Stay"), "#A8452B"], ["wave", t("물결 노트", "Ripple Notes"), "#2C6386"], ["plum", t("자두 플레이어", "Jadu Player"), "#80406F"]].map(([k, n, h]) => `<span class="br-${k}"><i></i><b>${n}</b><code>${h}</code></span>`).join("")}</div>
   </section>
 </div>
-<h2 class="bt-sec" id="made"><span>01</span>${t("만들어 본 서비스", "Built with Ikki")}</h2>
+<h2 class="bt-sec" id="made"><span>01</span>${t("직접 써보기", "Built with Ikki")}</h2>
 <div class="bt-grid g2">
   ${showcase(loc)}
 </div>
-<h2 class="bt-sec" id="basics"><span>02</span>${t("기초", "Foundations")}<a class="bt-more" href="${href(loc, "/docs/")}">${t("문서에서 자세히", "Read the docs")}${I("arrow-right")}</a></h2>
+<h2 class="bt-sec" id="basics"><span>02</span>${t("기본 스타일과 컴포넌트", "Foundations")}<a class="bt-more" href="${href(loc, "/docs/")}">${t("문서 보기", "Read the docs")}${I("arrow-right")}</a></h2>
 <div class="bt-grid g3">
   <section class="bt t-color" style="--i:0">
     <h2 class="bt-label">${t("색", "Color")}</h2>
     <div class="bt-sw">${SWATCHES.map((n) => `<span style="--c:var(--ds-${n})" title="${n} ${hex(n).join(" / ")}"><i></i><code>${n}</code></span>`).join("")}</div>
   </section>
-  <section class="bt t-type" style="--i:1"><h2 class="bt-label">${t("글자", "Type")}</h2><p class="bt-aa">Aa<span>가</span></p><p class="ds-small ds-muted">${t("기기에 있는 글꼴을 써서 내려받을 파일이 없어요.", "System fonts, so there’s nothing to download.")}</p></section>
+  <section class="bt t-type" style="--i:1"><h2 class="bt-label">${t("글자", "Type")}</h2><p class="bt-aa">Aa<span>가</span></p><p class="ds-small ds-muted">${t("기기에 설치된 글꼴을 사용해요. 웹폰트는 따로 불러오지 않아요.", "System fonts, so there’s nothing to download.")}</p></section>
   <section class="bt t-dark" style="--i:2">
-    <h2 class="bt-label">${t("어두운 화면", "Dark mode")}</h2>
+    <h2 class="bt-label">${t("다크 모드", "Dark mode")}</h2>
     ${p.toggles("bt-t")}
     <div class="ds-progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="${t("사용량", "Usage")}"><span style="--value:.64"></span></div>
   </section>
-  <section class="bt t-motion" style="--i:3"><h2 class="bt-label">${t("모션", "Motion")}</h2><div class="bt-orbit" aria-hidden="true"><i></i><i></i><i></i></div><p class="ds-small ds-muted">${t("transform과 opacity만 움직여요.", "Only transform and opacity move.")}</p></section>
+  <section class="bt t-motion" style="--i:3"><h2 class="bt-label">${t("모션", "Motion")}</h2><div class="bt-orbit" aria-hidden="true"><i></i><i></i><i></i></div><p class="ds-small ds-muted">${t("transform과 opacity로 움직임을 표현해요.", "Only transform and opacity move.")}</p></section>
   <section class="bt t-tabs" style="--i:4"><h2 class="bt-label">${t("탭", "Tabs")}</h2>${p.tabs("bt-tab")}</section>
   <section class="bt t-alerts" style="--i:5"><h2 class="bt-label">${t("알림", "Alerts")}</h2>${p.alertBench("bt-alerts")}</section>
   <section class="bt t-buttons" style="--i:6"><h2 class="bt-label">${t("버튼", "Buttons")}</h2>${p.buttons()}${p.toastButtons("home-dlg")}</section>
@@ -134,8 +134,8 @@ ${siteHeader(loc, path, "home")}
       <label class="ds-check"><input type="radio" name="bt-ship">${t("빠른 배송", "Express delivery")}</label>
     </div>
   </section>
-  <section class="bt t-icons" style="--i:8"><h2 class="bt-label">${t("아이콘 24개", "24 icons")}</h2><div class="bt-icons">${ICON_SET.map((n) => I(n)).join("")}</div></section>
-  <section class="bt t-radius" style="--i:9"><h2 class="bt-label">${t("모서리", "Corners")}</h2><div class="bt-nest" aria-hidden="true"><i></i><i></i><i></i></div><p class="ds-small ds-muted">${t("높이에 맞춰 둥글기가 정해져요.", "Roundness follows height.")}</p></section>
+  <section class="bt t-icons" style="--i:8"><h2 class="bt-label">${t("아이콘", "Icons")}</h2><div class="bt-icons">${ICON_SET.map((n) => I(n)).join("")}</div></section>
+  <section class="bt t-radius" style="--i:9"><h2 class="bt-label">${t("모서리", "Corners")}</h2><div class="bt-nest" aria-hidden="true"><i></i><i></i><i></i></div><p class="ds-small ds-muted">${t("요소가 높을수록 모서리가 더 둥글어져요.", "Roundness follows height.")}</p></section>
   <section class="bt t-badges" style="--i:10"><h2 class="bt-label">${t("상태 표시", "Status")}</h2>${p.badges()}${p.progress()}</section>
 </div>
 </main>
@@ -193,21 +193,21 @@ ${siteHeader(loc, path, "docs")}
   <p class="dc-eyebrow">${t("문서", "Docs")}</p>
   <h1>${t("시작하기", "Getting started")}</h1>
   <p class="dc-intro">${t(
-    "이끼는 CSS 한 파일과 선택 JS 한 파일로 된 디자인 시스템이에요. 빌드 도구도 프레임워크도 필요 없어요. 페이지에 넣으면 버튼, 입력창, 탭, 대화상자가 바로 동작해요.",
+    "CSS 파일 하나만 연결하면 버튼과 입력창, 탭을 바로 쓸 수 있어요. 토스트 알림처럼 JavaScript가 필요한 기능을 쓸 때만 ds.js를 추가하세요. 별도의 빌드 도구나 프레임워크는 필요 없어요.",
     "Ikki is one CSS file plus an optional JS file. No build step, no framework. Drop it into a page and buttons, inputs, tabs and dialogs just work.")}</p>
   <ol class="dc-steps">
-    <li><b>${t("파일 두 개를 넣어요", "Add two files")}</b>${code(`<link rel="stylesheet" href="https://design-system-lime-zeta.vercel.app/dist/ds.min.css">
+    <li><b>${t("스타일시트와 필요한 스크립트를 연결하세요", "Link the stylesheet and any scripts you need")}</b>${code(`<link rel="stylesheet" href="https://design-system-lime-zeta.vercel.app/dist/ds.min.css">
 <script src="https://design-system-lime-zeta.vercel.app/dist/ds.js" defer></script>`)}</li>
-    <li><b>${t("클래스를 붙여요", "Use the classes")}</b>${code(`<button class="ds-btn ds-btn--primary">${t("저장", "Save")}</button>
+    <li><b>${t("HTML 요소에 클래스를 추가하세요", "Use the classes")}</b>${code(`<button class="ds-btn ds-btn--primary">${t("저장", "Save")}</button>
 <input class="ds-input" placeholder="name@example.com">
 <input class="ds-switch" type="checkbox" role="switch">`)}</li>
-    <li><b>${t("필요한 만큼 덮어써요", "Override what you need")}</b><p class="ds-muted">${t(
-      "모든 스타일이 cascade layer 안에 있어서, 여러분의 CSS가 <code>!important</code> 없이 이겨요.",
-      "Every rule lives in a cascade layer, so your own CSS wins without <code>!important</code>.")}</p>${code(`.ds-btn { border-radius: 999px; }   /* ${t("이것만으로 덮어써져요", "that's all it takes")} */`)}</li>
+    <li><b>${t("원하는 스타일만 바꾸세요", "Override what you need")}</b><p class="ds-muted">${t(
+      "이끼는 모든 스타일을 CSS 레이어 안에 정의해요. 레이어 밖에 작성한 스타일은 <code>!important</code> 없이도 우선 적용돼요.",
+      "Every rule lives in a cascade layer, so your own CSS wins without <code>!important</code>.")}</p>${code(`.ds-btn { border-radius: 999px; }   /* ${t("버튼 모서리를 둥글게", "that's all it takes")} */`)}</li>
   </ol>
   <div class="dc-facts">
-    <div class="stat"><b>${CSS_KB}KB</b><span>${t("CSS 전부 (gzip)", "All CSS (gzip)")}</span></div>
-    <div class="stat"><b>${JS_KB}KB</b><span>${t("선택 JS (gzip)", "Optional JS (gzip)")}</span></div>
+    <div class="stat"><b>${CSS_KB}KB</b><span>${t("CSS 용량(gzip)", "All CSS (gzip)")}</span></div>
+    <div class="stat"><b>${JS_KB}KB</b><span>${t("JS 용량(gzip, 선택 사항)", "Optional JS (gzip)")}</span></div>
     <div class="stat"><b>0KB</b><span>${t("웹폰트", "Web fonts")}</span></div>
     <div class="stat"><b>${noJs.filter(([, v]) => v).length} / ${noJs.length}</b><span>${t("JS 없이 동작하는 컴포넌트", "Components that work without JS")}</span></div>
   </div>
@@ -216,7 +216,7 @@ ${siteHeader(loc, path, "docs")}
 <section id="theming">
   <h2>${t("브랜드 색 바꾸기", "Your brand color")}</h2>
   <p>${t(
-    "강조색 토큰 여섯 개만 덮어쓰면 모든 컴포넌트가 따라 바뀌어요. <code>light-dark()</code>로 라이트와 다크 값을 함께 적어요. 아래 넷은 예시 사이트에 쓴 값이고, 모두 WCAG AA 대비를 확인했어요.",
+    "강조색 토큰 6개를 바꾸면 모든 컴포넌트에 새 색이 적용돼요. <code>light-dark()</code>에 라이트 모드와 다크 모드의 색을 순서대로 지정하세요. 아래 네 브랜드의 색 조합은 모두 WCAG AA 대비 기준을 충족해요.",
     "Override six accent tokens and every component follows. Write the light and dark values together with <code>light-dark()</code>. The four below are the ones the example sites use, all checked for WCAG AA contrast.")}</p>
   <div class="dc-brands" style="margin-block:20px">
     ${[["moss", t("이끼 (기본)", "Ikki (default)")], ["dusk", t("노을", "Dusk")], ["wave", t("물결", "Ripple")], ["plum", t("자두", "Plum")]].map(([k, n]) => `<div class="dc-brand br-${k}"><b><i></i>${n}</b><div class="ds-row" style="--ds-gap:6px"><button class="ds-btn ds-btn--primary ds-btn--sm">${t("예약", "Book")}</button><button class="ds-btn ds-btn--soft ds-btn--sm">${t("찜", "Save")}</button><span class="ds-badge ds-badge--accent ds-badge--dot">${t("새 소식", "New")}</span></div><input class="ds-switch" type="checkbox" role="switch" checked aria-label="${n}"></div>`).join("")}
@@ -256,7 +256,7 @@ ${siteHeader(loc, path, "docs")}
 <section id="type">
   <h2>${t("글자", "Type")}</h2>
   <p>${t(
-    "기기에 있는 글꼴을 써요. Pretendard가 깔려 있으면 Pretendard, 아니면 SF·Segoe UI·Roboto예요. 한글과 영문을 한 줄에 섞어도 높이가 맞고, 큰 제목은 화면 폭에 따라 부드럽게 커져요.",
+    "기기에 Pretendard가 설치돼 있으면 먼저 사용하고, 없으면 시스템 글꼴을 사용해요. 큰 제목은 화면 너비에 맞춰 크기가 바뀌어요.",
     "Ikki uses the fonts already on the device: Pretendard if installed, otherwise SF, Segoe UI or Roboto. Korean and Latin sit on one baseline, and large headings scale smoothly with the viewport.")}</p>
   <div style="margin-top:12px">
     <div class="type-row"><code>display · 36–60px</code><p style="font-size:var(--ds-text-4xl)">${t("차분하게 반응하는 화면", "Calm by design")}</p></div>
@@ -293,7 +293,7 @@ ${siteHeader(loc, path, "docs")}
 <section id="motion">
   <h2>${t("모션", "Motion")}</h2>
   <p>${t(
-    "짧은 반응은 120ms, 보통 전환은 200ms, 큰 이동은 320ms예요. 눌렀을 때 살짝 튀는 느낌은 spring 곡선으로 내요. 움직이는 건 transform과 opacity뿐이라 느린 폰에서도 프레임이 떨어지지 않아요. 기기에서 ‘동작 줄이기’를 켜면 전부 즉시 바뀌어요.",
+    "짧은 반응에는 120ms, 일반적인 전환에는 200ms, 이동 거리가 길 때는 320ms를 사용해요. 살짝 튀는 효과는 spring 곡선으로 표현해요. 기기에서 ‘동작 줄이기’를 켜면 애니메이션을 생략해요.",
     "Quick feedback takes 120ms, ordinary transitions 200ms, big moves 320ms. The little bounce on press comes from a spring curve. Only transform and opacity animate, so frames hold up on slow phones. With Reduce Motion on, everything switches instantly.")}</p>
   <label class="ds-toggle-row" style="justify-content:flex-start;gap:12px;margin:20px 0 14px" for="motion-go"><input class="ds-switch" type="checkbox" role="switch" id="motion-go"><span>${t("움직여 보기", "Play")}</span></label>
   <div class="lanes">
@@ -384,7 +384,7 @@ ${demo("c-choice", t("선택", "Choice"), t("켜고 끄면 바로 적용되는 �
   <input class="ds-switch" type="checkbox" role="switch" id="sound">
 </label>`)}
 
-${demo("c-tabs", t("탭", "Tabs"), t("라디오 버튼으로 만들어서 화살표 키로 움직이고, <code>:has()</code>로 패널을 바꿔 JS가 필요 없어요. 패널은 5개까지 돼요.", "Built on radio buttons, so arrow keys work, and <code>:has()</code> swaps the panels with no JS. Up to five panels."), `
+${demo("c-tabs", t("탭", "Tabs"), t("방향키로 탭을 이동할 수 있어요. 라디오 버튼과 <code>:has()</code>를 사용해 JavaScript 없이 최대 5개 패널을 전환해요.", "Built on radio buttons, so arrow keys work, and <code>:has()</code> swaps the panels with no JS. Up to five panels."), `
     ${p.tabs("tab1")}
     <p class="spec-label">${t("세그먼트", "Segmented control")}</p>
     <div class="ds-seg" role="radiogroup" aria-label="${t("기간", "Range")}" style="justify-self:start">
@@ -400,7 +400,7 @@ ${demo("c-tabs", t("탭", "Tabs"), t("라디오 버튼으로 만들어서 화살
   </div>
 </div>`)}
 
-${demo("c-acc", t("아코디언", "Accordion"), t("<code>&lt;details&gt;</code> 그대로라 검색(⌘F)에도 걸리고 JS가 필요 없어요.", "Plain <code>&lt;details&gt;</code>, so find-in-page reaches hidden text and no JS is needed."), `
+${demo("c-acc", t("아코디언", "Accordion"), t("<code>&lt;details&gt;</code>를 사용해 JavaScript 없이 열고 닫을 수 있어요. 접힌 내용도 브라우저에서 검색할 수 있어요.", "Plain <code>&lt;details&gt;</code>, so find-in-page reaches hidden text and no JS is needed."), `
     <div class="ds-acc-group">
       <details class="ds-acc" open><summary>${t("요금은 언제 나가요?", "When am I billed?")}</summary><p>${t("매달 1일에 지난달 쓴 만큼 나가요.", "On the 1st of each month, for what you used the month before.")}</p></details>
       <details class="ds-acc"><summary>${t("팀원은 몇 명까지 초대할 수 있어요?", "How many people can I invite?")}</summary><p>${t("프로 요금제는 10명, 팀 요금제는 제한이 없어요.", "Up to 10 on Pro. No limit on Team.")}</p></details>
@@ -420,12 +420,12 @@ ${demo("c-alert", t("알림", "Alert"), t("× 로 닫으면 아래 알림이 빈
       <button class="ds-btn ds-btn--sm ds-btn--secondary" data-add-alert="danger">${I("x-circle")}${t("오류", "Error")}</button>
     </div>
     <div class="ds-stack alerts" id="alerts" style="--ds-gap:10px">
-      <div class="ds-alert ds-alert--success" role="status"><strong>${t("배포를 마쳤어요", "Deployed")}</strong><span>${t("새 버전이 모든 리전에 나갔어요.", "The new version is live in every region.")}</span><button class="ds-alert-close" data-ds-dismiss aria-label="${t("닫기", "Dismiss")}"></button></div>
+      <div class="ds-alert ds-alert--success" role="status"><strong>${t("배포를 마쳤어요", "Deployed")}</strong><span>${t("모든 리전에 새 버전을 적용했어요.", "The new version is live in every region.")}</span><button class="ds-alert-close" data-ds-dismiss aria-label="${t("닫기", "Dismiss")}"></button></div>
       <div class="ds-alert" role="status"><strong>${t("점검 예정", "Scheduled maintenance")}</strong><span>${t("12월 20일 새벽 2시에 10분간 점검해요.", "10 minutes at 2 a.m. on December 20.")}</span><button class="ds-alert-close" data-ds-dismiss aria-label="${t("닫기", "Dismiss")}"></button></div>
       <div class="ds-alert ds-alert--danger" role="alert"><strong>${t("결제하지 못했어요", "Payment failed")}</strong><span>${t("카드 정보를 확인해 주세요.", "Check your card details.")}</span><button class="ds-alert-close" data-ds-dismiss aria-label="${t("닫기", "Dismiss")}"></button></div>
     </div>`, `<div class="ds-alert ds-alert--success" role="status">
   <strong>${t("배포를 마쳤어요", "Deployed")}</strong>
-  <span>${t("새 버전이 모든 리전에 나갔어요.", "The new version is live in every region.")}</span>
+  <span>${t("모든 리전에 새 버전을 적용했어요.", "The new version is live in every region.")}</span>
   <button class="ds-alert-close" data-ds-dismiss aria-label="${t("닫기", "Dismiss")}"></button>
 </div>`)}
 
@@ -449,7 +449,7 @@ ${demo("c-progress", t("진행과 로딩", "Progress"), t("스켈레톤과 스�
 <span class="ds-skeleton" style="width:60%"></span>
 <span class="ds-spinner" role="status" aria-label="${t("불러오는 중", "Loading")}"></span>`)}
 
-${demo("c-dialog", t("대화상자와 토스트", "Dialog & toast"), t("대화상자는 <code>command</code> 속성으로 열어서 JS가 필요 없어요. 폰 폭에서는 아래에서 올라오는 시트가 돼요. 토스트는 새 것이 들어오면 먼저 뜬 것이 위로 밀려요(최대 4개).", "Dialogs open with the <code>command</code> attribute, no JS required, and turn into a bottom sheet on phones. New toasts push older ones up (four at most)."), `
+${demo("c-dialog", t("대화상자와 토스트", "Dialog & toast"), t("대화상자는 <code>command</code> 속성으로 열어요. 모바일에서는 화면 아래에서 올라와요. 토스트 알림은 최신 알림이 맨 아래에 오도록 최대 4개까지 표시해요.", "Dialogs open with the <code>command</code> attribute, no JS required, and turn into a bottom sheet on phones. New toasts push older ones up (four at most)."), `
     <div class="ds-row" style="--ds-gap:6px">
       <button class="ds-btn ds-btn--danger" commandfor="dlg-delete" command="show-modal">${I("trash")}${t("프로젝트 삭제", "Delete project")}</button>
       <button class="ds-btn ds-btn--secondary" data-ds-toast="${t("설정을 저장했어요", "Settings saved")}" data-ds-tone="success">${I("check-circle")}${t("토스트", "Toast")}</button>
@@ -481,12 +481,12 @@ ds.setTheme("dark");                      ${t('// "light" | "dark" | null (기�
 <section id="perf">
   <h2>${t("성능과 접근성", "Performance")}</h2>
   <p>${t(
-    `${perf.date}에 쟀어요. Chrome 헤드리스로 390px 폭 폰을 흉내 내고 CPU를 ${perf.cpuSlowdown}배 늦춘 뒤(Lighthouse의 ‘보통 폰’ 기준) 시나리오마다 ${perf.runs}번 돌린 중앙값이에요. <code>npm run measure</code>로 다시 잴 수 있어요.`,
+    `${perf.date}에 헤드리스 Chrome에서 측정했어요. 화면 너비는 390px, CPU 감속은 ${perf.cpuSlowdown}배로 설정했어요. 아래 수치는 시나리오별로 ${perf.runs}회 측정한 중앙값이에요. <code>npm run measure</code>로 직접 측정할 수 있어요.`,
     `Measured on ${perf.date}: headless Chrome emulating a 390px-wide phone with the CPU slowed ${perf.cpuSlowdown}× (Lighthouse’s mid-tier mobile), median of ${perf.runs} runs per scenario. Rerun with <code>npm run measure</code>.`)}</p>
   <div class="dc-facts" style="margin-bottom:24px">
-    <div class="stat"><b>${minFps}fps</b><span>${t("가장 무거운 시나리오", "Heaviest scenario")}</span></div>
+    <div class="stat"><b>${minFps}fps</b><span>${t("최저 프레임 속도", "Heaviest scenario")}</span></div>
     <div class="stat"><b>${CSS_KB}KB</b><span>${t("CSS gzip · 목표 15KB 이하", "CSS gzip · budget 15KB")}</span></div>
-    <div class="stat"><b>${perf.cls}</b><span>${t("레이아웃 흔들림(CLS)", "Layout shift (CLS)")}</span></div>
+    <div class="stat"><b>${perf.cls}</b><span>${t("누적 레이아웃 이동(CLS)", "Layout shift (CLS)")}</span></div>
     <div class="stat"><b>${passCount} / ${perf.contrast.length}</b><span>${t("WCAG AA 통과한 색 조합", "Color pairs passing WCAG AA")}</span></div>
   </div>
   <div class="table-wrap">

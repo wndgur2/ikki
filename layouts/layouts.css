@@ -86,6 +86,7 @@
 .t-num span { color: var(--ds-ink-2); font-size: var(--ds-text-sm); }
 .t-accent { background: var(--ds-accent); border-color: transparent; color: var(--ds-on-accent); }
 .t-accent small, .t-accent span { color: var(--ds-on-accent); }
+.t-accent ::selection { background: var(--ds-on-accent); color: var(--ds-accent); }
 .t-accent::after { background: radial-gradient(closest-side, color-mix(in srgb, var(--ds-on-accent) 22%, transparent), transparent); }
 
 .bt-sw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -414,7 +415,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bt-orbit i, .ch-hint .ds-icon { animation: none; }
+  .bt, .bt-orbit i, .ch-hint .ds-icon { animation: none; }
 }
 
 /* bento: control tiles read top-down; showcase tiles keep content anchored to the bottom */

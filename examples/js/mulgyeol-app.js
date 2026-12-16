@@ -314,7 +314,7 @@ window.ex.ready((signal) => {
   });
   on(d.querySelector("[data-share-copy]"), "click", async () => {
     try { await navigator.clipboard.writeText(shareUrl.value); toast(t("링크를 복사했어요", "Link copied"), { tone: "success" }); }
-    catch { shareUrl.select(); toast(t("복사하지 못했어요. 링크를 직접 골라 복사해 주세요.", "Couldn't copy. Select the link and copy it yourself."), { tone: "danger" }); }
+    catch { shareUrl.select(); toast(t("링크를 복사하지 못했어요. 선택된 링크를 직접 복사해 주세요.", "Couldn't copy. Select the link and copy it yourself."), { tone: "danger" }); }
   });
   on(shareView, "click", (e) => { if (shareView.hasAttribute("aria-disabled")) e.preventDefault(); });
 

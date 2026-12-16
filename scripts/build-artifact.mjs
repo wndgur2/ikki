@@ -118,7 +118,7 @@ put("README.md", `# ${NAME}
 |---|---|---|
 | 기본 테마 대비 | 본문 4.5:1, 조작 경계·아이콘 3:1 | 라이트·다크 색 조합 ${perf.contrast.filter((c) => c.pass).length}/${perf.contrast.length} 통과 |
 | 모션 | 보통 성능의 폰에서 60fps | 시나리오별 중앙값 중 최저 ${minFps}fps |
-| 코어 용량 | CSS gzip 15KB 이하 | CSS ${kb(perf.size["dist/ds.min.css"].gzip)}KB, 선택 JS ${kb(perf.size["dist/ds.js"].gzip)}KB (gzip) |
+| 코어 용량 | CSS gzip 15KB 이하 | CSS ${kb(perf.size["dist/ds.min.css"].gzip)}KB, JS(선택 사항) ${kb(perf.size["dist/ds.js"].gzip)}KB (gzip) |
 | JS 없이 사용 | 기본 동작 유지 | 검사 항목 ${Object.values(perf.noJs).filter(Boolean).length}/${Object.keys(perf.noJs).length} 통과 |
 
 [측정 기록](../../docs/perf.md)은 Chrome 헤드리스에서 390×844 화면과 CPU ${perf.cpuSlowdown}배 감속으로 휴대폰을 모의한 결과입니다. 시나리오마다 ${perf.runs}회 실행한 중앙값을 사용합니다. 실제 제품에서 바뀐 색 조합과 화면 성능은 별도로 확인합니다.

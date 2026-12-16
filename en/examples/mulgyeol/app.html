@@ -7,16 +7,16 @@
 <link rel="alternate" hreflang="ko" href="/examples/mulgyeol/app.html">
 <link rel="alternate" hreflang="en" href="/en/examples/mulgyeol/app.html">
 <link rel="icon" href="/icons/leaf.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/dist/ds.min.css?v=0eb041fb">
-<link rel="stylesheet" href="/site/site.css?v=2534b644">
+<link rel="stylesheet" href="/dist/ds.min.css?v=624605d2">
+<link rel="stylesheet" href="/site/site.css?v=fa288f3b">
 <link rel="stylesheet" href="/examples/examples.css?v=df6a0796">
-<link rel="stylesheet" href="/examples/mulgyeol.css?v=eede2ad4">
+<link rel="stylesheet" href="/examples/mulgyeol.css?v=d2d3df53">
 <script>window.__lang={"ko":"/examples/mulgyeol/app.html","en":"/en/examples/mulgyeol/app.html"}</script>
 <script src="/site/site.js?v=6ab98142"></script>
 <script src="/dist/ds.js?v=f20906e2" defer></script>
 <script src="/examples/js/ex.js?v=b6ffdeae" defer></script>
 <script src="/examples/js/mg-md.js?v=594c39f4" defer></script>
-<script src="/examples/js/mulgyeol-app.js?v=c6c68764" defer></script>
+<script src="/examples/js/mulgyeol-app.js?v=8604db98" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"immediate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <!-- prefetch -->
 <link rel="prefetch" href="/examples/js/mulgyeol.js?v=19c6daea">
@@ -24,7 +24,7 @@
 <body class="ex mg mg-appbody">
 <div class="st-ribbon">
   <a href="/en/examples/"><svg class="ds-icon" style="transform:scaleX(-1)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></svg>All examples</a>
-  <span>A demo built with the Ikki design system. Nothing is actually ordered or booked.</span>
+  <span>Demo app. Notes are saved only in this browser.</span>
   <nav class="st-lang" aria-label="Language"><a href="/examples/mulgyeol/app.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="/en/examples/mulgyeol/app.html" hreflang="en" lang="en" data-lang="en" aria-current="true"><span class="st-lang-pill" aria-hidden="true"></span>English</a></nav>
 </div>
 <div class="mg-offline" role="status" data-offline hidden><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.25M12 7.75v.01"/></svg>You're offline. Everything you write is still saved on this device.</div>
@@ -77,7 +77,7 @@
 </dialog>
 <dialog class="ds-dialog mg-share-dlg" id="share-dlg" closedby="any" aria-labelledby="share-dlg-t">
   <h2 id="share-dlg-t">Share note</h2>
-  <label class="ds-toggle-row" for="share-on"><span><b>Share with a link</b><span class="ds-small ds-muted">Anyone with the link can read it, not edit it.</span></span><input class="ds-switch" type="checkbox" role="switch" id="share-on" data-share-on></label>
+  <label class="ds-toggle-row" for="share-on"><span><b>Share with a link</b><span class="ds-small ds-muted">The link opens a read-only view of the note.</span></span><input class="ds-switch" type="checkbox" role="switch" id="share-on" data-share-on></label>
   <div class="mg-share-link"><input class="ds-input" readonly data-share-url aria-label="Share link"><button class="ds-btn ds-btn--secondary" type="button" data-share-copy><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>Copy</button></div>
   <p class="ds-small ds-muted">It's a demo, so the link only opens in this browser.</p>
   <div class="ds-dialog-actions"><a class="ds-btn ds-btn--ghost" href="/en/examples/mulgyeol/share.html" data-share-view>View shared page</a><button class="ds-btn ds-btn--primary" commandfor="share-dlg" command="close">Done</button></div>
