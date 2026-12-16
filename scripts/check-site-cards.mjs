@@ -17,22 +17,37 @@ try {
     });
     const errors = [];
     page.on("pageerror", err => errors.push(err.message));
-    // Both snapshots must exist for the browser to interpolate the card and viewport.
+    // Measure the incoming viewport and the shared card on return.
     await page.addInitScript(() => {
       addEventListener("pagereveal", async ({ viewTransition }) => {
-        if (!viewTransition) { window.zoom = false; return; }
-        await viewTransition.ready;
-        const animations = document.getAnimations();
-        const zoom = animations.some(a => a.effect.pseudoElement === "::view-transition-group(site-card)");
-        await viewTransition.finished;
-        window.zoom = zoom;
+        if (viewTransition) {
+          await viewTransition.ready;
+          const paired = document.getAnimations().some(a => a.effect.pseudoElement === "::view-transition-group(site-card)");
+          await viewTransition.finished;
+          window.zoom = paired ? "collapse" : "none";
+          return;
+        }
+        requestAnimationFrame(async () => {
+          const zoom = document.body.getAnimations().find(a => a.id === "site-expand");
+          if (!zoom) { window.zoom = "none"; return; }
+          const first = zoom.effect.getKeyframes()[0];
+          const matrix = new DOMMatrix(first.transform);
+          await zoom.finished;
+          window.zoom = [matrix.e, matrix.f, matrix.a * innerWidth, matrix.d * innerHeight];
+        });
       });
       addEventListener("pageswap", () => { delete window.zoom; });
     });
-    const checkZoom = async () => {
+    const checkZoom = async (card) => {
       if (mode === "no-js") return;
       await page.waitForFunction(() => window.zoom !== undefined);
-      assert.equal(await page.evaluate(() => window.zoom), mode !== "reduce", page.url());
+      const result = await page.evaluate(() => window.zoom);
+      if (mode === "reduce") assert.equal(result, "none", page.url());
+      else if (!card) assert.equal(result, "collapse", page.url());
+      else {
+        const bounds = [card.x, card.y, card.width, card.height];
+        assert.ok(bounds.every((n, i) => Math.abs(n - result[i]) < 5), page.url() + " zoomed from " + result + " instead of " + bounds);
+      }
     };
     await page.goto(base);
     const prefix = mode === "touch" || mode === "no-js" ? "/en/" : "/";
@@ -49,19 +64,19 @@ try {
       await card.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
       if (mode !== "no-js") await page.waitForFunction(() => !document.activeViewTransition);
       if (mode !== "no-js") await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
-      const top = (await card.boundingBox()).y;
+      const box = await card.boundingBox();
 
       if (mode === "keyboard") await card.press("Enter");
       else if (mobile) await card.locator(".sc-preview").tap();
       else await card.locator("h3").click();
       await page.waitForURL(url => url.pathname === path);
-      await checkZoom();
+      await checkZoom(box);
       await page.goBack();
       await page.waitForURL(url => url.pathname === prefix);
       await checkZoom();
       if (mode === "keyboard" || mode === "touch") {
         const after = (await card.boundingBox()).y;
-        assert.ok(Math.abs(after - top) < 5, path + " lost its card position " + top + " → " + after);
+        assert.ok(Math.abs(after - box.y) < 5, path + " lost its card position " + box.y + " → " + after);
       }
     }
     assert.deepEqual(errors, []);

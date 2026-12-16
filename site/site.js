@@ -148,20 +148,30 @@
   const pathOf = (url) => { try { return new URL(url).pathname; } catch { return ""; } };
   const isBack = (from, to) => from != null && to != null && to < from;
 
-  // Pair a visible home card with the entire viewport of its site, in either direction.
-  const sitePreview = (peer, arriving = false) => {
-    const landing = d.body?.classList.contains("ex-landing") && ["/", "/en/", "/layouts/bento.html"].includes(peer);
-    // On history traversal the browser can restore scroll after pagereveal.
-    const target = landing ? root : [...d.querySelectorAll("a[data-site]")].find(a => a.pathname === peer && (arriving || onScreen(a)));
-    if (!target) return false;
-    if (!landing && window.navigation) {
-      const state = navigation.currentEntry.getState();
-      if (!arriving) navigation.updateCurrentEntry({ state: { ...state, cardScroll: scrollY } });
-      else if (state?.cardScroll != null) scrollTo({ top: state.cardScroll, behavior: "instant" });
-    }
-    root.classList.add("st-site-vt");
-    name(target, "site-card");
-    return true;
+  // Save just the card bounds in this history entry. Capturing the whole home
+  // page would hold up the first frame of each example.
+  const siteCard = (path) => [...d.querySelectorAll("a[data-site]")].find(a => a.pathname === path);
+  const rememberCard = (card) => {
+    const entry = window.navigation?.currentEntry;
+    if (!entry) return;
+    const { left, top, width, height } = card.getBoundingClientRect();
+    const preview = { path: card.pathname, left, top, width, height, scrollY };
+    navigation.updateCurrentEntry({ state: { ...entry.getState(), preview } });
+  };
+  const expand = (card) => {
+    const x = card.width / innerWidth, y = card.height / innerHeight;
+    const start = `translate(${card.left}px, ${card.top}px) scale(${x}, ${y})`;
+    root.classList.add("st-expand");
+    const motion = d.body.animate([{ transform: start }, { transform: "none" }], {
+      duration: 320, easing: "cubic-bezier(.16, 1, .3, 1)", id: "site-expand",
+    });
+    const finish = () => motion.finish();
+    addEventListener("scroll", finish, { once: true });
+    const done = () => {
+      removeEventListener("scroll", finish);
+      root.classList.remove("st-expand");
+    };
+    motion.finished.then(done, done);
   };
 
   addEventListener("pageswap", (e) => {
@@ -169,7 +179,14 @@
     const to = pathOf(e.activation.entry.url);
     const back = e.activation.navigationType === "traverse" && isBack(window.navigation?.currentEntry?.index, e.activation.entry.index);
     clear();
-    if (sitePreview(to)) return;
+    const card = siteCard(to);
+    if (card && onScreen(card)) rememberCard(card);
+    // On return, collapse the example into the original card over the live home page.
+    if (back && d.body?.classList.contains("ex-landing") && e.activation.entry.getState()?.preview?.path === location.pathname) {
+      root.classList.add("st-site-vt");
+      name(root, "site-card");
+      return;
+    }
     // forward: the card that links to the next page; back: this page's own photo, to land on its card
     const hero = find(to) || (e.activation.navigationType === "traverse" && find(location.pathname));
     // Avoid waiting for a viewport snapshot unless a visible photo crosses pages.
@@ -187,16 +204,24 @@
     const from = act?.from;
     const back = act?.navigationType === "traverse" && isBack(from?.index, act.entry?.index);
     if (!e.viewTransition) {
-      // Animate the incoming content in place. The first frame is already readable.
+      // Animate the live page without delaying navigation for a snapshot.
       if (from?.url && act.navigationType !== "reload" && !d.body?.classList.contains("lx-bento")
           && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        const preview = from.getState()?.preview;
+        if (preview?.path === location.pathname && d.body?.classList.contains("ex-landing")) return expand(preview);
         d.querySelector("main")?.animate(
           [{ translate: back ? "-12px" : "12px", opacity: .9 }, { translate: "0", opacity: 1 }],
           { duration: 200, easing: "cubic-bezier(.16, 1, .3, 1)" });
       }
       return;
     }
-    if (from && !sitePreview(pathOf(from.url), true)) {
+    const card = back && siteCard(pathOf(from.url));
+    if (card) {
+      root.classList.add("st-site-vt");
+      const state = act.entry.getState();
+      if (state?.preview) scrollTo({ top: state.preview.scrollY, behavior: "instant" });
+      name(card, "site-card");
+    } else if (from) {
       if (back) e.viewTransition.types.add("back");
       name(find(location.pathname) || (act.navigationType === "traverse" ? find(pathOf(from.url)) : null));
     }
