@@ -67,17 +67,17 @@
 .sc-tools { min-height: 44px; gap: 6px; font-size: var(--ds-text-sm); }
 .sc-tools b { margin-right: auto; }
 .sc-tools a { color: var(--ds-accent-ink); gap: 4px; font-weight: 600; text-decoration: none; }
-.sc-tools select.ds-input { height: 36px; width: auto; padding: 0 8px; appearance: auto; font-size: var(--ds-text-sm); }
+.sc-tools .ds-select { width: auto; padding: 0 28px 0 10px; background-position: right 9px center; font-size: var(--ds-text-sm); }
 .sc-book, .sc-write { display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .sc-list { display: grid; flex: 1; gap: 12px; }
 .sc-item { font-size: var(--ds-text-sm); }
 .sc-item + .sc-item { padding-top: 12px; border-top: 1px solid var(--ds-border); }
-.sc-item a { flex: 1; font-size: var(--ds-text-xs); color: var(--ds-ink-2); line-height: 1.4; }
+.sc-item a { font-size: var(--ds-text-xs); color: var(--ds-ink-2); line-height: 1.4; }
 .sc-item a > svg { flex: none; width: min(26cqi, 120px); height: min(21cqi, 94px); border-radius: 14px; corner-shape: superellipse(1.5); }
 .br-moss .sc-item a > svg { height: auto; }
 .sc-item h4, .sc-item b { color: var(--ds-ink); font-size: var(--ds-text-sm); letter-spacing: -.02em; }
 .sc-item span { display: block; margin: 2px 0 5px; }
-.sc-item button { flex: none; }
+.sc-item button { flex: none; margin-left: auto; }
 .sc-logo:hover, .sc-tools a:hover, .sc-item a:hover h4 { text-decoration: underline; text-underline-offset: 3px; }
 .sc-paper { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 16px; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 18px; corner-shape: superellipse(1.5); }
 .sc-paper :is(input, textarea) { width: 100%; padding: 0; background: transparent; border: none; color: var(--ds-ink); font: inherit; }
@@ -87,7 +87,7 @@
 @container (max-width: 330px) {
   .sc-logo { gap: 6px; font-size: var(--ds-text-md); }
   .sc-nav .ds-btn, .sc-item .ds-btn { padding-inline: 10px; }
-  .sc-tools select.ds-input { padding-inline: 4px; font-size: var(--ds-text-xs); }
+  .sc-tools .ds-select { padding-inline: 8px 24px; background-position: right 7px center; font-size: var(--ds-text-xs); }
   .sc-item a, .sc-item { gap: 7px; }
   .sc-item a > svg { width: 21cqi; }
   .sc-item button .ds-icon { display: none; }

@@ -119,6 +119,7 @@
   }
   .ds-textarea { min-height: 6.5rem; padding-block: var(--ds-space-3); line-height: 1.5; resize: vertical; }
   .ds-select {
+    user-select: none;
     appearance: none;
     padding-right: var(--ds-space-10);
     background: var(--ds-raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23857e70' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 1rem center;

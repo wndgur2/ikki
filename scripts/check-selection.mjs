@@ -19,6 +19,27 @@ try {
     await page.mouse.up();
     assert.ok(await page.evaluate(() => getSelection().toString().length > 0), "drag must select text");
 
+    const tools = page.locator(".sc-book .sc-tools");
+    await tools.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const row = await tools.boundingBox();
+    await page.mouse.move(row.x + row.width - 6, row.y + row.height + 10);
+    await page.mouse.down();
+    await page.mouse.move(row.x + row.width / 2, row.y + 12, { steps: 10 });
+    await page.mouse.up();
+    for (const select of await tools.locator("select").all()) {
+      assert.equal(await select.evaluate(el => getComputedStyle(el).userSelect), "none");
+    }
+    assert.equal(await page.evaluate(() => getSelection().toString().trim()), "", "dragging between controls selected a stay");
+    for (const item of await page.locator(".sc-item").all()) {
+      await item.scrollIntoViewIfNeeded();
+      const gap = await item.evaluate(el => {
+        const text = el.querySelector("a div").getBoundingClientRect();
+        const button = el.querySelector("button").getBoundingClientRect();
+        return document.elementFromPoint((text.right + button.left) / 2, text.y + text.height / 2)?.closest("a") != null;
+      });
+      assert.equal(gap, false, "empty space navigates to a detail page");
+    }
+
     const check = async (selector, surface) => {
       const [ink, fill, background] = await page.locator(selector).first().evaluate((el, surface) => {
         const selection = getComputedStyle(el, "::selection");

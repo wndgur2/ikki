@@ -88,12 +88,7 @@
 ::view-transition-old(st-head), ::view-transition-new(st-head),
 ::view-transition-old(st-ribbon), ::view-transition-new(st-ribbon),
 ::view-transition-old(ex-head), ::view-transition-new(ex-head) { animation-duration: var(--ds-dur-2); }
-/* The incoming viewport grows from the card. Keep content below the fold clipped during the zoom. */
-.st-expand { background: var(--ds-surface); }
-.st-expand body { transform-origin: top left; clip-path: inset(0 0 calc(100% - 100dvh) 0); }
-/* During the transform, fixed descendants are positioned relative to the body. */
-.st-expand .ex-tabbar { top: 100dvh; bottom: auto; translate: 0 -100%; }
-/* Keep the example header in the viewport snapshot when collapsing it back into its card. */
+/* Capture the header with its page so it never floats over the expanding card. */
 .st-site-vt :is(.st-head, .ex-head, .st-ribbon) { view-transition-name: none; }
 .st-site-vt::view-transition-group(site-card) { z-index: 1; animation-duration: var(--ds-dur-4); }
 .st-site-vt::view-transition-image-pair(site-card) { overflow: clip; border-radius: clamp(0px, 100vw - 100%, 22px); }

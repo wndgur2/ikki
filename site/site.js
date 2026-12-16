@@ -148,35 +148,12 @@
   const pathOf = (url) => { try { return new URL(url).pathname; } catch { return ""; } };
   const isBack = (from, to) => from != null && to != null && to < from;
 
-  // Save just the card bounds in this history entry. Capturing the whole home
-  // page would hold up the first frame of each example.
+  // Pair the card and the example viewport in both directions. Keep the rest
+  // of the home page behind them until the expanding viewport covers it.
   const siteCard = (path) => [...d.querySelectorAll("[data-site]")].find(el => path.startsWith(el.dataset.site));
-  const rememberCard = (card, path) => {
-    const entry = window.navigation?.currentEntry;
-    if (!entry) return;
-    const { left, top, width, height } = card.getBoundingClientRect();
-    const preview = { path, left, top, width, height, scrollY };
-    navigation.updateCurrentEntry({ state: { ...entry.getState(), preview } });
-  };
-  const expand = (card) => {
-    // Reveal more of the page as it grows instead of stretching text to fit a tall card.
-    const scale = Math.max(card.width / innerWidth, card.height / innerHeight);
-    const transform = `translate(${card.left}px, ${card.top}px) scale(${scale})`;
-    const clip = (w, h, radius) => `inset(0 ${Math.max(0, innerWidth - w)}px calc(100% - ${h}px) 0 round ${radius}px)`;
-    root.classList.add("st-expand");
-    const motion = d.body.animate([
-      { transform, clipPath: clip(card.width / scale, card.height / scale, 22 / scale) },
-      { transform: "none", clipPath: clip(innerWidth, innerHeight, 0) },
-    ], {
-      duration: 320, easing: "cubic-bezier(.16, 1, .3, 1)", id: "site-expand",
-    });
-    const finish = () => motion.finish();
-    addEventListener("scroll", finish, { once: true });
-    const done = () => {
-      removeEventListener("scroll", finish);
-      root.classList.remove("st-expand");
-    };
-    motion.finished.then(done, done);
+  const pairSite = (el) => {
+    root.classList.add("st-site-vt");
+    name(el, "site-card");
   };
 
   addEventListener("pageswap", (e) => {
@@ -185,12 +162,14 @@
     const back = e.activation.navigationType === "traverse" && isBack(window.navigation?.currentEntry?.index, e.activation.entry.index);
     clear();
     const card = siteCard(to);
-    if (card && onScreen(card)) rememberCard(card, to);
+    const entry = window.navigation?.currentEntry;
+    if (entry && card && onScreen(card)) {
+      navigation.updateCurrentEntry({ state: { ...entry.getState(), preview: { path: to, scrollY } } });
+      return pairSite(card);
+    }
     // On return, collapse the example into the original card over the live home page.
     if (back && d.body?.classList.contains("ex") && e.activation.entry.getState()?.preview?.path === location.pathname) {
-      root.classList.add("st-site-vt");
-      name(root, "site-card");
-      return;
+      return pairSite(root);
     }
     // forward: the card that links to the next page; back: this page's own photo, to land on its card
     const hero = find(to) || (e.activation.navigationType === "traverse" && find(location.pathname));
@@ -212,8 +191,6 @@
       // Animate the live page without delaying navigation for a snapshot.
       if (from?.url && act.navigationType !== "reload" && !d.body?.classList.contains("lx-bento")
           && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-        const preview = from.getState()?.preview;
-        if (preview?.path === location.pathname && d.body?.classList.contains("ex")) return expand(preview);
         d.querySelector("main")?.animate(
           [{ translate: back ? "-12px" : "12px", opacity: .9 }, { translate: "0", opacity: 1 }],
           { duration: 200, easing: "cubic-bezier(.16, 1, .3, 1)" });
@@ -221,11 +198,12 @@
       return;
     }
     const card = back && siteCard(pathOf(from.url));
-    if (card) {
-      root.classList.add("st-site-vt");
+    if (from?.getState()?.preview?.path === location.pathname && d.body?.classList.contains("ex")) {
+      pairSite(root);
+    } else if (card) {
       const state = act.entry.getState();
       if (state?.preview) scrollTo({ top: state.preview.scrollY, behavior: "instant" });
-      name(card, "site-card");
+      pairSite(card);
     } else if (from) {
       if (back) e.viewTransition.types.add("back");
       name(find(location.pathname) || (act.navigationType === "traverse" ? find(pathOf(from.url)) : null));

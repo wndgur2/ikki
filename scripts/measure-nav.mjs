@@ -31,6 +31,7 @@ const ROUTES = process.env.ROUTE ? [JSON.parse(process.env.ROUTE)] : [
   ["홈 → 노을 스테이", "", '[data-site] .sc-logo[href="/examples/noeul/"]'],
   ["홈 → 물결 노트", "", '[data-site] .sc-logo[href="/examples/mulgyeol/"]'],
   ["홈 → 장바구니 담기", "", '[data-demo="add"] button[value="tomato"]'],
+  ["홈 → 숙소 상세", "", '[data-demo="book"] .sc-item a[href*="/s/seaside.html"]'],
   ["홈 → 숙소 예약", "", '[data-demo="book"] button[value="seaside"]'],
   ["홈 → 노트 만들기", "", '[data-demo="note"] button'],
   ["문서 → 예시 목록", "docs/", '.st-nav a[href="/examples/"]'],

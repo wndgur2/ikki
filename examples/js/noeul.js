@@ -30,6 +30,8 @@ window.ex.ready((signal) => {
   ].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("") + `<div class="no-total"><dt>${t("합계", "Total")}</dt><dd>${won(q.total)}</dd></div>`;
   // first free stay of `len` nights starting `from` days out
   const firstFree = (id, from = 3, len = 2) => { for (let i = from; i < 90; i++) { const a = addDays(today(), i), b = addDays(a, len); if (free(id, a, b)) return [a, b]; } return [null, null]; };
+  const stayDates = (id, p) => id && /^[1-5]$/.test(p.next)
+    ? firstFree(id, 0, +p.next) : [parse(p.in), parse(p.out)];
   const deadline = (a) => { const x = new Date(a); x.setHours(15); return new Date(x - 48 * 3600e3); }; // free cancellation until 48 h before 3 pm check-in
 
   // ── wishlist (every page) ──
@@ -115,9 +117,8 @@ window.ex.ready((signal) => {
     const box = stay.querySelector("[data-book]"), go = box.querySelector("[data-book-go]"), gIn = box.querySelector(`#g-${id}`);
     const first = new Date(today().getFullYear(), today().getMonth(), 1), last = new Date(first.getFullYear(), first.getMonth() + 5, 1);
     const p = params(), bookingPath = go.href.split("#")[0];
-    let a = parse(p.in), b = parse(p.out);
-    // No hash means a new visit. A guests-only hash means the dates were cleared.
-    if (!p.in && !p.out && !p.g) [a, b] = firstFree(id);
+    // A guests-only hash means the dates were cleared.
+    let [a, b] = p.next || p.in || p.out || p.g ? stayDates(id, p) : firstFree(id);
     if (a && (a < today() || booked(id, a))) a = null;
     if (!a || (b && (b <= a || nights(a, b) > MAX_NIGHTS || !free(id, a, b)))) b = null;
     if (p.g) { gIn.value = Math.min(max, Math.max(1, +p.g || 1)); clampStep(gIn.closest(".ex-step")); }
@@ -254,7 +255,7 @@ window.ex.ready((signal) => {
     on(window, "hashchange", () => location.reload()); // another stay or other dates: start the page over
     const p = params(), s = DATA[p.stay], g = Math.round(+p.g || 2);
     // Resolve a flexible booking once. Reloads and language changes keep those exact dates.
-    const [a, b] = s && /^[1-5]$/.test(p.next) ? firstFree(p.stay, 0, +p.next) : [parse(p.in), parse(p.out)];
+    const [a, b] = stayDates(s && p.stay, p);
     if (p.next && a && b) {
       const query = new URLSearchParams({ stay: p.stay, in: iso(a), out: iso(b), g });
       history.replaceState(history.state, "", "#" + query);

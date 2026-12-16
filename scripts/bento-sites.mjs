@@ -39,7 +39,7 @@ ${body}
   </form>`);
 
   const stays = STAYS.slice(0, 3);
-  const options = (max, unit, label) => `<select class="ds-input" aria-label="${label}" name="${unit}">${Array.from({ length: max }, (_, i) => {
+  const options = (max, unit, label) => `<select class="ds-select" aria-label="${label}" name="${unit}">${Array.from({ length: max }, (_, i) => {
     const n = i + 1;
     return `<option value="${n}"${n === 2 ? " selected" : ""}>${unit === "g" ? t(`${n}명`, `${n} guest${i ? "s" : ""}`) : t(`${n}박`, `${n} night${i ? "s" : ""}`)}</option>`;
   }).join("")}</select>`;

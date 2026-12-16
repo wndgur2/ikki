@@ -20,25 +20,19 @@ try {
     // Measure the incoming viewport and the shared card on return.
     await page.addInitScript(() => {
       addEventListener("pagereveal", async ({ viewTransition }) => {
-        if (viewTransition) {
-          await viewTransition.ready;
-          const paired = document.getAnimations().some(a => a.effect.pseudoElement === "::view-transition-group(site-card)");
-          await viewTransition.finished;
-          window.zoom = paired ? "collapse" : "none";
-          return;
-        }
-        requestAnimationFrame(async () => {
-          const zoom = document.body.getAnimations().find(a => a.id === "site-expand");
-          if (!zoom) { window.zoom = "none"; return; }
-          const first = zoom.effect.getKeyframes()[0];
-          const matrix = new DOMMatrix(first.transform);
-          // inset(0 right calc(100% - height) …) crops the page without distorting text.
-          const [, right, height] = first.clipPath.match(/^inset\(0px ([\d.]+)px calc\(100% - ([\d.]+)px/);
-          await zoom.finished;
-          window.zoom = matrix.a === matrix.d
-            ? [matrix.e, matrix.f, matrix.a * (innerWidth - right), matrix.d * height]
-            : "distorted";
-        });
+        if (!viewTransition) { window.zoom = "none"; return; }
+        await viewTransition.ready;
+        const group = document.getAnimations().find(a => a.effect.pseudoElement === "::view-transition-group(site-card)");
+        const first = group?.effect.getKeyframes()[0];
+        const fit = getComputedStyle(document.documentElement, "::view-transition-new(site-card)").objectFit;
+        const backdrop = getComputedStyle(document.documentElement, "::view-transition-old(root)").animationName;
+        await viewTransition.finished;
+        if (!first) { window.zoom = "none"; return; }
+        if (document.body.classList.contains("lx-bento")) { window.zoom = "collapse"; return; }
+        const matrix = new DOMMatrix(first.transform);
+        window.zoom = fit === "cover" && backdrop === "none" && matrix.a === matrix.d
+          ? [matrix.e, matrix.f, matrix.a * parseFloat(first.width), matrix.d * parseFloat(first.height)]
+          : "distorted or missing backdrop";
       });
       addEventListener("pageswap", () => { delete window.zoom; });
     });
@@ -105,10 +99,18 @@ try {
 
       await cards.nth(1).locator('[name="next"]').selectOption("3");
       await cards.nth(1).locator('[name="g"]').selectOption("1");
+      const detail = await activate(1, '.sc-item a[href*="/s/earth.html"]', "s/earth.html");
+      const selected = new URLSearchParams(new URL(page.url()).hash.slice(1));
+      assert.equal(Date.parse(selected.get("out")) - Date.parse(selected.get("in")), 3 * 86400000);
+      assert.equal(await page.locator("#g-earth").inputValue(), "1");
+      await back(1, detail);
+      assert.equal(await cards.nth(1).locator('[name="next"]').inputValue(), "3");
+      assert.equal(await cards.nth(1).locator('[name="g"]').inputValue(), "1");
       const booking = await activate(1, 'button[value="earth"]', "book.html");
       await page.waitForSelector("[data-bk-form-wrap]", { timeout: 3000 });
       const dates = new URLSearchParams(new URL(page.url()).hash.slice(1));
       assert.equal(dates.get("stay"), "earth");
+      for (const key of ["in", "out", "g"]) assert.equal(dates.get(key), selected.get(key));
       assert.equal(Date.parse(dates.get("out")) - Date.parse(dates.get("in")), 3 * 86400000);
       assert.equal(await page.locator("#bk-g").inputValue(), "1");
       assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("dusk-trips")).filter(trip => !trip.seed)), []);

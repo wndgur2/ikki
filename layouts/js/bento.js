@@ -37,6 +37,16 @@
     addEventListener("pageshow", refresh, { signal });
     addEventListener("storage", refresh, { signal });
     for (const form of document.querySelectorAll("form[data-demo]")) {
+      if (form.dataset.demo === "book") {
+        // Keep normal link behavior, including opening a stay in a new tab.
+        const syncStays = () => {
+          const query = new URLSearchParams(new FormData(form));
+          for (const link of form.querySelectorAll(".sc-item a")) link.hash = query;
+        };
+        syncStays();
+        form.addEventListener("change", syncStays);
+        addEventListener("pageshow", syncStays, { signal });
+      }
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         const action = form.dataset.demo, id = event.submitter?.value;
