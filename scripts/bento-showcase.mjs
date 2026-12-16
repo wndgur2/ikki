@@ -1,132 +1,48 @@
-// Example tiles for the home bento: three example sites in a browser frame, a phone app and three widgets.
+// Example tiles for the home bento: three linked example sites, a phone app and three widgets.
 // All brands are fictional. Each one re-themes the system by overriding accent tokens only (see /site/site.css).
 import { svg as I } from "./icons.mjs";
-import { ic, basket, veg, scene, trail } from "./ex-art.mjs";
+import { ic, basket, veg, stayScene, trail } from "./ex-art.mjs";
 import { makeT, href } from "./i18n.mjs";
 
 export const showcase = (loc = "ko") => {
   const t = makeT(loc);
-  const won = (n) => `₩${n}`;
+  const card = (brand, slug, icon, title, preview) => `<a class="bt t-site br-${brand}" href="${href(loc, `/examples/${slug}/`)}" data-site style="--i:4">
+  <h3 class="sc-title"><span class="sc-mark">${icon}</span>${title}${I("arrow-right")}</h3>
+  <div class="sc-preview" aria-hidden="true">${preview}</div>
+</a>`;
 
-  // ── 1. Sprout Market ──
-  const PRODUCTS = [
-    ["tomato", t("대추방울토마토 500g", "Cherry tomatoes, 500g"), t("햇살농원 · 논산", "Haetsal Farm · Nonsan"), "6,900", "4.9"],
-    ["carrot", t("흙당근 1kg", "Unwashed carrots, 1kg"), t("두메농장 · 제주", "Dume Farm · Jeju"), "4,500", "4.8"],
-    ["lettuce", t("버터헤드 상추 2입", "Butterhead lettuce, 2 heads"), t("초록뜰 · 이천", "Chorok Garden · Icheon"), "3,800", "4.9"],
-  ];
-  const sprout = `<div class="sc-site br-moss" aria-label="${t("새싹 마켓 예시", "Sprout Market example")}">
-  <header class="sc-nav">
-    <b class="sc-logo"><span class="sc-logo-mark">${I("leaf")}</span>${t("새싹 마켓", "Sprout Market")}</b>
-    <nav class="sc-links"><a>${t("제철 채소", "In season")}</a><a>${t("과일", "Fruit")}</a><a>${t("정기 배송", "Weekly box")}</a></nav>
-    <button class="sc-cart" type="button" aria-label="${t("장바구니, 0개", "Cart, 0 items")}" data-cart-btn>${ic.bag}<span class="sc-count" data-cart-count>0</span></button>
-  </header>
-  <div class="sc-hero">
-    <div class="sc-hero-txt">
-      <p class="sc-kicker">${I("leaf")}${t("오늘 새벽 6시에 땄어요", "Picked at 6 this morning")}</p>
-      <h3 class="sc-h">${t("밭에서 식탁까지<br>하루면 와요.", "From the field<br>to your table overnight.")}</h3>
-      <p class="sc-p">${t("근처 농가 32곳에서 기른 제철 채소를 다음 날 아침 문 앞에 놓아 드려요.", "Seasonal produce from 32 nearby farms, on your doorstep the next morning.")}</p>
-      <div class="ds-row"><a class="ds-btn ds-btn--primary" href="${href(loc, "/examples/sprout/")}">${t("사이트 열기", "Open the site")}${I("arrow-right")}</a><span class="ds-badge ds-badge--accent ds-badge--dot">${t("첫 주문은 배송비 무료", "Free delivery on your first order")}</span></div>
+  const sprout = card("moss", "sprout", I("leaf"), t("새싹 마켓", "Sprout Market"), `
+    <div class="sc-harvest">
+      <div><span class="sc-kicker">${t("오늘 새벽 수확", "Harvested today")}</span>
+        <p>${t("밭에서 식탁까지,<br>하룻밤이면 돼요.", "From the field<br>to your table<br>overnight.")}</p></div>
+      ${basket}
     </div>
-    ${basket}
-  </div>
-  <div class="sc-products">
-    ${PRODUCTS.map(([k, n, f, p, r]) => `<article class="sc-product">
-      <div class="sc-thumb">${veg[k]}</div>
-      <div class="sc-pmeta"><span class="sc-rate">${ic.star}${r}</span><span class="ds-small ds-muted">${f}</span></div>
-      <h4>${n}</h4>
-      <div class="sc-buy"><b>${won(p)}</b><button class="ds-btn ds-btn--soft ds-btn--sm ds-btn--icon" type="button" aria-label="${t(`${n} 담기`, `Add ${n}`)}" data-cart="${n}">${I("plus")}</button></div>
-    </article>`).join("")}
-  </div>
-</div>`;
+    <div class="sc-row">${veg.tomato}${veg.carrot}${veg.lettuce}</div>`);
 
-  // ── 2. Dusk Stay ──
-  const STAYS = [
-    ["sea", t("바다 앞 작은 집", "Little house by the sea"), t("강릉 · 사천진", "Gangneung · Sacheonjin"), "4.92", "182,000", ["#bfe0ea", "#f2d2b3"], ["#7fb6c6", "#4f8fa6", "#2f6c82"], "#fff3dc"],
-    ["forest", t("숲속 흙집", "Clay house in the woods"), t("평창 · 봉평", "Pyeongchang · Bongpyeong"), "4.88", "146,000", ["#dbe8c8", "#f3dcb8"], ["#8fb57a", "#5f8f55", "#3d6b3d"], "#fff1d2"],
-    ["town", t("돌담 한옥", "Hanok behind stone walls"), t("경주 · 황남", "Gyeongju · Hwangnam"), "4.95", "214,000", ["#f6d4bd", "#f0b28e"], ["#c98a6a", "#a0634a", "#6f3f30"], "#fde6c8"],
-  ];
-  const dusk = `<div class="sc-site br-dusk" aria-label="${t("노을 스테이 예시", "Dusk Stay example")}">
-  <header class="sc-nav">
-    <b class="sc-logo"><span class="sc-logo-mark">${ic.sun}</span>${t("노을 스테이", "Dusk Stay")}</b>
-    <nav class="sc-links"><a>${t("국내 숙소", "Stays")}</a><a>${t("한 달 살기", "Monthly")}</a><a>${t("호스트 되기", "Host with us")}</a></nav>
-    <a class="ds-btn ds-btn--secondary ds-btn--sm" href="${href(loc, "/examples/noeul/")}">${t("사이트 열기", "Open the site")}</a>
-  </header>
-  <div class="sd-hero">
-    ${scene("sky-hero", ["#f7cfae", "#ec9a72"], ["#c8704f", "#9c4f37", "#6e3526"])}
-    <div class="sd-hero-txt"><h3 class="sc-h">${t("이번 주말엔<br>해 지는 쪽으로.", "This weekend,<br>chase the sunset.")}</h3></div>
-    <form class="sd-search" onsubmit="return false">
-      <label class="sd-f"><span>${t("어디로", "Where")}</span><span class="ds-input-icon">${ic.pin}<input class="ds-input" value="${t("강릉", "Gangneung")}" aria-label="${t("여행지", "Destination")}"></span></label>
-      <label class="sd-f"><span>${t("언제", "When")}</span><span class="ds-input-icon">${I("calendar")}<input class="ds-input" value="${t("12월 20일 – 22일", "Dec 20 – 22")}" aria-label="${t("날짜", "Dates")}"></span></label>
-      <label class="sd-f sd-f--s"><span>${t("인원", "Guests")}</span><span class="ds-input-icon">${I("user")}<input class="ds-input" value="${t("2명", "2")}" aria-label="${t("인원", "Guests")}"></span></label>
-      <button class="ds-btn ds-btn--primary ds-btn--icon" type="button" aria-label="${t("숙소 찾기", "Search stays")}" data-ds-toast="${t("숙소 38곳이 있어요", "38 stays found")}">${I("search")}</button>
-    </form>
-  </div>
-  <div class="sd-stays">
-    ${STAYS.map(([id, n, w, r, p, sky, hills, sun], i) => `<article class="sd-stay">
-      <div class="sd-img">${scene(`sky-${id}`, sky, hills, sun)}
-        <label class="sd-fav"><input type="checkbox" aria-label="${t(`${n} 찜하기`, `Save ${n}`)}"${i === 2 ? " checked" : ""}>${ic.heart}${ic.heartFill}</label>
-        ${i === 0 ? `<span class="ds-badge sd-tag">${t("게스트 추천", "Guest favourite")}</span>` : ""}
+  const dusk = card("dusk", "noeul", ic.sun, t("노을 스테이", "Dusk Stay"), `
+    <div class="sc-sunset">
+      ${stayScene("sc-sky", { sky: ["#f7cfae", "#e98c63"], hills: ["#c8704f", "#9c4f37", "#6e3526"], sun: "#fde3c4", decor: "water", decorColor: "#4f7d92" })}
+      <p>${t("해 지는 쪽으로,<br>이번 주말.", "Head west<br>this weekend.")}</p>
+    </div>
+    <div class="sc-row">
+      ${stayScene("sc-coast", { sky: ["#bfe0ea", "#f2d2b3"], hills: ["#7fb6c6", "#4f8fa6", "#2f6c82"], sun: "#fff3dc", kind: "studio", decor: "water", decorColor: "#508da6" })}
+      ${stayScene("sc-forest", { sky: ["#dbe8c8", "#f3dcb8"], hills: ["#8fb57a", "#5f8f55", "#3d6b3d"], sun: "#fff1d2", kind: "cabin", decor: "trees", decorColor: "#35603b" }, 1)}
+      ${stayScene("sc-town", { sky: ["#f6d4bd", "#f0b28e"], hills: ["#c98a6a", "#a0634a", "#6f3f30"], sun: "#fde6c8", kind: "hanok", decor: "trees", decorColor: "#844631" }, 2)}
+    </div>`);
+
+  const cursor = (id, label) => `<span class="sc-cursor ${id}"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6 14z"/></svg><em>${label}</em></span>`;
+  const notes = card("wave", "mulgyeol", ic.wave, t("물결 노트", "Ripple Notes"), `
+    <div class="sc-notes">
+      <p>${t("생각이 흐르는 대로 적고,<br>팀과 함께 다듬어요.", "Write the way you think.<br>Polish it together.")}</p>
+      <div class="sc-editor">
+        <div class="sc-sidebar"><i></i><i></i><i></i><i></i></div>
+        <div class="sc-paper">
+          <b>${t("12월 제품 회의", "December product sync")}</b>
+          <i></i><i></i><i></i><div class="sc-highlight"><i></i><i></i></div><i></i>
+          ${cursor("c1", t("서연", "Seoyeon"))}${cursor("c2", t("도윤", "Doyun"))}
+        </div>
       </div>
-      <div class="sd-row"><h4>${n}</h4><span class="sc-rate">${ic.star}${r}</span></div>
-      <p class="ds-small ds-muted">${w}</p>
-      <p class="sd-price">${t(`<b>${won(p)}</b> / 1박`, `<b>${won(p)}</b> / night`)}</p>
-    </article>`).join("")}
-  </div>
-</div>`;
-
-  // ── 3. Ripple Notes ──
-  const wave = `<div class="sc-site br-wave" aria-label="${t("물결 노트 예시", "Ripple Notes example")}">
-  <header class="sc-nav">
-    <b class="sc-logo"><span class="sc-logo-mark">${ic.wave}</span>${t("물결 노트", "Ripple Notes")}</b>
-    <nav class="sc-links"><a>${t("기능", "Features")}</a><a>${t("요금", "Pricing")}</a><a>${t("팀", "Teams")}</a></nav>
-    <a class="ds-btn ds-btn--secondary ds-btn--sm" href="${href(loc, "/examples/mulgyeol/app.html")}">${t("앱 열기", "Open the app")}</a>
-  </header>
-  <div class="wv-hero">
-    <span class="ds-badge ds-badge--accent">${ic.sparkle}${t("새 기능 · 회의록을 알아서 정리해요", "New · Meeting notes that tidy themselves")}</span>
-    <h3 class="sc-h wv-h">${t("떠오르는 대로 적고,<br>같이 다듬어요.", "Write it down as it comes.<br>Shape it together.")}</h3>
-    <form class="wv-signup" onsubmit="return false">
-      <input class="ds-input" type="email" placeholder="work@company.com" aria-label="${t("회사 이메일", "Work email")}">
-      <button class="ds-btn ds-btn--primary" type="button" data-ds-toast="${t("초대 메일을 보냈어요", "Invite sent")}" data-ds-tone="success">${t("무료로 시작", "Start free")}</button>
-    </form>
-  </div>
-  <div class="wv-app" aria-hidden="true">
-    <aside><i class="on"></i><i></i><i></i><i></i><b></b><i></i><i></i></aside>
-    <div class="wv-doc">
-      <p class="wv-doc-t">${t("12월 제품 회의", "December product sync")}</p>
-      <i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:85%"></i>
-      <div class="wv-callout"><i style="--w:70%"></i><i style="--w:52%"></i></div>
-      <i style="--w:88%"></i><i style="--w:64%"></i>
-      <span class="wv-cursor c1"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6 14z"/></svg><em>${t("서연", "Seoyeon")}</em></span>
-      <span class="wv-cursor c2"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6 14z"/></svg><em>${t("도윤", "Doyun")}</em></span>
-    </div>
-  </div>
-  <div class="wv-pricing">
-    <label class="ds-toggle-row wv-yearly"><span>${t("1년 단위로 결제", "Pay yearly")} <span class="ds-badge ds-badge--accent">${t("두 달 무료", "2 months free")}</span></span><input class="ds-switch wv-year" type="checkbox" role="switch"></label>
-    <div class="wv-plans">
-      <div class="wv-plan"><b>${t("개인", "Personal")}</b><p class="wv-price"><span>₩0</span></p><p class="ds-small ds-muted">${t("노트 무제한, 기기 2대", "Unlimited notes, 2 devices")}</p></div>
-      <div class="wv-plan is-pop"><b>${t("팀", "Team")} <span class="ds-badge ds-badge--accent">${t("가장 많이 써요", "Most popular")}</span></b><p class="wv-price"><span class="m">₩8,000</span><span class="y">₩6,700</span><small>${t("/ 1인 · 월", "/ user / mo")}</small></p><p class="ds-small ds-muted">${t("같이 편집, 회의록 정리", "Live editing, meeting summaries")}</p></div>
-    </div>
-  </div>
-</div>`;
-
-  const open = (p) => `<a href="${href(loc, p)}">${t("전체 사이트 열기", "Open full site")}${I("external")}</a>`;
-  const browser = `<section class="bt t-show" style="--i:4">
-  <div class="ds-tabs sc-tabs">
-    <div class="sc-head">
-      <div><h2 class="bt-label">${t("예시 사이트", "Example sites")}</h2><p class="sc-sub">${t("부품은 그대로 두고 강조색만 바꿨어요.", "Same components. Only the accent changes.")}</p></div>
-      <div class="ds-seg" role="radiogroup" aria-label="${t("예시 사이트", "Example sites")}">
-        <label><input type="radio" name="site" checked><span><i class="sw" style="--c:#386f3b"></i>${t("새싹 마켓", "Sprout")}</span></label>
-        <label><input type="radio" name="site"><span><i class="sw" style="--c:#a8452b"></i>${t("노을 스테이", "Dusk")}</span></label>
-        <label><input type="radio" name="site"><span><i class="sw" style="--c:#2c6386"></i>${t("물결 노트", "Ripple")}</span></label>
-      </div>
-    </div>
-    <div class="sc-browser">
-      <div class="sc-bar"><span class="sc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sc-url" aria-hidden="true"><span>sprout.market</span><span>dusk.stay</span><span>ripple.notes</span></span>
-        <span class="sc-open">${open("/examples/sprout/")}${open("/examples/noeul/")}${open("/examples/mulgyeol/")}</span></div>
-      <div class="ds-panels">${sprout}${dusk}${wave}</div>
-    </div>
-  </div>
-</section>`;
+    </div>`);
 
   // ── phone: trails app ──
   const COURSES = [
@@ -155,7 +71,7 @@ export const showcase = (loc = "ko") => {
             <div class="ph-card">
               ${trail}
               <div class="ph-card-b">
-                <div class="sd-row"><b>${COURSES[0][0]}</b><span class="ds-badge ds-badge--accent">${COURSES[0][2]}</span></div>
+                <div class="sc-wtop"><b>${COURSES[0][0]}</b><span class="ds-badge ds-badge--accent">${COURSES[0][2]}</span></div>
                 <div class="ph-stats"><p><b>4.2</b><small>km</small></p><p><b>1:50</b><small>${t("시간", "time")}</small></p><p><b>210</b><small>${t("m 오르막", "m climb")}</small></p></div>
                 <button class="ds-btn ds-btn--primary ds-btn--block" type="button" data-ds-toast="${t("기록을 시작했어요", "Tracking started")}" data-ds-tone="success">${ic.play}${t("출발", "Start")}</button>
               </div>
@@ -219,5 +135,5 @@ export const showcase = (loc = "ko") => {
   </form>
 </section>`;
 
-  return `${browser}${phone}${wallet}${music}${chat}`;
+  return `${sprout}${dusk}${notes}${phone}${wallet}${music}${chat}`;
 };

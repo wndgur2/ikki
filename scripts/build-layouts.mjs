@@ -142,7 +142,7 @@ ${js.map((f) => `<script src="${asset(`/layouts/js/${f}.js`)}" defer></script>`)
 `;
 
 // ── 1. Bento ─────────────────────────────────────────────
-const bento = () => `${head("Bento", `<link rel="stylesheet" href="${asset("/site/site.css")}">\n<link rel="stylesheet" href="${asset("/layouts/bento.css")}">\n`)}
+const bento = () => `${head("Bento", `<link rel="stylesheet" href="${asset("/site/site.css")}">\n<link rel="stylesheet" href="${asset("/layouts/bento.css")}">\n<script src="${asset("/site/site.js")}"></script>\n`)}
 <body class="lx-bento">
 <header class="bt-top">
   <a class="lx-brand" href="/"><span class="lx-mark">${I("leaf")}</span>디자인 시스템</a>

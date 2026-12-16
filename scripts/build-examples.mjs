@@ -128,7 +128,7 @@ const sproutHome = (loc) => {
   ];
   const path = "/examples/sprout/";
   page({ loc, path, cls: "br-moss", title: t("새싹 마켓 · 오늘 딴 채소, 내일 아침 도착", "Sprout Market · Picked today, at your door tomorrow"), desc: t("가까운 농가 32곳의 제철 채소와 과일을 새벽에 배송해요.", "Seasonal produce from 32 nearby farms, delivered before breakfast."),
-    css: ["/examples/sprout.css"], js: ["/examples/js/sprout.js"], bodyCls: "sp",
+    css: ["/examples/sprout.css"], js: ["/examples/js/sprout.js"], bodyCls: "sp ex-landing",
     body: `${spHead(loc, { search: true })}
 <main>
 <section class="ex-wrap sp-hero">
@@ -509,7 +509,7 @@ const stayCard = (loc, s, i = 0, { hidden = false } = {}) => {
 const noeulHome = (loc) => {
   const t = makeT(loc);
   const path = "/examples/noeul/";
-  page({ loc, path, cls: "br-dusk", title: t("노을 스테이 · 해 지는 쪽으로, 이번 주말", "Dusk Stay · Head west this weekend"), desc: t("노을이 예쁜 숙소만 모았어요.", "Stays picked for their sunsets."), css: ["/examples/noeul.css"], js: ["/examples/js/noeul.js"], bodyCls: "no",
+  page({ loc, path, cls: "br-dusk", title: t("노을 스테이 · 해 지는 쪽으로, 이번 주말", "Dusk Stay · Head west this weekend"), desc: t("노을이 예쁜 숙소만 모았어요.", "Stays picked for their sunsets."), css: ["/examples/noeul.css"], js: ["/examples/js/noeul.js"], bodyCls: "no ex-landing",
     body: `${noHead(loc)}
 <main>
 <section class="no-hero">
@@ -727,7 +727,7 @@ const mulgyeolHome = (loc) => {
     [t("오프라인에서도 되나요?", "Does it work offline?"), t("네. 연결이 끊겨도 계속 쓰고, 다시 연결되면 알아서 맞춰요.", "Yes. Keep writing offline and it syncs once you're back.")],
     [t("팀 요금은 언제 결제되나요?", "How is the team plan billed?"), t("쓰는 사람 수만큼 매달 또는 매년 결제돼요. 중간에 늘면 일할 계산해요.", "Per person, monthly or yearly. Add people mid-cycle and we prorate.")],
   ];
-  page({ loc, path, cls: "br-wave", title: t("물결 노트 · 생각이 흐르는 대로 적는 노트", "Ripple Notes · Notes that keep up with you"), desc: t("메모와 회의록, 기획서를 한곳에서 함께 써요.", "Notes, meeting minutes and specs, written together in one place."), css: ["/examples/mulgyeol.css"], js: ["/examples/js/mulgyeol.js"], bodyCls: "mg",
+  page({ loc, path, cls: "br-wave", title: t("물결 노트 · 생각이 흐르는 대로 적는 노트", "Ripple Notes · Notes that keep up with you"), desc: t("메모와 회의록, 기획서를 한곳에서 함께 써요.", "Notes, meeting minutes and specs, written together in one place."), css: ["/examples/mulgyeol.css"], js: ["/examples/js/mulgyeol.js"], bodyCls: "mg ex-landing",
     body: `<header class="ex-head mg-head">
   ${mgLogo(loc)}
   <nav class="ex-nav"><a href="#features">${t("기능", "Features")}</a><a href="#pricing">${t("요금", "Pricing")}</a><a href="#customers">${t("고객 이야기", "Customers")}</a></nav>

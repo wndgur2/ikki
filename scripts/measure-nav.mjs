@@ -27,6 +27,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // [label, start page, link selector on it]
 const ROUTES = process.env.ROUTE ? [JSON.parse(process.env.ROUTE)] : [
   ["홈 → 문서", "", '.st-nav a[href="/docs/"]'],
+  ["홈 → 새싹 마켓", "", 'a[data-site][href="/examples/sprout/"]'],
+  ["홈 → 노을 스테이", "", 'a[data-site][href="/examples/noeul/"]'],
+  ["홈 → 물결 노트", "", 'a[data-site][href="/examples/mulgyeol/"]'],
   ["문서 → 예시 목록", "docs/", '.st-nav a[href="/examples/"]'],
   ["예시 목록 → 새싹 마켓", "examples/", 'a[href="/examples/sprout/"]'],
   ["새싹 마켓 → 상품", "examples/sprout/", 'a[href="/examples/sprout/p/tomato.html"]'],

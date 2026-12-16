@@ -66,7 +66,7 @@
 }
 
 /* ── Page transitions ─────────────────────────────────────
-   Shared photos use cross-document snapshots. On ordinary links site.js skips
+   Site previews and shared photos use cross-document snapshots. On ordinary links site.js skips
    the capture and animates the incoming main content directly. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
@@ -86,6 +86,14 @@
 ::view-transition-old(st-head), ::view-transition-new(st-head),
 ::view-transition-old(st-ribbon), ::view-transition-new(st-ribbon),
 ::view-transition-old(ex-head), ::view-transition-new(ex-head) { animation-duration: var(--ds-dur-2); }
+/* Expand the card over the stationary home page. Keep the destination header in its snapshot. */
+.st-site-vt :is(.st-head, .ex-head, .st-ribbon) { view-transition-name: none; }
+.st-site-vt::view-transition-group(site-card) { z-index: 1; animation-duration: var(--ds-dur-4); }
+.st-site-vt::view-transition-image-pair(site-card) { overflow: clip; border-radius: clamp(0px, 100vw - 100%, 22px); }
+.st-site-vt::view-transition-old(site-card), .st-site-vt::view-transition-new(site-card) {
+  height: 100%; object-fit: cover; object-position: center top; animation-duration: var(--ds-dur-1);
+}
+.st-site-vt::view-transition-old(root), .st-site-vt::view-transition-new(root) { animation: none; }
 /* Language switch (same page, site.js): the page text cross-fades in place. The header and ribbon change at once and
    stay live, so the pill (animated in the page itself) slides under the labels instead of covering them. */
 .st-lang-vt::view-transition-old(root) { animation: var(--ds-dur-2) var(--ds-ease) both st-fade-out; }

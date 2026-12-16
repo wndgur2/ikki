@@ -138,18 +138,38 @@
   // An element marked data-vt="<page path>" stands for that page: a product card's photo carries its product
   // page's path, and the product page's photo carries its own. The one shared by both pages morphs across.
   const named = [];
-  const name = (el) => { if (el) { el.style.viewTransitionName = "ex-hero"; named.push(el); } };
-  const clear = () => { while (named.length) named.pop().style.viewTransitionName = ""; };
+  const name = (el, id = "ex-hero") => { if (el) { el.style.viewTransitionName = id; named.push(el); } };
+  const clear = () => {
+    while (named.length) named.pop().style.viewTransitionName = "";
+    root.classList.remove("st-site-vt");
+  };
   const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < innerHeight; };
   const find = (path) => [...d.querySelectorAll("[data-vt]")].find((el) => el.dataset.vt === path && onScreen(el));
   const pathOf = (url) => { try { return new URL(url).pathname; } catch { return ""; } };
   const isBack = (from, to) => from != null && to != null && to < from;
+
+  // Pair a visible home card with the entire viewport of its site, in either direction.
+  const sitePreview = (peer, arriving = false) => {
+    const landing = d.body?.classList.contains("ex-landing") && ["/", "/en/", "/layouts/bento.html"].includes(peer);
+    // On history traversal the browser can restore scroll after pagereveal.
+    const target = landing ? root : [...d.querySelectorAll("a[data-site]")].find(a => a.pathname === peer && (arriving || onScreen(a)));
+    if (!target) return false;
+    if (!landing && window.navigation) {
+      const state = navigation.currentEntry.getState();
+      if (!arriving) navigation.updateCurrentEntry({ state: { ...state, cardScroll: scrollY } });
+      else if (state?.cardScroll != null) scrollTo({ top: state.cardScroll, behavior: "instant" });
+    }
+    root.classList.add("st-site-vt");
+    name(target, "site-card");
+    return true;
+  };
 
   addEventListener("pageswap", (e) => {
     if (!e.viewTransition || !e.activation) return;
     const to = pathOf(e.activation.entry.url);
     const back = e.activation.navigationType === "traverse" && isBack(window.navigation?.currentEntry?.index, e.activation.entry.index);
     clear();
+    if (sitePreview(to)) return;
     // forward: the card that links to the next page; back: this page's own photo, to land on its card
     const hero = find(to) || (e.activation.navigationType === "traverse" && find(location.pathname));
     // Avoid waiting for a viewport snapshot unless a visible photo crosses pages.
@@ -176,8 +196,10 @@
       }
       return;
     }
-    if (back) e.viewTransition.types.add("back");
-    if (from) name(find(location.pathname) || (act.navigationType === "traverse" ? find(pathOf(from.url)) : null));
+    if (from && !sitePreview(pathOf(from.url), true)) {
+      if (back) e.viewTransition.types.add("back");
+      name(find(location.pathname) || (act.navigationType === "traverse" ? find(pathOf(from.url)) : null));
+    }
     e.viewTransition.finished.then(clear, clear); // aborted transitions reject: still clear, never throw
   });
 })();
