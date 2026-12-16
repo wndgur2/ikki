@@ -51,8 +51,10 @@ ${body}
   </div>
   <form class="sc-book" action="${no}book.html" data-demo="book">
     <div class="sc-tools"><b>${t("예약 가능한 첫날", "Next available")}</b>
-      ${options(5, "next", t("숙박 일수", "Nights"))}
-      ${options(Math.min(...stays.map(s => s.guests)), "g", t("인원", "Guests"))}
+      <div class="sc-choices">
+        ${options(5, "next", t("숙박 일수", "Nights"))}
+        ${options(Math.min(...stays.map(s => s.guests)), "g", t("인원", "Guests"))}
+      </div>
     </div>
     <div class="sc-list">${stays.map(s => `<article class="sc-item">
       <a href="${no}s/${s.id}.html">${stayScene(`sc-${s.id}`, s.pal).replace(/ +$/gm, "")}

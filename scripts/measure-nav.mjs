@@ -3,7 +3,8 @@
 //
 // "Shown" = the first frame of the next page: its pagereveal event, the moment the page transition starts drawing it
 // (or its first animation frame where pagereveal is missing). Read in that page as an absolute time, compared with
-// the click time taken in the old page.
+// the click time taken in the old page. For native transitions also report click to animation
+// completion separately, so a slow finish cannot hide behind a fast first frame.
 // Chrome is driven over raw CDP, not Playwright: Playwright's instrumentation delays cross-document view transitions
 // by ~350ms, which a real visitor never sees. Any DevTools client turns prerendering off, so this measures the
 // prefetch-only path: the slower case. A real Chromium visitor also gets the hovered page prerendered.
@@ -48,7 +49,10 @@ const DEVICES = {
 };
 // A language switch stays on the same document (site.js swaps <body>): there "shown" is the first frame after <html lang> changes.
 const STAMP = `(() => { const now = () => performance.timeOrigin + performance.now();
-  const mark = () => { if (!window.__shownAt) window.__shownAt = now(); };
+  const mark = (event) => {
+    window.__shownAt = now();
+    if (event.viewTransition) window.__transitionEnd = event.viewTransition.finished.then(now, () => null);
+  };
   if ("onpagereveal" in window) addEventListener("pagereveal", mark, { once: true }); else requestAnimationFrame(mark);
   new MutationObserver(() => requestAnimationFrame(() => { window.__swappedAt = now(); }))
     .observe(document, { subtree: true, attributes: true, attributeFilter: ["lang"] }); })();`;
@@ -86,7 +90,7 @@ const out = {};
 console.log((await send("Browser.getVersion")).product);
 for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY || k === process.env.ONLY)) {
   for (const [label, from, sel] of ROUTES) {
-    const runs = [];
+    const runs = [], finishes = [];
     for (let r = 0; r < RUNS; r++) {
       const { browserContextId } = await send("Target.createBrowserContext");
       const { targetId } = await send("Target.createTarget", { url: "about:blank", browserContextId });
@@ -128,11 +132,17 @@ for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY
       }
       if (!shown) throw new Error(`${dev} ${label}: next page never showed (at ${await js("location.href")}, hit ${JSON.stringify(box)})`);
       runs.push(shown - t0);
+      const finished = await js("window.__transitionEnd");
+      if (finished >= shown) finishes.push(finished - t0);
       await send("Target.disposeBrowserContext", { browserContextId });
     }
     const k = `${dev} · ${label}`;
     const samples = runs.map(ms => +ms.toFixed(2));
     out[k] = { median: median(runs), max: Math.round(Math.max(...runs)), samples };
+    if (finishes.length === RUNS) {
+      out[k].transitionEndMedian = median(finishes);
+      console.log(`  ${k} · click to transition end ${out[k].transitionEndMedian.toFixed(2)}ms (median)`);
+    }
     console.log(dev.padEnd(8), label.padEnd(16), `median ${out[k].median.toFixed(2)}ms  max ${out[k].max}ms  samples [${samples.join(", ")}]`);
   }
 }

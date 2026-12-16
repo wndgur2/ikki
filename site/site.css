@@ -90,14 +90,14 @@
 ::view-transition-old(ex-head), ::view-transition-new(ex-head) { animation-duration: var(--ds-dur-2); }
 /* Capture the header with its page so it never floats over the expanding card. */
 .st-site-vt :is(.st-head, .ex-head, .st-ribbon) { view-transition-name: none; }
-.st-site-vt::view-transition-group(site-card) { z-index: 1; animation-duration: var(--ds-dur-4); }
+.st-site-vt::view-transition-group(site-card) { z-index: 1; animation-duration: var(--ds-dur-2); }
 .st-site-vt::view-transition-image-pair(site-card) { overflow: clip; border-radius: clamp(0px, 100vw - 100%, 22px); }
 .st-site-vt::view-transition-old(site-card), .st-site-vt::view-transition-new(site-card) {
   height: 100%; object-fit: cover; object-position: center top; animation-duration: var(--ds-dur-1);
 }
 .st-site-vt::view-transition-old(root), .st-site-vt::view-transition-new(root),
 .st-opening::view-transition-new(site-card) { animation: none; }
-.st-opening::view-transition-group(site-card) { animation: st-open var(--ds-dur-3) var(--ds-ease-out) both; }
+.st-opening::view-transition-group(site-card) { animation: st-open var(--ds-dur-2) var(--ds-ease-out) both; }
 @keyframes st-open {
   from { transform: var(--st-card-position); width: var(--st-card-width); height: var(--st-card-height); }
 }

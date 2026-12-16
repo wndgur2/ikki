@@ -125,7 +125,8 @@ window.ex.ready((signal) => {
     let view = new Date((a || today()).getFullYear(), (a || today()).getMonth(), 1);
     if (view > addDays(last, -1)) view = new Date(first);
     const months = () => (matchMedia("(max-width: 640px)").matches ? 1 : 2);
-    const fmtMonth = (m) => new Intl.DateTimeFormat(d.documentElement.lang, { year: "numeric", month: "long" }).format(m);
+    const monthNames = "January February March April May June July August September October November December".split(" ");
+    const fmtMonth = (m) => t(`${m.getFullYear()}년 ${m.getMonth() + 1}월`, `${monthNames[m.getMonth()]} ${m.getFullYear()}`);
     const WD = t("일월화수목금토", "SMTWTFS").split("");
     const say = (msg) => { err.textContent = msg || ""; err.hidden = !msg; };
 

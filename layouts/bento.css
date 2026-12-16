@@ -67,7 +67,9 @@
 .sc-tools { min-height: 44px; gap: 6px; font-size: var(--ds-text-sm); }
 .sc-tools b { margin-right: auto; }
 .sc-tools a { color: var(--ds-accent-ink); gap: 4px; font-weight: 600; text-decoration: none; }
-.sc-tools .ds-select { width: auto; padding: 0 28px 0 10px; background-position: right 9px center; font-size: var(--ds-text-sm); }
+.sc-book .sc-tools { flex-wrap: wrap; }
+.sc-choices { display: flex; gap: inherit; }
+.sc-tools .ds-select { width: auto; font-size: var(--ds-text-sm); }
 .sc-book, .sc-write { display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .sc-list { display: grid; flex: 1; gap: 12px; }
 .sc-item { font-size: var(--ds-text-sm); }
@@ -77,6 +79,7 @@
 .br-moss .sc-item a > svg { height: auto; }
 .sc-item h4, .sc-item b { color: var(--ds-ink); font-size: var(--ds-text-sm); letter-spacing: -.02em; }
 .sc-item span { display: block; margin: 2px 0 5px; }
+.sc-item a:active, .sc-logo:active { opacity: .7; }
 .sc-item button { flex: none; margin-left: auto; }
 .sc-logo:hover, .sc-tools a:hover, .sc-item a:hover h4 { text-decoration: underline; text-underline-offset: 3px; }
 .sc-paper { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 16px; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 18px; corner-shape: superellipse(1.5); }
@@ -87,14 +90,13 @@
 @container (max-width: 330px) {
   .sc-logo { gap: 6px; font-size: var(--ds-text-md); }
   .sc-nav .ds-btn, .sc-item .ds-btn { padding-inline: 10px; }
-  .sc-tools .ds-select { padding-inline: 8px 24px; background-position: right 7px center; font-size: var(--ds-text-xs); }
+  .sc-tools .ds-select { font-size: var(--ds-text-xs); }
   .sc-item a, .sc-item { gap: 7px; }
   .sc-item a > svg { width: 21cqi; }
   .sc-item button .ds-icon { display: none; }
 }
 @container (max-width: 295px) {
   .sc-tools { flex-wrap: wrap; }
-  .sc-book .sc-tools b { width: 100%; }
   .sc-nav .ds-btn .ds-icon { display: none; }
   .sc-harvest span { display: none; }
 }
@@ -246,4 +248,9 @@
 }
 
 /* The example-site grid and the foundations grid sit below the fold: lay them out only when they come near. */
-.st-cv:not(.st-site-vt) .lx-bento .bt-grid.g2, .st-cv .lx-bento .bt-grid.g3 { content-visibility: auto; contain-intrinsic-size: auto 2400px; }
+.st-cv:not(.st-site-vt) .lx-bento .bt-grid.g2,
+.lx-bento:not(.st-restore) .bt-grid.g3 {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 2400px;
+  overflow-clip-margin: 8px;
+}

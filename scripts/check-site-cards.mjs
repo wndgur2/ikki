@@ -54,6 +54,19 @@ try {
       await page.waitForSelector('html[lang="en"] .t-site');
     }
     const cards = page.locator("section[data-site]");
+    // Compact booking fields should keep the same chevron inset as a standard select.
+    const fields = cards.nth(1).locator(".sc-tools select");
+    const geometry = await fields.evaluateAll(selects => selects.map(el => {
+      const s = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return { top: r.top, right: r.right, inset: s.backgroundPositionX, padding: parseFloat(s.paddingRight) };
+    }));
+    assert.equal(geometry.length, 2);
+    assert.equal(geometry[0].top, geometry[1].top, "nights and guests split across rows");
+    for (const field of geometry) {
+      assert.equal(field.inset, "calc(100% - 16px)");
+      assert.ok(field.padding >= 36 && field.right <= width, "chevron crowds the value or overflows");
+    }
     const paths = ["sprout", "noeul", "mulgyeol"].map(id => prefix + "examples/" + id + "/");
     assert.deepEqual(await cards.locator(".sc-logo").evaluateAll(links => links.map(a => a.pathname)), paths);
     const activate = async (i, target, suffix) => {

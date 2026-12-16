@@ -3,7 +3,8 @@
   const d = document;
   // site.mount (site.js) restarts a page script after the language changes in place; plain start where it is absent
   const mount = window.site?.mount || ((fn) => fn(new AbortController().signal));
-  const won = (n) => "₩" + Math.round(n).toLocaleString("ko-KR");
+  // Both locales show whole won with comma groups. Avoid initializing Intl on the first price.
+  const won = (n) => "₩" + String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ",");
   const store = {
     // a value of the wrong shape (another version, a hand edit) reads as the fallback rather than breaking the page
     get(k, fallback) { try { const v = localStorage.getItem(k), x = v ? JSON.parse(v) : fallback; return Array.isArray(fallback) && !Array.isArray(x) ? fallback : x ?? fallback; } catch { return fallback; } },

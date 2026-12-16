@@ -9,9 +9,9 @@
 <link rel="alternate" hreflang="en" href="/en/">
 <link rel="icon" href="/icons/leaf.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/dist/ds.min.css?v=545c20e5">
-<link rel="stylesheet" href="/site/site.css?v=8d4d7a5d">
+<link rel="stylesheet" href="/site/site.css?v=04b5370a">
 <link rel="stylesheet" href="/layouts/layouts.css?v=609acad1">
-<link rel="stylesheet" href="/layouts/bento.css?v=25ae01a4">
+<link rel="stylesheet" href="/layouts/bento.css?v=b1a5f4ea">
 <script>window.__lang={"ko":"/","en":"/en/"}</script>
 <script src="/site/site.js?v=ad33d2f9"></script>
 <script src="/dist/ds.js?v=f20906e2" defer></script>
@@ -21,11 +21,11 @@
 <!-- prefetch -->
 <link rel="prefetch" href="/dist/ds-date-range.min.css?v=c946d352">
 <link rel="prefetch" href="/examples/examples.css?v=df6a0796">
-<link rel="prefetch" href="/examples/js/ex.js?v=b6ffdeae">
+<link rel="prefetch" href="/examples/js/ex.js?v=c8e0a9c6">
 <link rel="prefetch" href="/examples/js/mg-md.js?v=594c39f4">
 <link rel="prefetch" href="/examples/js/mulgyeol-app.js?v=8604db98">
 <link rel="prefetch" href="/examples/js/mulgyeol.js?v=19c6daea">
-<link rel="prefetch" href="/examples/js/noeul.js?v=2759ff3f">
+<link rel="prefetch" href="/examples/js/noeul.js?v=9c69381d">
 <link rel="prefetch" href="/examples/js/sprout.js?v=f810eb49">
 <link rel="prefetch" href="/examples/mulgyeol.css?v=d2d3df53">
 <link rel="prefetch" href="/examples/noeul.css?v=3702bbef">
@@ -120,8 +120,10 @@
   </div>
   <form class="sc-book" action="/examples/noeul/book.html" data-demo="book">
     <div class="sc-tools"><b>예약 가능한 첫날</b>
-      <select class="ds-select" aria-label="숙박 일수" name="next"><option value="1">1박</option><option value="2" selected>2박</option><option value="3">3박</option><option value="4">4박</option><option value="5">5박</option></select>
-      <select class="ds-select" aria-label="인원" name="g"><option value="1">1명</option><option value="2" selected>2명</option><option value="3">3명</option></select>
+      <div class="sc-choices">
+        <select class="ds-select" aria-label="숙박 일수" name="next"><option value="1">1박</option><option value="2" selected>2박</option><option value="3">3박</option><option value="4">4박</option><option value="5">5박</option></select>
+        <select class="ds-select" aria-label="인원" name="g"><option value="1">1명</option><option value="2" selected>2명</option><option value="3">3명</option></select>
+      </div>
     </div>
     <div class="sc-list"><article class="sc-item">
       <a href="/examples/noeul/s/seaside.html"><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
