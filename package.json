@@ -11,7 +11,7 @@
     "measure:nav": "node scripts/measure-nav.mjs",
     "check:structure": "node scripts/check-structure.mjs",
     "check:code": "node scripts/check-code.mjs && node scripts/check-pages.mjs runtime",
-    "check:design": "node scripts/check-pages.mjs design && node scripts/check-selection.mjs && node scripts/check-date-range.mjs && node scripts/check-hover.mjs && node scripts/check-navigation.mjs && node scripts/check-site-cards.mjs",
+    "check:design": "node scripts/check-pages.mjs design && node scripts/check-selection.mjs && node scripts/check-date-range.mjs && node scripts/check-hover.mjs && node scripts/check-navigation.mjs && node scripts/check-site-cards.mjs && node scripts/check-trails.mjs",
     "check:frames": "npm run measure",
     "check:routing": "npm run measure:nav"
   },

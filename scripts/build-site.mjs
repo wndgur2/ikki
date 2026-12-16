@@ -87,7 +87,7 @@ const ICON_SET = ["check", "plus", "search", "home", "user", "bell", "settings",
 
 const home = (loc) => {
   const p = parts(loc), t = p.t, path = "/";
-  return `${head({ loc, path, title: t("이끼 · 깔끔하고 빠른 웹 디자인 시스템", "Ikki · A clean, fast design system for the web"), desc: t("CSS 한 파일로 시작하는 따뜻하고 가벼운 디자인 시스템.", "A warm, lightweight design system that starts with one CSS file."), css: ["/layouts/layouts.css", "/layouts/bento.css"], js: ["/layouts/js/common.js", "/layouts/js/bento.js"] })}
+  return `${head({ loc, path, title: t("이끼 · 깔끔하고 빠른 웹 디자인 시스템", "Ikki · A clean, fast design system for the web"), desc: t("CSS 한 파일로 시작하는 따뜻하고 가벼운 디자인 시스템.", "A warm, lightweight design system that starts with one CSS file."), css: ["/layouts/layouts.css", "/layouts/bento.css"], js: ["/layouts/js/common.js", "/layouts/js/bento.js", "/layouts/js/trails.js"] })}
 <body class="lx-bento">
 ${siteHeader(loc, path, "home")}
 <main data-spot>

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/layouts/layouts.css?v=609acad1">
 <script src="/dist/ds.js?v=f20906e2" defer></script>
 <link rel="stylesheet" href="/site/site.css?v=04b5370a">
-<link rel="stylesheet" href="/layouts/bento.css?v=b1a5f4ea">
+<link rel="stylesheet" href="/layouts/bento.css?v=344005de">
 <script src="/site/site.js?v=ad33d2f9"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"immediate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <!-- prefetch -->
@@ -26,6 +26,7 @@
 <link rel="prefetch" href="/examples/sprout.css?v=38be14f1">
 <link rel="prefetch" href="/layouts/js/bento.js?v=0fc416a8">
 <link rel="prefetch" href="/layouts/js/common.js?v=ec217b2f">
+<link rel="prefetch" href="/layouts/js/trails.js?v=6ba154ec">
 </head>
 <body class="lx-bento">
 <header class="bt-top">
@@ -183,9 +184,9 @@
 </section><section class="bt t-phone" style="--i:5">
   <h2 class="bt-label">앱 예시 · 숲길</h2>
   <div class="ph-stage">
-    <span class="ph-float f1"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.25 12.25l2.5 2.5 5-5.25"/></svg>오늘 8.2km 걸었어요</span>
-    <span class="ph-float f2"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg>정상까지 640m</span>
-    <div class="ph" aria-label="숲길 앱 예시">
+    <span class="ph-float f1"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.25 12.25l2.5 2.5 5-5.25"/></svg>모의 산행 · GPS 없이</span>
+    <span class="ph-float f2"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg>추천 코스 5개</span>
+    <div class="ph" role="group" aria-label="숲길 앱 예시">
       <span class="ph-notch" aria-hidden="true"></span>
       <div class="ds-tabs ph-tabs">
         <div class="ds-seg ph-bar" role="radiogroup" aria-label="숲길 메뉴">
@@ -195,8 +196,8 @@
         </div>
         <div class="ds-panels ph-panels">
           <div class="ph-screen">
-            <p class="ds-small ds-muted">토요일 · 맑음 4°</p>
-            <h3 class="ph-h">좋은 아침이에요,<br>지민 님</h3>
+            <p class="ds-small ds-muted" data-status role="status">모의 산행 · 30초 완주</p>
+            <h3 class="ph-h" tabindex="-1">좋은 하루예요, 지민 님</h3>
             <div class="ph-card">
               <svg class="ph-map" viewBox="0 0 260 130" aria-hidden="true">
   <rect width="260" height="130" fill="var(--ds-accent-soft)"/>
@@ -209,22 +210,38 @@
   <circle cx="172" cy="62" r="7" fill="var(--ds-accent)"/><circle cx="172" cy="62" r="2.5" fill="var(--ds-on-accent)"/>
 </svg>
               <div class="ph-card-b">
-                <div class="sc-wtop"><b>북한산 둘레길 3코스</b><span class="ds-badge ds-badge--accent">쉬움</span></div>
+                <div class="sc-wtop"><b data-name>북한산 둘레길 3코스</b><span class="ds-badge ds-badge--accent">쉬움</span></div>
                 <div class="ph-stats"><p><b>4.2</b><small>km</small></p><p><b>1:50</b><small>시간</small></p><p><b>210</b><small>m 오르막</small></p></div>
-                <button class="ds-btn ds-btn--primary ds-btn--block" type="button" data-ds-toast="기록을 시작했어요" data-ds-tone="success"><svg class="ds-icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M8.5 5.8v12.4L18.5 12z"/></svg>출발</button>
+                <div class="ph-actions" hidden>
+                  <button class="ds-btn ds-btn--primary" type="button" data-toggle><svg class="ds-icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M8.5 5.8v12.4L18.5 12z"/></svg>출발</button>
+                  <button class="ds-btn" type="button" data-finish hidden>종료</button>
+                </div>
+                <noscript>모의 산행은 JavaScript를 켜고 이용하세요.</noscript>
               </div>
             </div>
+            <small data-storage class="ds-muted"></small>
           </div>
           <div class="ph-screen">
-            <h3 class="ph-h">이번 주 추천 코스</h3>
-            <div class="ph-row"><span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>북한산 둘레길 3코스</b><small>4.2km · 1시간 50분</small></span><span class="ds-badge ds-badge--accent">쉬움</span></div><div class="ph-row"><span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>관악산 연주대</b><small>6.8km · 3시간 20분</small></span><span class="ds-badge ds-badge--warn">보통</span></div><div class="ph-row"><span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>설악산 공룡능선</b><small>21km · 12시간</small></span><span class="ds-badge ds-badge--danger">어려움</span></div>
-            <div class="ds-alert ds-alert--warn ph-alert" role="status"><strong>설악산 일부 구간 통제</strong><span>12월 15일까지 들어갈 수 없어요.</span></div>
+            <h3 class="ph-h">추천 코스</h3>
+            <p class="ds-small ds-muted" data-hint>가상 코스 · 예상 소요 시간</p>
+            <button type="button" class="ph-row" disabled data-id="bukhan" data-km="4.2" data-minutes="110" data-climb="210">
+              <span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>북한산 둘레길 3코스</b><small>4.2 km · 1:50 · ↑210 m</small></span><span class="ds-badge ds-badge--accent">쉬움</span>
+            </button><button type="button" class="ph-row" disabled data-id="gwanak" data-km="6.8" data-minutes="200" data-climb="630">
+              <span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>관악산 연주대</b><small>6.8 km · 3:20 · ↑630 m</small></span><span class="ds-badge ds-badge--warn">보통</span>
+            </button><button type="button" class="ph-row" disabled data-id="seorak" data-km="21" data-minutes="720" data-climb="1420">
+              <span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>설악산 공룡능선</b><small>21 km · 12:00 · ↑1420 m</small></span><span class="ds-badge ds-badge--danger">어려움</span>
+            </button><button type="button" class="ph-row" disabled data-id="namsan" data-km="3.5" data-minutes="75" data-climb="120">
+              <span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>남산 소나무길</b><small>3.5 km · 1:15 · ↑120 m</small></span><span class="ds-badge ds-badge--accent">쉬움</span>
+            </button><button type="button" class="ph-row" disabled data-id="inwang" data-km="5.1" data-minutes="140" data-climb="370">
+              <span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>인왕산 성곽길</b><small>5.1 km · 2:20 · ↑370 m</small></span><span class="ds-badge ds-badge--warn">보통</span>
+            </button>
           </div>
           <div class="ph-screen">
-            <h3 class="ph-h">12월 기록</h3>
-            <p class="ph-big"><b>38.6</b><small>km</small></p>
-            <div class="ph-week" aria-label="요일별 거리"><span><i style="--h:0.3"></i><small>월</small></span><span><i style="--h:0"></i><small>화</small></span><span><i style="--h:0.55"></i><small>수</small></span><span><i style="--h:0.2"></i><small>목</small></span><span><i style="--h:0"></i><small>금</small></span><span><i style="--h:1"></i><small>토</small></span><span><i style="--h:0.7"></i><small>일</small></span></div>
-            <div class="ph-stats"><p><b>6</b><small>번</small></p><p><b>14:20</b><small>시간</small></p><p><b>2,140</b><small>m 오르막</small></p></div>
+            <h3 class="ph-h" tabindex="-1">누적 기록</h3>
+            <p class="ph-big"><b>14.5</b><small>km</small></p>
+            <div class="ph-stats"><p><b>3</b><small>번</small></p><p><b>6:25</b><small>시간</small></p><p><b>960</b><small>m 오르막</small></p></div>
+            <p class="ds-small ds-muted" data-summary>예시 기록 포함</p>
+            <div class="ph-history"></div>
           </div>
         </div>
       </div>
@@ -351,5 +368,6 @@
 </nav>
 <script src="/layouts/js/common.js?v=ec217b2f" defer></script>
 <script src="/layouts/js/bento.js?v=0fc416a8" defer></script>
+<script src="/layouts/js/trails.js?v=6ba154ec" defer></script>
 </body>
 </html>

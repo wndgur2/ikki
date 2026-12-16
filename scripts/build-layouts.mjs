@@ -190,7 +190,7 @@ const bento = () => `${head("Bento", `<link rel="stylesheet" href="${asset("/sit
   <section class="bt t-badges" style="--i:10"><h2 class="bt-label">상태</h2>${badges()}${progress()}</section>
 </div>
 </main>
-${foot("bento", ["bento"])}`;
+${foot("bento", ["bento", "trails"])}`;
 
 // ── 2. Chapters (vertical scroll → horizontal story) ─────
 const chapters = () => `${head("Chapters")}
