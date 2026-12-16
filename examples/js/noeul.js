@@ -252,7 +252,13 @@ window.ex.ready((signal) => {
   const bk = d.querySelector("[data-book-page]");
   if (bk) {
     on(window, "hashchange", () => location.reload()); // another stay or other dates: start the page over
-    const p = params(), s = DATA[p.stay], a = parse(p.in), b = parse(p.out), g = Math.round(+p.g || 2);
+    const p = params(), s = DATA[p.stay], g = Math.round(+p.g || 2);
+    // Resolve a flexible booking once. Reloads and language changes keep those exact dates.
+    const [a, b] = s && /^[1-5]$/.test(p.next) ? firstFree(p.stay, 0, +p.next) : [parse(p.in), parse(p.out)];
+    if (p.next && a && b) {
+      const query = new URLSearchParams({ stay: p.stay, in: iso(a), out: iso(b), g });
+      history.replaceState(history.state, "", "#" + query);
+    }
     const show = (k) => { bk.querySelector("[data-bk-loading]").hidden = true; ["form-wrap", "error", "done"].forEach((x) => { bk.querySelector(`[data-bk-${x}]`).hidden = x !== k; }); };
     const fail = (title, msg, url, label) => {
       bk.querySelector("[data-bk-err-title]").textContent = title;

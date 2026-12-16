@@ -121,7 +121,7 @@ const scenarios = {
     await page.waitForTimeout(600);
     return page.evaluate(async () => {
       document.querySelector(".mu-toggle").click();
-      const cards = [...document.querySelectorAll("a[data-site]")];
+      const cards = [...document.querySelectorAll("[data-site]")];
       const tabs = [...document.querySelectorAll(".ph-bar input")];
       if (cards.length !== 3 || tabs.length !== 3) throw new Error("Missing site cards or Trails tabs");
       const stops = [...cards, document.querySelector(".t-phone"), document.querySelector(".t-music"), document.querySelector(".t-chat")];

@@ -1,4 +1,4 @@
-// Measures how long a link click takes to show the next page.
+// Measures how long a link or button click takes to show the next page.
 // Usage: npm run measure:nav  (site served at $DS_URL, default http://localhost:4173/; point it at production too)
 //
 // "Shown" = the first frame of the next page: its pagereveal event, the moment the page transition starts drawing it
@@ -24,12 +24,15 @@ if (!Number.isInteger(RUNS) || RUNS < 1 || !Number.isFinite(LIMIT) || LIMIT <= 0
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// [label, start page, link selector on it]
+// [label, start page, link or submit button selector on it]
 const ROUTES = process.env.ROUTE ? [JSON.parse(process.env.ROUTE)] : [
   ["홈 → 문서", "", '.st-nav a[href="/docs/"]'],
-  ["홈 → 새싹 마켓", "", 'a[data-site][href="/examples/sprout/"]'],
-  ["홈 → 노을 스테이", "", 'a[data-site][href="/examples/noeul/"]'],
-  ["홈 → 물결 노트", "", 'a[data-site][href="/examples/mulgyeol/"]'],
+  ["홈 → 새싹 마켓", "", '[data-site] .sc-logo[href="/examples/sprout/"]'],
+  ["홈 → 노을 스테이", "", '[data-site] .sc-logo[href="/examples/noeul/"]'],
+  ["홈 → 물결 노트", "", '[data-site] .sc-logo[href="/examples/mulgyeol/"]'],
+  ["홈 → 장바구니 담기", "", '[data-demo="add"] button[value="tomato"]'],
+  ["홈 → 숙소 예약", "", '[data-demo="book"] button[value="seaside"]'],
+  ["홈 → 노트 만들기", "", '[data-demo="note"] button'],
   ["문서 → 예시 목록", "docs/", '.st-nav a[href="/examples/"]'],
   ["예시 목록 → 새싹 마켓", "examples/", 'a[href="/examples/sprout/"]'],
   ["새싹 마켓 → 상품", "examples/sprout/", 'a[href="/examples/sprout/p/tomato.html"]'],
@@ -102,8 +105,8 @@ for (const [dev, m] of Object.entries(DEVICES).filter(([k]) => !process.env.ONLY
       await sleep(800); // reading time: lets prefetch finish, as it would for a person
       const box = await js(`(() => { const a = [...document.querySelectorAll(${JSON.stringify(sel)})].find((el) => el.getClientRects().length) /* the visible one: a link can sit in the header on desktop and the tab bar on phones */; a.scrollIntoView({ block: "center", behavior: "instant" });
         const b = a.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
-        return { x, y, path: a.pathname, hit: document.elementFromPoint(x, y)?.closest("a") === a }; })()`);
-      if (!box?.path) throw new Error(`${dev} ${label}: no visible link for ${sel}`);
+        return { x, y, path: a.pathname || new URL(a.form.action).pathname, hit: document.elementFromPoint(x, y)?.closest("a,button") === a }; })()`);
+      if (!box?.path) throw new Error(`${dev} ${label}: no visible control for ${sel}`);
       await sleep(100);
       let t0;
       if (m.mobile) {

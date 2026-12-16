@@ -150,19 +150,24 @@
 
   // Save just the card bounds in this history entry. Capturing the whole home
   // page would hold up the first frame of each example.
-  const siteCard = (path) => [...d.querySelectorAll("a[data-site]")].find(a => a.pathname === path);
-  const rememberCard = (card) => {
+  const siteCard = (path) => [...d.querySelectorAll("[data-site]")].find(el => path.startsWith(el.dataset.site));
+  const rememberCard = (card, path) => {
     const entry = window.navigation?.currentEntry;
     if (!entry) return;
     const { left, top, width, height } = card.getBoundingClientRect();
-    const preview = { path: card.pathname, left, top, width, height, scrollY };
+    const preview = { path, left, top, width, height, scrollY };
     navigation.updateCurrentEntry({ state: { ...entry.getState(), preview } });
   };
   const expand = (card) => {
-    const x = card.width / innerWidth, y = card.height / innerHeight;
-    const start = `translate(${card.left}px, ${card.top}px) scale(${x}, ${y})`;
+    // Reveal more of the page as it grows instead of stretching text to fit a tall card.
+    const scale = Math.max(card.width / innerWidth, card.height / innerHeight);
+    const transform = `translate(${card.left}px, ${card.top}px) scale(${scale})`;
+    const clip = (w, h, radius) => `inset(0 ${Math.max(0, innerWidth - w)}px calc(100% - ${h}px) 0 round ${radius}px)`;
     root.classList.add("st-expand");
-    const motion = d.body.animate([{ transform: start }, { transform: "none" }], {
+    const motion = d.body.animate([
+      { transform, clipPath: clip(card.width / scale, card.height / scale, 22 / scale) },
+      { transform: "none", clipPath: clip(innerWidth, innerHeight, 0) },
+    ], {
       duration: 320, easing: "cubic-bezier(.16, 1, .3, 1)", id: "site-expand",
     });
     const finish = () => motion.finish();
@@ -180,9 +185,9 @@
     const back = e.activation.navigationType === "traverse" && isBack(window.navigation?.currentEntry?.index, e.activation.entry.index);
     clear();
     const card = siteCard(to);
-    if (card && onScreen(card)) rememberCard(card);
+    if (card && onScreen(card)) rememberCard(card, to);
     // On return, collapse the example into the original card over the live home page.
-    if (back && d.body?.classList.contains("ex-landing") && e.activation.entry.getState()?.preview?.path === location.pathname) {
+    if (back && d.body?.classList.contains("ex") && e.activation.entry.getState()?.preview?.path === location.pathname) {
       root.classList.add("st-site-vt");
       name(root, "site-card");
       return;
@@ -208,7 +213,7 @@
       if (from?.url && act.navigationType !== "reload" && !d.body?.classList.contains("lx-bento")
           && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
         const preview = from.getState()?.preview;
-        if (preview?.path === location.pathname && d.body?.classList.contains("ex-landing")) return expand(preview);
+        if (preview?.path === location.pathname && d.body?.classList.contains("ex")) return expand(preview);
         d.querySelector("main")?.animate(
           [{ translate: back ? "-12px" : "12px", opacity: .9 }, { translate: "0", opacity: 1 }],
           { duration: 200, easing: "cubic-bezier(.16, 1, .3, 1)" });

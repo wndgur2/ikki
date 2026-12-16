@@ -32,8 +32,12 @@ try {
           if (!zoom) { window.zoom = "none"; return; }
           const first = zoom.effect.getKeyframes()[0];
           const matrix = new DOMMatrix(first.transform);
+          // inset(0 right calc(100% - height) …) crops the page without distorting text.
+          const [, right, height] = first.clipPath.match(/^inset\(0px ([\d.]+)px calc\(100% - ([\d.]+)px/);
           await zoom.finished;
-          window.zoom = [matrix.e, matrix.f, matrix.a * innerWidth, matrix.d * innerHeight];
+          window.zoom = matrix.a === matrix.d
+            ? [matrix.e, matrix.f, matrix.a * (innerWidth - right), matrix.d * height]
+            : "distorted";
         });
       });
       addEventListener("pageswap", () => { delete window.zoom; });
@@ -55,32 +59,76 @@ try {
       await page.locator('.st-lang a[data-lang="en"]').click();
       await page.waitForSelector('html[lang="en"] .t-site');
     }
-    const cards = page.locator("a[data-site]");
+    const cards = page.locator("section[data-site]");
     const paths = ["sprout", "noeul", "mulgyeol"].map(id => prefix + "examples/" + id + "/");
-    assert.deepEqual(await cards.evaluateAll(links => links.map(a => a.pathname)), paths);
-    assert.equal(await cards.locator("button, input, a, [tabindex]").count(), 0);
-    for (const [i, path] of paths.entries()) {
+    assert.deepEqual(await cards.locator(".sc-logo").evaluateAll(links => links.map(a => a.pathname)), paths);
+    const activate = async (i, target, suffix) => {
       const card = cards.nth(i);
       await card.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
       if (mode !== "no-js") await page.waitForFunction(() => !document.activeViewTransition);
       if (mode !== "no-js") await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
       const box = await card.boundingBox();
-
-      if (mode === "keyboard") await card.press("Enter");
-      else if (mobile) await card.locator(".sc-preview").tap();
-      else await card.locator("h3").click();
-      await page.waitForURL(url => url.pathname === path);
+      const control = card.locator(target);
+      if (mode === "keyboard") await control.press("Enter");
+      else if (mobile) await control.tap();
+      else await control.click();
+      await page.waitForURL(url => url.pathname === paths[i] + suffix, { timeout: 5000 });
       await checkZoom(box);
+      return box;
+    };
+    const back = async (i, box) => {
       await page.goBack();
       await page.waitForURL(url => url.pathname === prefix);
       await checkZoom();
       if (mode === "keyboard" || mode === "touch") {
-        const after = (await card.boundingBox()).y;
-        assert.ok(Math.abs(after - box.y) < 5, path + " lost its card position " + box.y + " → " + after);
+        const after = (await cards.nth(i).boundingBox()).y;
+        assert.ok(Math.abs(after - box.y) < 5, paths[i] + " lost its card position " + box.y + " → " + after);
       }
+    };
+    for (const i of paths.keys()) {
+      await back(i, await activate(i, ".sc-logo", ""));
+    }
+    if (mode === "no-js") {
+      assert.equal(await cards.locator("form button:disabled").count(), 7);
+      await back(0, await activate(0, ".sc-item a[href$='carrot.html']", "p/carrot.html"));
+      await back(1, await activate(1, ".sc-item a[href$='earth.html']", "s/earth.html"));
+      await back(2, await activate(2, "a[href$='app.html']", "app.html"));
+    } else {
+      const cart = await activate(0, 'button[value="carrot"]', "cart.html");
+      const qty = page.locator('.sp-line-item[data-id="carrot"] input');
+      assert.equal(await qty.inputValue(), "1");
+      await page.reload();
+      await page.waitForFunction(() => window.zoom === "none");
+      assert.equal(await qty.inputValue(), "1");
+      await back(0, cart);
+      assert.equal(await page.locator("[data-sc-count]").innerText(), "1");
+
+      await cards.nth(1).locator('[name="next"]').selectOption("3");
+      await cards.nth(1).locator('[name="g"]').selectOption("1");
+      const booking = await activate(1, 'button[value="earth"]', "book.html");
+      await page.waitForSelector("[data-bk-form-wrap]", { timeout: 3000 });
+      const dates = new URLSearchParams(new URL(page.url()).hash.slice(1));
+      assert.equal(dates.get("stay"), "earth");
+      assert.equal(Date.parse(dates.get("out")) - Date.parse(dates.get("in")), 3 * 86400000);
+      assert.equal(await page.locator("#bk-g").inputValue(), "1");
+      assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("dusk-trips")).filter(trip => !trip.seed)), []);
+      await back(1, booking);
+
+      const title = "장보기 <ideas>", body = "Milk & eggs\n#주말";
+      await cards.nth(2).locator("input").fill(title);
+      await cards.nth(2).locator("textarea").fill(body);
+      const editor = await activate(2, "button", "app.html");
+      assert.equal(await page.locator("[data-title]").inputValue(), title);
+      assert.equal(await page.locator("[data-body]").inputValue(), body);
+      assert.ok(await page.locator("[data-body]").isVisible());
+      assert.equal(new URL(page.url()).hash, "");
+      await page.reload();
+      await page.waitForFunction(() => window.zoom === "none");
+      assert.equal(await page.evaluate(title => JSON.parse(localStorage.getItem("ripple-notes-2")).filter(n => n.title === title).length, title), 1);
+      await back(2, editor);
     }
     assert.deepEqual(errors, []);
-    console.log(mode, prefix, "all three previews opened and returned");
+    console.log(mode, prefix, "all three demos opened and returned");
     await page.close();
   }
 } finally {

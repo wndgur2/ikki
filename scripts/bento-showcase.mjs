@@ -1,48 +1,12 @@
-// Example tiles for the home bento: three linked example sites, a phone app and three widgets.
+// Example tiles for the home bento: three interactive sites, a phone app and three widgets.
 // All brands are fictional. Each one re-themes the system by overriding accent tokens only (see /site/site.css).
 import { svg as I } from "./icons.mjs";
-import { ic, basket, veg, stayScene, trail } from "./ex-art.mjs";
-import { makeT, href } from "./i18n.mjs";
+import { ic, trail } from "./ex-art.mjs";
+import { makeT } from "./i18n.mjs";
+import { demoSites } from "./bento-sites.mjs";
 
 export const showcase = (loc = "ko") => {
   const t = makeT(loc);
-  const card = (brand, slug, icon, title, preview) => `<a class="bt t-site br-${brand}" href="${href(loc, `/examples/${slug}/`)}" data-site style="--i:4">
-  <h3 class="sc-title"><span class="sc-mark">${icon}</span>${title}${I("arrow-right")}</h3>
-  <div class="sc-preview" aria-hidden="true">${preview}</div>
-</a>`;
-
-  const sprout = card("moss", "sprout", I("leaf"), t("새싹 마켓", "Sprout Market"), `
-    <div class="sc-harvest">
-      <div><span class="sc-kicker">${t("오늘 새벽 수확", "Harvested today")}</span>
-        <p>${t("밭에서 식탁까지,<br>하룻밤이면 돼요.", "From the field<br>to your table<br>overnight.")}</p></div>
-      ${basket}
-    </div>
-    <div class="sc-row">${veg.tomato}${veg.carrot}${veg.lettuce}</div>`);
-
-  const dusk = card("dusk", "noeul", ic.sun, t("노을 스테이", "Dusk Stay"), `
-    <div class="sc-sunset">
-      ${stayScene("sc-sky", { sky: ["#f7cfae", "#e98c63"], hills: ["#c8704f", "#9c4f37", "#6e3526"], sun: "#fde3c4", decor: "water", decorColor: "#4f7d92" })}
-      <p>${t("해 지는 쪽으로,<br>이번 주말.", "Head west<br>this weekend.")}</p>
-    </div>
-    <div class="sc-row">
-      ${stayScene("sc-coast", { sky: ["#bfe0ea", "#f2d2b3"], hills: ["#7fb6c6", "#4f8fa6", "#2f6c82"], sun: "#fff3dc", kind: "studio", decor: "water", decorColor: "#508da6" })}
-      ${stayScene("sc-forest", { sky: ["#dbe8c8", "#f3dcb8"], hills: ["#8fb57a", "#5f8f55", "#3d6b3d"], sun: "#fff1d2", kind: "cabin", decor: "trees", decorColor: "#35603b" }, 1)}
-      ${stayScene("sc-town", { sky: ["#f6d4bd", "#f0b28e"], hills: ["#c98a6a", "#a0634a", "#6f3f30"], sun: "#fde6c8", kind: "hanok", decor: "trees", decorColor: "#844631" }, 2)}
-    </div>`);
-
-  const cursor = (id, label) => `<span class="sc-cursor ${id}"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6 14z"/></svg><em>${label}</em></span>`;
-  const notes = card("wave", "mulgyeol", ic.wave, t("물결 노트", "Ripple Notes"), `
-    <div class="sc-notes">
-      <p>${t("생각이 흐르는 대로 적고,<br>팀과 함께 다듬어요.", "Write the way you think.<br>Polish it together.")}</p>
-      <div class="sc-editor">
-        <div class="sc-sidebar"><i></i><i></i><i></i><i></i></div>
-        <div class="sc-paper">
-          <b>${t("12월 제품 회의", "December product sync")}</b>
-          <i></i><i></i><i></i><div class="sc-highlight"><i></i><i></i></div><i></i>
-          ${cursor("c1", t("서연", "Seoyeon"))}${cursor("c2", t("도윤", "Doyun"))}
-        </div>
-      </div>
-    </div>`);
 
   // ── phone: trails app ──
   const COURSES = [
@@ -135,5 +99,5 @@ export const showcase = (loc = "ko") => {
   </form>
 </section>`;
 
-  return `${sprout}${dusk}${notes}${phone}${wallet}${music}${chat}`;
+  return `${demoSites(loc)}${phone}${wallet}${music}${chat}`;
 };

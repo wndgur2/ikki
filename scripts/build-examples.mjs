@@ -5,6 +5,7 @@ import { dirname } from "node:path";
 import { svg as I } from "./icons.mjs";
 import { LOCALES, makeT, href, outFile, head, ribbon, siteHeader, siteFooter } from "./i18n.mjs";
 import { ic, icx, basket, produce, scene, stayScene } from "./ex-art.mjs";
+import { PRODUCTS, STAYS } from "./example-data.mjs";
 
 const won = (n) => `₩${n.toLocaleString("ko-KR")}`;
 const pages = [];
@@ -32,24 +33,6 @@ const stepper = (t, id, val, min, max, label) => `<div class="ex-step" data-min=
 // ═════════════════════════════════════════════════════════════════════════
 // Sprout Market · 새싹 마켓
 // ═════════════════════════════════════════════════════════════════════════
-const PRODUCTS = [
-  { id: "tomato", stock: 24, cat: "veg", name: ["대추방울토마토", "Cherry tomatoes"], units: ["500g", "1kg"], price: 6900, farm: ["햇살농원 · 논산", "Haetsal Farm · Nonsan"], rating: 4.9, reviews: 412, tag: ["오늘 수확", "Picked today"],
-    desc: ["껍질이 얇고 달아서 씻어서 바로 집어 먹기 좋아요. 새벽에 따서 그날 보내요.", "Thin-skinned and sweet enough to snack on straight from the box. Picked at dawn, shipped the same day."], keep: ["실온에 두고 사흘 안에", "Room temperature, within 3 days"] },
-  { id: "carrot", stock: 40, cat: "veg", name: ["흙당근", "Field carrots"], units: ["1kg", "2kg"], price: 4500, farm: ["두메농장 · 제주", "Dume Farm · Jeju"], rating: 4.8, reviews: 268, tag: null,
-    desc: ["제주 화산토에서 자라 단맛이 진해요. 흙을 털지 않고 보내서 더 오래 싱싱해요.", "Grown in Jeju's volcanic soil, so they come out extra sweet. We leave the soil on, which keeps them fresh longer."], keep: ["신문지에 싸서 냉장 보관", "Wrap in paper and refrigerate"] },
-  { id: "lettuce", stock: 15, cat: "veg", name: ["버터헤드 상추", "Butterhead lettuce"], units: ["2입", "4입"], unitsEn: ["2 heads", "4 heads"], price: 3800, farm: ["초록뜰 · 이천", "Choroktteul · Icheon"], rating: 4.9, reviews: 187, tag: ["오늘 수확", "Picked today"],
-    desc: ["잎이 부드럽고 고소해요. 샐러드로도, 쌈으로도 잘 어울려요.", "Soft, buttery leaves that work just as well in a salad as wrapped around grilled meat."], keep: ["물기를 빼고 냉장 보관", "Pat dry and refrigerate"] },
-  { id: "potato", stock: 30, cat: "veg", name: ["수미감자", "Sumi potatoes"], units: ["2kg", "4kg"], price: 7900, farm: ["고랭지밭 · 평창", "Highland Field · Pyeongchang"], rating: 4.8, reviews: 331, tag: null,
-    desc: ["해발 700m 고랭지에서 키웠어요. 속이 포슬포슬해서 찌거나 구워 먹기 좋아요.", "Grown 700 m up in the Pyeongchang highlands. Fluffy inside, made for steaming or roasting."], keep: ["서늘하고 어두운 곳에", "Somewhere cool and dark"] },
-  { id: "cucumber", stock: 5, cat: "veg", name: ["백오이", "White cucumbers"], units: ["5입", "10입"], unitsEn: ["5 pcs", "10 pcs"], price: 4200, farm: ["물빛농장 · 천안", "Mulbit Farm · Cheonan"], rating: 4.7, reviews: 142, tag: null,
-    desc: ["아삭하고 물이 많아요. 무침이나 오이냉국에 특히 잘 맞아요.", "Crisp and juicy. Perfect for quick pickles or a bowl of chilled cucumber soup."], keep: ["하나씩 싸서 냉장 보관", "Wrap individually and refrigerate"] },
-  { id: "pumpkin", stock: 12, cat: "veg", name: ["미니 단호박", "Mini kabocha"], units: ["2입", "4입"], unitsEn: ["2 pcs", "4 pcs"], price: 6500, farm: ["바람골 · 해남", "Baramgol · Haenam"], rating: 4.9, reviews: 209, tag: ["인기", "Popular"],
-    desc: ["한 끼에 하나씩 쓰기 좋은 크기예요. 쪄 먹으면 밤처럼 달고 포근해요.", "Just the right size for one meal. Steam one and it tastes sweet and nutty, almost like chestnuts."], keep: ["실온 보관, 자른 뒤에는 냉장", "Room temperature; refrigerate once cut"] },
-  { id: "apple", stock: 6, cat: "fruit", name: ["부사 사과", "Fuji apples"], units: ["1.5kg", "3kg"], price: 15900, farm: ["능금마을 · 청송", "Neunggeum Village · Cheongsong"], rating: 4.9, reviews: 526, tag: ["제철", "In season"],
-    desc: ["청송의 쌀쌀한 밤이 만든 단단한 과육과 꿀 같은 단맛. 껍질째 드셔도 돼요.", "Firm, crunchy and honey-sweet thanks to Cheongsong's cold nights. Fine to eat skin and all."], keep: ["비닐에 담아 냉장 보관", "Bag and refrigerate"] },
-  { id: "strawberry", stock: 0, cat: "fruit", name: ["설향 딸기", "Seolhyang strawberries"], units: ["500g", "1kg"], price: 12800, farm: ["하얀집 · 논산", "Hayanjip · Nonsan"], rating: 4.8, reviews: 377, tag: ["오늘 수확", "Picked today"],
-    desc: ["향이 진하고 과즙이 많아요. 쉽게 물러서 받은 날 드시는 게 제일 맛있어요.", "Fragrant and juicy. They bruise easily, so they're at their best the day they arrive."], keep: ["씻지 말고 냉장, 이틀 안에", "Refrigerate unwashed, eat within 2 days"] },
-];
 const unitOf = (p, loc, i) => (loc === "en" && p.unitsEn ? p.unitsEn[i] : p.units[i]);
 const price2 = (p) => Math.round((p.price * 1.9) / 100) * 100;
 const L = (loc, pair) => (loc === "en" ? pair[1] : pair[0]);
@@ -128,7 +111,7 @@ const sproutHome = (loc) => {
   ];
   const path = "/examples/sprout/";
   page({ loc, path, cls: "br-moss", title: t("새싹 마켓 · 오늘 딴 채소, 내일 아침 도착", "Sprout Market · Picked today, at your door tomorrow"), desc: t("가까운 농가 32곳의 제철 채소와 과일을 새벽에 배송해요.", "Seasonal produce from 32 nearby farms, delivered before breakfast."),
-    css: ["/examples/sprout.css"], js: ["/examples/js/sprout.js"], bodyCls: "sp ex-landing",
+    css: ["/examples/sprout.css"], js: ["/examples/js/sprout.js"], bodyCls: "sp",
     body: `${spHead(loc, { search: true })}
 <main>
 <section class="ex-wrap sp-hero">
@@ -414,44 +397,6 @@ ${spTabs(loc, "orders")}` });
 // ═════════════════════════════════════════════════════════════════════════
 // Dusk Stay · 노을 스테이
 // ═════════════════════════════════════════════════════════════════════════
-const STAYS = [
-  { id: "seaside", cat: "sea", name: ["바다 앞 작은 집", "Little House by the Sea"], where: ["강릉 사천진", "Sacheonjin, Gangneung"], price: 182000, rating: 4.92, reviews: 128, guests: 4, beds: [ "침실 2 · 침대 2", "2 bedrooms · 2 beds"], host: ["은주", "Eunju"], years: 6,
-    pal: { sky: ["#f7cfae", "#ec9a72"], hills: ["#c8704f", "#9c4f37", "#6e3526"], sun: "#fff1d6", kind: "house", decor: "water", decorColor: "#5f8fa6" },
-    am: ["waves", "wifi", "kitchen", "car", "key", "coffee"],
-    desc: ["마당 끝이 바로 모래사장이에요. 해 질 무렵엔 거실 창 하나 가득 하늘이 물들어요. 근처 횟집과 카페까지 걸어서 5분이면 가요.", "The garden ends where the sand begins. At sunset the whole living-room window turns orange. Seafood places and cafés are a five-minute walk."] },
-  { id: "earth", cat: "forest", name: ["숲속 흙집", "Earth House in the Woods"], where: ["평창 봉평", "Bongpyeong, Pyeongchang"], price: 146000, rating: 4.88, reviews: 96, guests: 3, beds: ["침실 1 · 침대 2", "1 bedroom · 2 beds"], host: ["태호", "Taeho"], years: 4,
-    pal: { sky: ["#dbe8c8", "#f3dcb8"], hills: ["#8fb57a", "#5f8f55", "#3d6b3d"], sun: "#fff1d2", kind: "cabin", decor: "trees", decorColor: "#2f5a34" },
-    am: ["tree", "flame", "wifi", "kitchen", "car", "key"],
-    desc: ["직접 흙을 쌓아 지은 집이라 여름엔 시원하고 겨울엔 따뜻해요. 밤에는 장작 난로 옆에서 별을 보세요.", "Built by hand from packed earth, so it stays cool in summer and cosy in winter. Spend the evening by the wood stove under the stars."] },
-  { id: "hanok", cat: "village", name: ["돌담 한옥", "Stone-wall Hanok"], where: ["경주 황남동", "Hwangnam, Gyeongju"], price: 214000, rating: 4.95, reviews: 203, guests: 4, beds: ["방 2 · 요 4채", "2 rooms · 4 floor beds"], host: ["미선", "Miseon"], years: 8,
-    pal: { sky: ["#f6d4bd", "#f0b28e"], hills: ["#c98a6a", "#a0634a", "#6f3f30"], sun: "#fde6c8", kind: "hanok", decor: "none" },
-    am: ["bath", "wifi", "coffee", "flame", "key", "car"],
-    desc: ["100년 된 한옥을 고쳐 대청마루와 툇마루를 그대로 살렸어요. 황리단길과 대릉원이 골목 하나 건너에 있어요.", "A century-old hanok, restored with its original wooden floors and veranda. Hwangridan-gil and the royal tombs are one alley away."] },
-  { id: "lake", cat: "forest", name: ["호숫가 오두막", "Lakeside Cabin"], where: ["춘천 소양호", "Soyang Lake, Chuncheon"], price: 168000, rating: 4.86, reviews: 74, guests: 2, beds: ["원룸 · 침대 1", "Studio · 1 bed"], host: ["준영", "Junyoung"], years: 3,
-    pal: { sky: ["#f3d9c4", "#e3a98a"], hills: ["#9bb08a", "#6f8c66", "#4b6a4a"], sun: "#fff0dc", kind: "cabin", decor: "water", decorColor: "#7fa9b8" },
-    am: ["waves", "coffee", "flame", "wifi", "car", "key"],
-    desc: ["데크에서 바로 호수가 보여요. 아침엔 물안개가, 저녁엔 노을이 데크까지 내려와요. 둘이서 조용히 쉬기 좋아요.", "The deck looks straight onto the lake: mist in the morning, sunset in the evening. Made for two people who want quiet."] },
-  { id: "tangerine", cat: "jeju", name: ["귤밭 별채", "Tangerine Grove Annex"], where: ["서귀포 남원", "Namwon, Seogwipo"], price: 158000, rating: 4.93, reviews: 151, guests: 3, beds: ["침실 1 · 침대 2", "1 bedroom · 2 beds"], host: ["하나", "Hana"], years: 5,
-    pal: { sky: ["#fbe3c2", "#f5b98a"], hills: ["#7aa070", "#557e4e", "#3c5e38"], sun: "#fff3d6", kind: "house", decor: "citrus", decorColor: "#3f6b3a" },
-    am: ["tree", "kitchen", "wifi", "car", "coffee", "key"],
-    desc: ["귤밭 한가운데 있는 별채예요. 겨울에 오시면 마당 귤을 직접 따 드실 수 있어요. 바다까지는 차로 10분.", "A little annex in the middle of a tangerine grove. Come in winter and pick your own from the garden. The sea is ten minutes by car."] },
-  { id: "studio", cat: "sea", name: ["노을 언덕 스튜디오", "Sunset Hill Studio"], where: ["태안 꽃지", "Kkotji, Taean"], price: 196000, rating: 4.97, reviews: 88, guests: 2, beds: ["원룸 · 침대 1", "Studio · 1 bed"], host: ["소라", "Sora"], years: 2,
-    pal: { sky: ["#f8c59f", "#e57c5a"], hills: ["#d08a66", "#a8573e", "#7a3826"], sun: "#ffe7cc", kind: "studio", decor: "water", decorColor: "#6f8fa0" },
-    am: ["waves", "bath", "coffee", "wifi", "car", "key"],
-    desc: ["서해 일몰을 보려고 지은 집이에요. 통창 앞 욕조에 앉아 할미·할아비 바위 너머로 해가 지는 걸 보세요.", "Built for one thing: West Sea sunsets. Sit in the bath by the floor-to-ceiling window and watch the sun drop behind the twin rocks."] },
-  { id: "lodge", cat: "forest", name: ["눈 덮인 산장", "Snowy Mountain Lodge"], where: ["평창 대관령", "Daegwallyeong, Pyeongchang"], price: 238000, rating: 4.9, reviews: 61, guests: 6, beds: ["침실 3 · 침대 4", "3 bedrooms · 4 beds"], host: ["동건", "Donggun"], years: 7,
-    pal: { sky: ["#e3e9ef", "#f1d2c0"], hills: ["#f4f2ee", "#dfe4e6", "#c9d2d4"], sun: "#fde8d4", kind: "cabin", decor: "snow" },
-    am: ["snow", "flame", "kitchen", "bath", "car", "wifi"],
-    desc: ["스키장까지 차로 15분. 벽난로가 있는 거실이 넓어서 가족이나 친구들끼리 오기 좋아요. 겨울엔 체인을 꼭 챙기세요.", "Fifteen minutes from the slopes, with a big fireplace lounge for families and groups. Bring snow chains in winter."] },
-  { id: "island", cat: "sea", name: ["섬마을 민박", "Island Guesthouse"], where: ["통영 욕지도", "Yokjido, Tongyeong"], price: 128000, rating: 4.84, reviews: 142, guests: 4, beds: ["방 2 · 침대 3", "2 rooms · 3 beds"], host: ["정희", "Jeonghui"], years: 11,
-    pal: { sky: ["#f6d5b6", "#eea27c"], hills: ["#9fb39a", "#7b9277", "#58705a"], sun: "#fff1dc", kind: "village", decor: "islands", decorColor: "#6f9fb3" },
-    am: ["waves", "kitchen", "coffee", "wifi", "key", "car"],
-    desc: ["배를 타고 들어오는 섬마을이에요. 아침은 호스트가 차려 주는 집밥, 저녁은 항구 앞 포장마차에서.", "An island village you reach by ferry. Breakfast is home cooking from your host; dinner is at the stalls by the harbour."] },
-  { id: "attic", cat: "village", name: ["골목 끝 다락방", "Attic at the End of the Alley"], where: ["전주 한옥마을", "Jeonju Hanok Village"], price: 98000, rating: 4.89, reviews: 233, guests: 2, beds: ["다락 · 침대 1", "Attic · 1 bed"], host: ["수빈", "Subin"], years: 4,
-    pal: { sky: ["#f4d8c3", "#e9ad8e"], hills: ["#b9876b", "#93624c", "#6a4535"], sun: "#fde7d0", kind: "village", decor: "none" },
-    am: ["coffee", "wifi", "key", "bath", "kitchen", "flame"],
-    desc: ["골목 맨 끝, 작은 다락방이에요. 창문을 열면 기와지붕이 이어져요. 한옥마을과 남부시장이 걸어서 몇 분 거리예요.", "A small attic at the very end of the alley. Open the window and it's tiled roofs all the way. The hanok village and Nambu Market are minutes on foot."] },
-];
 const AMEN = { waves: ["바다 전망", "Sea view"], tree: ["숲 전망", "Forest view"], wifi: ["와이파이", "Wi-Fi"], kitchen: ["주방", "Kitchen"], car: ["무료 주차", "Free parking"], key: ["셀프 체크인", "Self check-in"], coffee: ["커피 머신", "Coffee maker"], flame: ["벽난로", "Fireplace"], bath: ["욕조", "Bathtub"], snow: ["바닥 난방", "Underfloor heating"] };
 const CATS = [["all", ["전체", "All"]], ["sea", ["바다", "Seaside"]], ["forest", ["숲·산", "Woods & mountains"]], ["village", ["한옥·마을", "Hanok & villages"]], ["jeju", ["제주", "Jeju"]]];
 const no = (loc, p) => href(loc, `/examples/noeul/${p}`);
@@ -509,7 +454,7 @@ const stayCard = (loc, s, i = 0, { hidden = false } = {}) => {
 const noeulHome = (loc) => {
   const t = makeT(loc);
   const path = "/examples/noeul/";
-  page({ loc, path, cls: "br-dusk", title: t("노을 스테이 · 해 지는 쪽으로, 이번 주말", "Dusk Stay · Head west this weekend"), desc: t("노을이 예쁜 숙소만 모았어요.", "Stays picked for their sunsets."), css: ["/examples/noeul.css"], js: ["/examples/js/noeul.js"], bodyCls: "no ex-landing",
+  page({ loc, path, cls: "br-dusk", title: t("노을 스테이 · 해 지는 쪽으로, 이번 주말", "Dusk Stay · Head west this weekend"), desc: t("노을이 예쁜 숙소만 모았어요.", "Stays picked for their sunsets."), css: ["/examples/noeul.css"], js: ["/examples/js/noeul.js"], bodyCls: "no",
     body: `${noHead(loc)}
 <main>
 <section class="no-hero">
@@ -727,7 +672,7 @@ const mulgyeolHome = (loc) => {
     [t("오프라인에서도 되나요?", "Does it work offline?"), t("네. 연결이 끊겨도 계속 쓰고, 다시 연결되면 알아서 맞춰요.", "Yes. Keep writing offline and it syncs once you're back.")],
     [t("팀 요금은 언제 결제되나요?", "How is the team plan billed?"), t("쓰는 사람 수만큼 매달 또는 매년 결제돼요. 중간에 늘면 일할 계산해요.", "Per person, monthly or yearly. Add people mid-cycle and we prorate.")],
   ];
-  page({ loc, path, cls: "br-wave", title: t("물결 노트 · 생각이 흐르는 대로 적는 노트", "Ripple Notes · Notes that keep up with you"), desc: t("메모와 회의록, 기획서를 한곳에서 함께 써요.", "Notes, meeting minutes and specs, written together in one place."), css: ["/examples/mulgyeol.css"], js: ["/examples/js/mulgyeol.js"], bodyCls: "mg ex-landing",
+  page({ loc, path, cls: "br-wave", title: t("물결 노트 · 생각이 흐르는 대로 적는 노트", "Ripple Notes · Notes that keep up with you"), desc: t("메모와 회의록, 기획서를 한곳에서 함께 써요.", "Notes, meeting minutes and specs, written together in one place."), css: ["/examples/mulgyeol.css"], js: ["/examples/js/mulgyeol.js"], bodyCls: "mg",
     body: `<header class="ex-head mg-head">
   ${mgLogo(loc)}
   <nav class="ex-nav"><a href="#features">${t("기능", "Features")}</a><a href="#pricing">${t("요금", "Pricing")}</a><a href="#customers">${t("고객 이야기", "Customers")}</a></nav>

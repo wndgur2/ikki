@@ -173,16 +173,18 @@ window.ex.ready((signal) => {
 
   renderList(); open(cur);
 
-  const newNote = () => {
-    const n = { id: "n" + Date.now().toString(36), pinned: false, updated: Date.now(), title: "", body: tag ? `#${tag}\n\n` : "" };
+  const newNote = (draft) => {
+    const n = { id: "n" + Date.now().toString(36), pinned: false, updated: Date.now(), title: draft?.title ?? "", body: draft?.body ?? (tag ? `#${tag}\n\n` : "") };
     notes.unshift(n); persist();
     q = ""; $("[data-q]").value = ""; setFilter("all");
     renderList();
     list.querySelector(`[data-id="${n.id}"]`)?.classList.add("is-new");
     mode = "write";
-    open(n.id, { focus: "title" }); show("edit");
+    show("edit"); open(n.id, { focus: draft?.title ? "body" : "title" });
   };
-  app.querySelectorAll("[data-new]").forEach((b) => on(b, "click", newNote));
+  app.querySelectorAll("[data-new]").forEach((b) => on(b, "click", () => newNote()));
+  const draft = window.ex.takeDemo("note");
+  if (draft) newNote(draft);
 
   const edited = () => {
     const n = find(cur); if (!n || n.trashed) return;

@@ -70,5 +70,18 @@
   // fn gets an AbortSignal for its document/window listeners and timers (see site.mount).
   const ready = (fn) => mount((signal) => (d.prerendering ? d.addEventListener("prerenderingchange", () => fn(signal), { once: true, signal }) : fn(signal)));
 
-  window.ex = { won, store, t, toast, clampStep, eul, ready, iso, parse, addDays, today, day, short, params, busy, esc };
+  // Only an explicit action from the home demo has a matching tab-local token.
+  const takeDemo = (action) => {
+    const token = params().demo;
+    if (!token) return;
+    history.replaceState(history.state, "", location.pathname + location.search);
+    try {
+      const pending = JSON.parse(sessionStorage.getItem("ikki-demo"));
+      if (pending?.token !== token || pending.action !== action) return;
+      sessionStorage.removeItem("ikki-demo");
+      return pending.payload;
+    } catch {}
+  };
+
+  window.ex = { takeDemo, won, store, t, toast, clampStep, eul, ready, iso, parse, addDays, today, day, short, params, busy, esc };
 })();
