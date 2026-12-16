@@ -11,12 +11,13 @@
 <link rel="stylesheet" href="/dist/ds.min.css?v=545c20e5">
 <link rel="stylesheet" href="/site/site.css?v=04b5370a">
 <link rel="stylesheet" href="/layouts/layouts.css?v=609acad1">
-<link rel="stylesheet" href="/layouts/bento.css?v=b1a5f4ea">
+<link rel="stylesheet" href="/layouts/bento.css?v=344005de">
 <script>window.__lang={"ko":"/","en":"/en/"}</script>
 <script src="/site/site.js?v=ad33d2f9"></script>
 <script src="/dist/ds.js?v=f20906e2" defer></script>
 <script src="/layouts/js/common.js?v=ec217b2f" defer></script>
 <script src="/layouts/js/bento.js?v=0fc416a8" defer></script>
+<script src="/layouts/js/trails.js?v=6ba154ec" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"immediate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <!-- prefetch -->
 <link rel="prefetch" href="/dist/ds-date-range.min.css?v=c946d352">
@@ -189,9 +190,9 @@
 </section><section class="bt t-phone" style="--i:5">
   <h2 class="bt-label">App · Trails</h2>
   <div class="ph-stage">
-    <span class="ph-float f1"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.25 12.25l2.5 2.5 5-5.25"/></svg>8.2 km walked today</span>
-    <span class="ph-float f2"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg>640 m to the summit</span>
-    <div class="ph" aria-label="Trails app example">
+    <span class="ph-float f1"><svg class="ds-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.25 12.25l2.5 2.5 5-5.25"/></svg>Simulated hike · No GPS</span>
+    <span class="ph-float f2"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg>5 featured trails</span>
+    <div class="ph" role="group" aria-label="Trails app example">
       <span class="ph-notch" aria-hidden="true"></span>
       <div class="ds-tabs ph-tabs">
         <div class="ds-seg ph-bar" role="radiogroup" aria-label="Trails menu">
@@ -201,8 +202,8 @@
         </div>
         <div class="ds-panels ph-panels">
           <div class="ph-screen">
-            <p class="ds-small ds-muted">Saturday · Clear, 4°</p>
-            <h3 class="ph-h">Morning,<br>Jimin</h3>
+            <p class="ds-small ds-muted" data-status role="status">Simulated hike · 30 seconds</p>
+            <h3 class="ph-h" tabindex="-1">Hello, Jimin</h3>
             <div class="ph-card">
               <svg class="ph-map" viewBox="0 0 260 130" aria-hidden="true">
   <rect width="260" height="130" fill="var(--ds-accent-soft)"/>
@@ -215,22 +216,38 @@
   <circle cx="172" cy="62" r="7" fill="var(--ds-accent)"/><circle cx="172" cy="62" r="2.5" fill="var(--ds-on-accent)"/>
 </svg>
               <div class="ph-card-b">
-                <div class="sc-wtop"><b>Bukhansan Trail, Section 3</b><span class="ds-badge ds-badge--accent">Easy</span></div>
-                <div class="ph-stats"><p><b>4.2</b><small>km</small></p><p><b>1:50</b><small>time</small></p><p><b>210</b><small>m climb</small></p></div>
-                <button class="ds-btn ds-btn--primary ds-btn--block" type="button" data-ds-toast="Tracking started" data-ds-tone="success"><svg class="ds-icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M8.5 5.8v12.4L18.5 12z"/></svg>Start</button>
+                <div class="sc-wtop"><b data-name>Bukhansan Loop 3</b><span class="ds-badge ds-badge--accent">Easy</span></div>
+                <div class="ph-stats"><p><b>4.2</b><small>km</small></p><p><b>1:50</b><small>hours</small></p><p><b>210</b><small>m climb</small></p></div>
+                <div class="ph-actions" hidden>
+                  <button class="ds-btn ds-btn--primary" type="button" data-toggle><svg class="ds-icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M8.5 5.8v12.4L18.5 12z"/></svg>Start</button>
+                  <button class="ds-btn" type="button" data-finish hidden>Finish</button>
+                </div>
+                <noscript>Enable JavaScript to simulate a hike.</noscript>
               </div>
             </div>
+            <small data-storage class="ds-muted"></small>
           </div>
           <div class="ph-screen">
-            <h3 class="ph-h">Picked for this week</h3>
-            <div class="ph-row"><span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>Bukhansan Trail, Section 3</b><small>4.2 km · 1 h 50 min</small></span><span class="ds-badge ds-badge--accent">Easy</span></div><div class="ph-row"><span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>Gwanaksan Yeonjudae</b><small>6.8 km · 3 h 20 min</small></span><span class="ds-badge ds-badge--warn">Moderate</span></div><div class="ph-row"><span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>Seoraksan Dinosaur Ridge</b><small>21 km · 12 h</small></span><span class="ds-badge ds-badge--danger">Hard</span></div>
-            <div class="ds-alert ds-alert--warn ph-alert" role="status"><strong>Part of Seoraksan is closed</strong><span>It reopens on December 15.</span></div>
+            <h3 class="ph-h">Featured trails</h3>
+            <p class="ds-small ds-muted" data-hint>Sample routes · Estimated time</p>
+            <button type="button" class="ph-row" disabled data-id="bukhan" data-km="4.2" data-minutes="110" data-climb="210">
+              <span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>Bukhansan Loop 3</b><small>4.2 km · 1:50 · ↑210 m</small></span><span class="ds-badge ds-badge--accent">Easy</span>
+            </button><button type="button" class="ph-row" disabled data-id="gwanak" data-km="6.8" data-minutes="200" data-climb="630">
+              <span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>Gwanak Peak</b><small>6.8 km · 3:20 · ↑630 m</small></span><span class="ds-badge ds-badge--warn">Moderate</span>
+            </button><button type="button" class="ph-row" disabled data-id="seorak" data-km="21" data-minutes="720" data-climb="1420">
+              <span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>Dinosaur Ridge</b><small>21 km · 12:00 · ↑1420 m</small></span><span class="ds-badge ds-badge--danger">Hard</span>
+            </button><button type="button" class="ph-row" disabled data-id="namsan" data-km="3.5" data-minutes="75" data-climb="120">
+              <span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>Namsan Pines</b><small>3.5 km · 1:15 · ↑120 m</small></span><span class="ds-badge ds-badge--accent">Easy</span>
+            </button><button type="button" class="ph-row" disabled data-id="inwang" data-km="5.1" data-minutes="140" data-climb="370">
+              <span class="ph-ico"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/></svg></span><span class="ph-row-t"><b>Inwang Wall</b><small>5.1 km · 2:20 · ↑370 m</small></span><span class="ds-badge ds-badge--warn">Moderate</span>
+            </button>
           </div>
           <div class="ph-screen">
-            <h3 class="ph-h">December</h3>
-            <p class="ph-big"><b>38.6</b><small>km</small></p>
-            <div class="ph-week" aria-label="Distance by day"><span><i style="--h:0.3"></i><small>M</small></span><span><i style="--h:0"></i><small>T</small></span><span><i style="--h:0.55"></i><small>W</small></span><span><i style="--h:0.2"></i><small>T</small></span><span><i style="--h:0"></i><small>F</small></span><span><i style="--h:1"></i><small>S</small></span><span><i style="--h:0.7"></i><small>S</small></span></div>
-            <div class="ph-stats"><p><b>6</b><small>hikes</small></p><p><b>14:20</b><small>hours</small></p><p><b>2,140</b><small>m climb</small></p></div>
+            <h3 class="ph-h" tabindex="-1">All hikes</h3>
+            <p class="ph-big"><b>14.5</b><small>km</small></p>
+            <div class="ph-stats"><p><b>3</b><small>hikes</small></p><p><b>6:25</b><small>hours</small></p><p><b>960</b><small>m climb</small></p></div>
+            <p class="ds-small ds-muted" data-summary>Includes sample hikes</p>
+            <div class="ph-history"></div>
           </div>
         </div>
       </div>

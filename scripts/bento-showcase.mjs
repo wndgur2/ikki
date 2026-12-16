@@ -9,18 +9,21 @@ export const showcase = (loc = "ko") => {
   const t = makeT(loc);
 
   // ── phone: trails app ──
-  const COURSES = [
-    [t("북한산 둘레길 3코스", "Bukhansan Trail, Section 3"), t("4.2km · 1시간 50분", "4.2 km · 1 h 50 min"), t("쉬움", "Easy"), "accent"],
-    [t("관악산 연주대", "Gwanaksan Yeonjudae"), t("6.8km · 3시간 20분", "6.8 km · 3 h 20 min"), t("보통", "Moderate"), "warn"],
-    [t("설악산 공룡능선", "Seoraksan Dinosaur Ridge"), t("21km · 12시간", "21 km · 12 h"), t("어려움", "Hard"), "danger"],
+  const courses = [
+    ["bukhan", t("북한산 둘레길 3코스", "Bukhansan Loop 3"), 4.2, 110, 210, t("쉬움", "Easy"), "accent"],
+    ["gwanak", t("관악산 연주대", "Gwanak Peak"), 6.8, 200, 630, t("보통", "Moderate"), "warn"],
+    ["seorak", t("설악산 공룡능선", "Dinosaur Ridge"), 21, 720, 1420, t("어려움", "Hard"), "danger"],
+    ["namsan", t("남산 소나무길", "Namsan Pines"), 3.5, 75, 120, t("쉬움", "Easy"), "accent"],
+    ["inwang", t("인왕산 성곽길", "Inwang Wall"), 5.1, 140, 370, t("보통", "Moderate"), "warn"],
   ];
   const DAYS = loc === "en" ? ["M", "T", "W", "T", "F", "S", "S"] : ["월", "화", "수", "목", "금", "토", "일"];
+  const badge = (label, tone) => `<span class="ds-badge ds-badge--${tone}">${label}</span>`;
   const phone = `<section class="bt t-phone" style="--i:5">
   <h2 class="bt-label">${t("앱 예시 · 숲길", "App · Trails")}</h2>
   <div class="ph-stage">
-    <span class="ph-float f1">${I("check-circle")}${t("오늘 8.2km 걸었어요", "8.2 km walked today")}</span>
-    <span class="ph-float f2">${ic.mountain}${t("정상까지 640m", "640 m to the summit")}</span>
-    <div class="ph" aria-label="${t("숲길 앱 예시", "Trails app example")}">
+    <span class="ph-float f1">${I("check-circle")}${t("모의 산행 · GPS 없이", "Simulated hike · No GPS")}</span>
+    <span class="ph-float f2">${ic.mountain}${t("추천 코스 5개", "5 featured trails")}</span>
+    <div class="ph" role="group" aria-label="${t("숲길 앱 예시", "Trails app example")}">
       <span class="ph-notch" aria-hidden="true"></span>
       <div class="ds-tabs ph-tabs">
         <div class="ds-seg ph-bar" role="radiogroup" aria-label="${t("숲길 메뉴", "Trails menu")}">
@@ -30,27 +33,35 @@ export const showcase = (loc = "ko") => {
         </div>
         <div class="ds-panels ph-panels">
           <div class="ph-screen">
-            <p class="ds-small ds-muted">${t("토요일 · 맑음 4°", "Saturday · Clear, 4°")}</p>
-            <h3 class="ph-h">${t("좋은 아침이에요,<br>지민 님", "Morning,<br>Jimin")}</h3>
+            <p class="ds-small ds-muted" data-status role="status">${t("모의 산행 · 30초 완주", "Simulated hike · 30 seconds")}</p>
+            <h3 class="ph-h" tabindex="-1">${t("좋은 하루예요, 지민 님", "Hello, Jimin")}</h3>
             <div class="ph-card">
               ${trail}
               <div class="ph-card-b">
-                <div class="sc-wtop"><b>${COURSES[0][0]}</b><span class="ds-badge ds-badge--accent">${COURSES[0][2]}</span></div>
-                <div class="ph-stats"><p><b>4.2</b><small>km</small></p><p><b>1:50</b><small>${t("시간", "time")}</small></p><p><b>210</b><small>${t("m 오르막", "m climb")}</small></p></div>
-                <button class="ds-btn ds-btn--primary ds-btn--block" type="button" data-ds-toast="${t("기록을 시작했어요", "Tracking started")}" data-ds-tone="success">${ic.play}${t("출발", "Start")}</button>
+                <div class="sc-wtop"><b data-name>${courses[0][1]}</b>${badge(courses[0][5], courses[0][6])}</div>
+                <div class="ph-stats"><p><b>4.2</b><small>km</small></p><p><b>1:50</b><small>${t("시간", "hours")}</small></p><p><b>210</b><small>${t("m 오르막", "m climb")}</small></p></div>
+                <div class="ph-actions" hidden>
+                  <button class="ds-btn ds-btn--primary" type="button" data-toggle>${ic.play}${t("출발", "Start")}</button>
+                  <button class="ds-btn" type="button" data-finish hidden>${t("종료", "Finish")}</button>
+                </div>
+                <noscript>${t("모의 산행은 JavaScript를 켜고 이용하세요.", "Enable JavaScript to simulate a hike.")}</noscript>
               </div>
             </div>
+            <small data-storage class="ds-muted"></small>
           </div>
           <div class="ph-screen">
-            <h3 class="ph-h">${t("이번 주 추천 코스", "Picked for this week")}</h3>
-            ${COURSES.map(([n, m, d, tone]) => `<div class="ph-row"><span class="ph-ico">${ic.mountain}</span><span class="ph-row-t"><b>${n}</b><small>${m}</small></span><span class="ds-badge ds-badge--${tone}">${d}</span></div>`).join("")}
-            <div class="ds-alert ds-alert--warn ph-alert" role="status"><strong>${t("설악산 일부 구간 통제", "Part of Seoraksan is closed")}</strong><span>${t("12월 15일까지 들어갈 수 없어요.", "It reopens on December 15.")}</span></div>
+            <h3 class="ph-h">${t("추천 코스", "Featured trails")}</h3>
+            <p class="ds-small ds-muted" data-hint>${t("가상 코스 · 예상 소요 시간", "Sample routes · Estimated time")}</p>
+            ${courses.map(([id, name, km, minutes, climb, level, tone]) => `<button type="button" class="ph-row" disabled data-id="${id}" data-km="${km}" data-minutes="${minutes}" data-climb="${climb}">
+              <span class="ph-ico">${ic.mountain}</span><span class="ph-row-t"><b>${name}</b><small>${km} km · ${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")} · ↑${climb} m</small></span>${badge(level, tone)}
+            </button>`).join("")}
           </div>
           <div class="ph-screen">
-            <h3 class="ph-h">${t("12월 기록", "December")}</h3>
-            <p class="ph-big"><b>38.6</b><small>km</small></p>
-            <div class="ph-week" aria-label="${t("요일별 거리", "Distance by day")}">${[.3, 0, .55, .2, 0, 1, .7].map((h, i) => `<span><i style="--h:${h}"></i><small>${DAYS[i]}</small></span>`).join("")}</div>
-            <div class="ph-stats"><p><b>6</b><small>${t("번", "hikes")}</small></p><p><b>14:20</b><small>${t("시간", "hours")}</small></p><p><b>2,140</b><small>${t("m 오르막", "m climb")}</small></p></div>
+            <h3 class="ph-h" tabindex="-1">${t("누적 기록", "All hikes")}</h3>
+            <p class="ph-big"><b>14.5</b><small>km</small></p>
+            <div class="ph-stats"><p><b>3</b><small>${t("번", "hikes")}</small></p><p><b>6:25</b><small>${t("시간", "hours")}</small></p><p><b>960</b><small>${t("m 오르막", "m climb")}</small></p></div>
+            <p class="ds-small ds-muted" data-summary>${t("예시 기록 포함", "Includes sample hikes")}</p>
+            <div class="ph-history"></div>
           </div>
         </div>
       </div>
